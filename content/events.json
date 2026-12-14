@@ -1,0 +1,269 @@
+[
+  {
+    "slug": "table-tennis-tournament-5",
+    "title": "Table Tennis Tournament 5.0",
+    "shortTitle": "Table Tennis 5.0",
+    "sport": "Table Tennis",
+    "sportKey": "table-tennis",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-20",
+    "startTime": "9:00 AM",
+    "endTime": "9:00 PM",
+    "venue": "Ahmedabad Table Tennis Academy",
+    "address": "304, Sigma Legency, IIM Road, Ahmedabad, Gujarat",
+    "city": "Ahmedabad",
+    "summary": "Two days of competitive table tennis across junior, open and 40+ categories.",
+    "description": "Shuttle Slicers and Ahmedabad Table Tennis Academy bring you Table Tennis Tournament 5.0. The two-day event includes boys’ and girls’ U13, U17 and U19 categories, Open Singles for men and women, and 40+ singles for men and women. The public event listing also names Mr. Mohit Mangal for a special presence.",
+    "categories": [
+      "Under 13 — Boys & Girls",
+      "Under 17 — Boys & Girls",
+      "Under 19 — Boys & Girls",
+      "Open Singles — Men & Women",
+      "40+ — Men & Women"
+    ],
+    "entryFees": [
+      {
+        "label": "U13, U17 & U19",
+        "value": "₹500"
+      },
+      {
+        "label": "Open & 40+",
+        "value": "₹600"
+      }
+    ],
+    "prizePool": "₹15,000",
+    "partner": "Ahmedabad Table Tennis Academy",
+    "specialGuest": "Mr. Mohit Mangal",
+    "registrationUrl": "https://forms.gle/XaobT3bV6h6LYadT6",
+    "volunteerUrl": "https://forms.gle/kWTQQjxHTzQnLEd49",
+    "contactName": "Dhruv",
+    "contactPhone": "+91 93779 60498",
+    "contactEmail": "shuttleslicers@gmail.com",
+    "certificateNote": "All participants will receive FIT India certificates.",
+    "image": "/assets/table-tennis-5-poster-fallback.svg",
+    "imageAlt": "Shuttle Slicers Table Tennis Tournament 5.0 event artwork with dates, venue and prize pool",
+    "imagePosition": "center",
+    "resultsPublished": false,
+    "sources": [
+      "https://mybharat.gov.in/pages/health_and_fitness_detail?event_name=Table-Tennis-Tournament-5.0&key=731237757731"
+    ],
+    "timings": "9:00 AM start on both days; event concludes at 9:00 PM on 20 December",
+    "imageFit": "contain",
+    "posterUrl": "https://mybharat.gov.in/pages/health_and_fitness_detail?event_name=Table-Tennis-Tournament-5.0&key=731237757731",
+    "resourceLabel": "Official MY Bharat event listing and resources",
+    "fallbackImage": "/assets/table-tennis-5-poster-fallback.svg",
+    "resourceLinkLabel": "View public MY Bharat listing"
+  },
+  {
+    "slug": "kuikma-badminton-cup-2026",
+    "title": "Kuikma Badminton Cup 2026",
+    "shortTitle": "Kuikma Badminton Cup",
+    "sport": "Badminton",
+    "sportKey": "badminton",
+    "startDate": "2026-08-15",
+    "endDate": "2026-08-16",
+    "venue": "Phoenix Badminton Academy",
+    "address": "Opp. Trilok Elegance, Motera–Koteshwar Road, Koteshwar, Ahmedabad, Gujarat 380005",
+    "city": "Ahmedabad",
+    "summary": "A two-day badminton tournament organised with Decathlon Sports India.",
+    "description": "A student-led badminton tournament organised by Shuttle Slicers with Decathlon Sports India. The event brought together 300+ registrations across two days of competition. Public event information lists a ₹30,000 total prize pool and seven singles, doubles and mixed-doubles categories.",
+    "categories": [
+      "U13 Open Singles",
+      "U17 Open Singles",
+      "Open Singles — Men",
+      "Open Singles — Women",
+      "Open Doubles — Men",
+      "Open Doubles — Women",
+      "Open Mixed Doubles"
+    ],
+    "entryFees": [
+      {
+        "label": "U13 & U17",
+        "value": "₹450"
+      },
+      {
+        "label": "Open Singles",
+        "value": "₹550"
+      },
+      {
+        "label": "Open Doubles",
+        "value": "₹1,000"
+      }
+    ],
+    "prizePool": "₹30,000",
+    "registrations": "300+ registrations",
+    "partner": "Decathlon Sports India",
+    "certificateNote": "Participants received FIT India certificates.",
+    "image": "https://cdn2.stayhappening.com/thumbs/thumb6a7c4f6201f59.jpg",
+    "imageAlt": "Kuikma Badminton Cup 2026 event artwork by Shuttle Slicers and Decathlon Sports India",
+    "imagePosition": "center",
+    "resultsPublished": false,
+    "sources": [
+      "https://www.fastticket.live/event/ahmedabad/shuttle-slicers-x-decathlon-sports-india/4866",
+      "https://in.linkedin.com/company/shuttle-slicers"
+    ],
+    "imageFit": "contain",
+    "posterUrl": "https://cdn2.stayhappening.com/thumbs/thumb6a7c4f6201f59.jpg",
+    "resourceLabel": "Kuikma Badminton Cup official event poster",
+    "fallbackImage": "/assets/fallback-badminton.svg",
+    "resourceLinkLabel": "Open event poster"
+  },
+  {
+    "slug": "table-tennis-tournament-4",
+    "title": "Table Tennis Tournament 4.0",
+    "shortTitle": "Table Tennis 4.0",
+    "sport": "Table Tennis",
+    "sportKey": "table-tennis",
+    "startDate": "2026-07-26",
+    "endDate": "2026-07-26",
+    "venue": "Near St. Xavier's School Road, Naranpura",
+    "address": "Naranpura, Ahmedabad, Gujarat 380013",
+    "city": "Ahmedabad",
+    "summary": "The fourth edition of the Shuttle Slicers table tennis tournament.",
+    "description": "The fourth edition of the Shuttle Slicers table-tennis tournament took place in Ahmedabad. A public event listing confirms the date and Naranpura location. A Shuttle Slicers team update later described the event as a successful day of competition with players, volunteers and the organising team.",
+    "categories": [],
+    "entryFees": [],
+    "prizePool": null,
+    "partner": null,
+    "image": "https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg",
+    "imageAlt": "Shuttle Slicers players gathered around a table-tennis table during a community session",
+    "imagePosition": "center",
+    "resultsPublished": false,
+    "sources": [
+      "https://www.fastticket.live/event/ahmedabad/table-tennis-tournament-40/4808",
+      "https://in.linkedin.com/company/shuttle-slicers"
+    ],
+    "imageFit": "cover",
+    "communityPhoto": "https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg",
+    "fallbackImage": "/assets/fallback-table-tennis.svg"
+  },
+  {
+    "slug": "table-tennis-tournament-3",
+    "title": "Table Tennis Tournament 3.0",
+    "shortTitle": "Table Tennis 3.0",
+    "sport": "Table Tennis",
+    "sportKey": "table-tennis",
+    "startDate": "2026-03-22",
+    "endDate": "2026-03-22",
+    "startTime": "9:00 AM",
+    "venue": "AMC Pickle Point, Hebatpur",
+    "address": "Hebatpur, Ahmedabad, Gujarat",
+    "city": "Ahmedabad",
+    "summary": "A one-day tournament featuring men's, women's and U19 singles categories.",
+    "description": "The third edition featured Men’s Singles, Women’s Singles, U19 Boys and U19 Girls. The published event details specified a league-cum-knockout format, subject to entries, with best-of-three matches and best-of-five semi-finals and finals.",
+    "categories": [
+      "Men's Singles",
+      "Women's Singles",
+      "U19 Boys",
+      "U19 Girls"
+    ],
+    "entryFees": [
+      {
+        "label": "Per player",
+        "value": "₹350"
+      }
+    ],
+    "prizePool": "₹5,000",
+    "partner": null,
+    "format": "League-cum-knockout; best of 3 games, semi-finals and finals best of 5",
+    "image": "https://cdn2.allevents.in/thumbs/thumb69b849c5a7e1b.jpg",
+    "imageAlt": "Official Table Tennis Tournament 3.0 poster",
+    "imagePosition": "center",
+    "resultsPublished": false,
+    "sources": [
+      "https://all.events/go/80005130169604"
+    ],
+    "timings": "Reporting 8:30 AM · Draw announcement 8:45 AM · Matches begin 9:00 AM",
+    "imageFit": "contain",
+    "posterUrl": "https://cdn2.allevents.in/thumbs/thumb69b849c5a7e1b.jpg",
+    "resourceLabel": "Table Tennis Tournament 3.0 event poster",
+    "certificateNote": "FIT India-recognised participation certificates; trophies and medals for winners and runners-up.",
+    "fallbackImage": "/assets/fallback-table-tennis.svg",
+    "resourceLinkLabel": "Open event poster"
+  },
+  {
+    "slug": "table-tennis-season-1",
+    "title": "Table Tennis Tournament — Season 1",
+    "shortTitle": "Table Tennis Season 1",
+    "sport": "Table Tennis",
+    "sportKey": "table-tennis",
+    "startDate": "2026-01-11",
+    "endDate": "2026-01-11",
+    "venue": "M S Sports Academy, Apollo International School",
+    "address": "Apollo International School, Tragad Road, Chandkheda, Ahmedabad, Gujarat 382470",
+    "city": "Ahmedabad",
+    "summary": "An opening table tennis event with open, junior and women's categories.",
+    "description": "A one-day knockout tournament with Open Singles, U15, U19, Men’s Singles and Women’s Singles categories. The event listing described a minimum of two matches per player, with early rounds played best of three and semi-finals and finals best of five.",
+    "categories": [
+      "U15 — Boys & Girls",
+      "U19 — Boys & Girls",
+      "Open Singles",
+      "Men's Singles",
+      "Women's Singles"
+    ],
+    "entryFees": [
+      {
+        "label": "Per player",
+        "value": "₹350"
+      }
+    ],
+    "prizePool": null,
+    "partner": null,
+    "format": "Knockout; minimum two matches per player; early rounds best of 3, semi-finals and finals best of 5",
+    "image": "https://cdn2.allevents.in/thumbs/thumb694393d12238a.jpg",
+    "imageAlt": "Official Shuttle Slicers Table Tennis Tournament Season 1 poster showing the 11 January 2026 date, venue, fee and categories",
+    "imagePosition": "center",
+    "resultsPublished": false,
+    "sources": [
+      "https://all.events/go/80002099175346"
+    ],
+    "timings": "9:00–10:00 AM",
+    "imageFit": "contain",
+    "posterUrl": "https://cdn2.allevents.in/thumbs/thumb694393d12238a.jpg",
+    "resourceLabel": "Table Tennis Tournament Season 1 event poster",
+    "certificateNote": "FIT India participation certificates for all players and FIT India trophies for winners.",
+    "fallbackImage": "/assets/fallback-table-tennis.svg",
+    "resourceLinkLabel": "Open event poster"
+  },
+  {
+    "slug": "chess-tournament-season-1",
+    "title": "Chess Tournament — Season 1",
+    "shortTitle": "Chess Season 1",
+    "sport": "Chess",
+    "sportKey": "chess",
+    "startDate": "2026-01-10",
+    "endDate": "2026-01-10",
+    "venue": "Champions Chess Academy",
+    "address": "B/40, Someshwara Bungalows-2, Someshwar Society Lane, Jodhpur Village, Ahmedabad, Gujarat 380015",
+    "city": "Ahmedabad",
+    "summary": "A rapid chess tournament with Open, U15 and U19 categories.",
+    "description": "A rapid chess competition at Champions Chess Academy with Open, U15 and U19 categories. The public event listing specified a 10+0 time control, ₹350 entry fee and a ₹10,000 prize pool.",
+    "categories": [
+      "Open",
+      "Under 15",
+      "Under 19"
+    ],
+    "entryFees": [
+      {
+        "label": "Per player",
+        "value": "₹350"
+      }
+    ],
+    "prizePool": "₹10,000",
+    "format": "Rapid 10+0",
+    "image": "https://cdn2.allevents.in/thumbs/thumb694fcbcc89b07.jpg",
+    "imageAlt": "Official Chess Tournament Season 1 rapid chess poster",
+    "imagePosition": "center",
+    "resultsPublished": false,
+    "sources": [
+      "https://all.events/go/80003571563813"
+    ],
+    "timings": "9:00–10:00 AM",
+    "imageFit": "contain",
+    "posterUrl": "https://cdn2.allevents.in/thumbs/thumb694fcbcc89b07.jpg",
+    "resourceLabel": "Chess Tournament Season 1 poster",
+    "certificateNote": "Participants and winners were listed to receive certificates and prizes.",
+    "fallbackImage": "/assets/fallback-chess.svg",
+    "resourceLinkLabel": "Open event poster"
+  }
+]

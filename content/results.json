@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "table-tennis-november-2025-scoreboard",
+    "title": "Table Tennis Tournament — November 2025",
+    "sport": "Table Tennis",
+    "displayDate": "November 2025",
+    "summary": "A public Shuttle Slicers scoreboard graphic shows the top three overall positions.",
+    "image": "/assets/scoreboard-nov-2025.svg",
+    "imageAlt": "Shuttle Slicers TT Tournament November 2025 scoreboard showing Raj Sutaria first with 50 points, Pradeep Kumar runner-up with 40, and Yug Shah third with 35.",
+    "sourceUrl": "https://all.events/go/80002099175346",
+    "placements": [
+      {
+        "place": "Winner",
+        "name": "Raj Sutaria",
+        "score": "50"
+      },
+      {
+        "place": "Runner-up",
+        "name": "Pradeep Kumar",
+        "score": "40"
+      },
+      {
+        "place": "Third position",
+        "name": "Yug Shah",
+        "score": "35"
+      }
+    ],
+    "publicationNote": "Reproduced from a public scoreboard image in the Shuttle Slicers event gallery. The original graphic is linked; this is not presented as a complete category-wise result sheet.",
+    "fallbackImage": "/assets/scoreboard-nov-2025.svg"
+  }
+]
