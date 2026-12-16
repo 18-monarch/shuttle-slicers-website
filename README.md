@@ -1,15 +1,15 @@
 # Shuttle Slicers — Official Website
 
-A light, editorial, information-first website for Shuttle Slicers. The site is a static information and publishing experience rather than an interactive sports platform: there is no login, dashboard, database, booking engine or complex client-side interaction.
+A modern institutional, information-first website for Shuttle Slicers. The site is a static information and publishing experience rather than an interactive sports platform: there is no login, dashboard, database, booking engine or complex client-side interaction.
 
 ## Technology
 
 - Semantic HTML5 pages generated at build time
-- Responsive CSS with a small vanilla JavaScript enhancement for the mobile navigation
+- Responsive, system-font CSS with small vanilla JavaScript enhancements for mobile navigation and resilient image fallbacks
 - Node.js 20+ static-site generator using built-in modules only
 - Vercel static hosting with Git-connected deployments
 
-The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files.
+The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. No client framework, database or remote font dependency is required.
 
 ## Run locally
 
@@ -123,8 +123,13 @@ Remote public event photos and posters include a local `data-fallback` artwork. 
 
 The homepage includes a proof-of-work section with attributed event milestones from Shuttle Slicers' public update. The About page contains a distinct website/digital experience credit for Mohit Chaudhari, linking to his public professional profile. This credit does not assign an unverified organisational title.
 
-See `BRAND-GUIDE.md` and `CONTENT-VERIFICATION.md` for brand usage, data provenance and source links.
+See `BRAND-GUIDE.md` and `CONTENT-VERIFICATION.md` for the institutional visual direction, brand safeguards, data provenance and source links.
 
 ## Latest update
 
 This package includes branded local fallbacks for remote images, an updated official-logo crop from the organisation-supplied screenshot, refreshed social preview artwork, attributed organisation proof points, and a personal website-project/digital-experience credit for Mohit Chaudhari. Refer to `DEPLOYMENT.md` for GitHub + Vercel deployment details.
+
+
+## Visual identity and public-information principles
+
+The site uses a restrained navy, white and muted-gold system with a responsive masthead, clear page hierarchy and structured event records. It is an independent sports-community website, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The current stack stays intentionally lean: pre-rendered HTML, CSS, system fonts and minimal vanilla JavaScript.
