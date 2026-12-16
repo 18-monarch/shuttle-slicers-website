@@ -69,47 +69,48 @@ function header(active = '') {
     ['Home', '/', 'home'],
     ['Tournaments', '/tournaments/', 'tournaments'],
     ['Results', '/results/', 'results'],
-    ['Past events', '/events/', 'events'],
-    ['Player groups', '/#player-groups', 'groups'],
-    ['About', '/about/', 'about']
+    ['Event archive', '/events/', 'events'],
+    ['Player network', '/#player-groups', 'groups'],
+    ['About', '/about/', 'about'],
+    ['Contact', '/contact/', 'contact']
   ];
   const nav = links.map(([label, href, key]) => `<a class="nav-link${activeClass(active, key)}" href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `
-    <div class="topline"><div class="container topline-inner"><span>AHMEDABAD, GUJARAT</span><span>SPORT · COMMUNITY · COMPETITION</span></div></div>
+    <div class="topline"><div class="container topline-inner"><span>AHMEDABAD, GUJARAT · INDIA</span><span>INDEPENDENT · STUDENT-LED SPORTS INITIATIVE</span></div></div>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Shuttle Slicers home">
-          <img src="/assets/shuttle-slicers-logo.webp" alt="Official Shuttle Slicers circular logo" width="56" height="56" />
-          <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>OFFICIAL SPORTS COMMUNITY</small></span>
+          <img src="/assets/shuttle-slicers-logo.webp" alt="Shuttle Slicers logo" width="56" height="56" />
+          <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>SPORTS &amp; COMMUNITY</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">${nav}</nav>
-        <a class="header-cta" href="/tournaments/">Explore events ${icon('arrow')}</a>
+        <a class="header-cta" href="/tournaments/">Tournament calendar ${icon('arrow')}</a>
         <details class="mobile-menu">
           <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
-          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/tournaments/">Explore events ${icon('arrow')}</a></nav>
+          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/tournaments/">Tournament calendar ${icon('arrow')}</a></nav>
         </details>
       </div>
     </header>`;
 }
-
 function footer() {
   return `
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand-block">
           <a class="brand brand-footer" href="/">
-            <img src="/assets/shuttle-slicers-logo.webp" alt="Official Shuttle Slicers circular logo" width="56" height="56" />
-            <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>OFFICIAL SPORTS COMMUNITY</small></span>
+            <img src="/assets/shuttle-slicers-logo.webp" alt="Shuttle Slicers logo" width="56" height="56" />
+            <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>SPORTS &amp; COMMUNITY</small></span>
           </a>
           <p>Creating more ways to play, compete and grow through sport.</p>
+          <span class="footer-location">AHMEDABAD, GUJARAT, INDIA</span>
         </div>
-        <div class="footer-column"><span class="footer-label">EXPLORE</span><a href="/tournaments/">Tournaments</a><a href="/results/">Results</a><a href="/events/">Past events</a><a href="/about/">About us</a></div>
-        <div class="footer-column"><span class="footer-label">GET IN TOUCH</span><a href="mailto:${EMAIL}">${EMAIL}</a><a href="tel:${PHONE}">+91 93779 60498</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram ${icon('external')}</a><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon('external')}</a></div>
+        <div class="footer-column"><span class="footer-label">PUBLIC INFORMATION</span><a href="/tournaments/">Tournaments</a><a href="/results/">Results &amp; standings</a><a href="/events/">Event archive</a><a href="/#player-groups">Player network</a><a href="/about/">About the initiative</a></div>
+        <div class="footer-column"><span class="footer-label">CONTACT &amp; UPDATES</span><a href="/contact/">Contact information</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="tel:${PHONE}">+91 93779 60498</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram ${icon('external')}</a><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon('external')}</a></div>
       </div>
+      <div class="container footer-disclaimer">Shuttle Slicers is an independent, student-led sports initiative. This website is not a government portal or government department.</div>
       <div class="container footer-bottom"><span>© ${now.getFullYear()} Shuttle Slicers. All rights reserved.</span><span>Website project credit: <a href="${MOHIT_LINKEDIN}" target="_blank" rel="noopener noreferrer">Mohit Chaudhari ${icon('external')}</a></span></div>
     </footer>`;
 }
-
 function layout({ title, description, path: pagePath = '/', active = '', body, structuredData = null }) {
   const canonical = `${SITE_URL}${pagePath}`;
   const schema = structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>` : '';
@@ -118,7 +119,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f8f7f2" />
+  <meta name="theme-color" content="#173b63" />
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="${canonical}" />
@@ -126,9 +127,6 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <link rel="apple-touch-icon" href="/assets/shuttle-slicers-logo.webp" />
   <link rel="preconnect" href="https://cdn2.allevents.in" crossorigin />
   <link rel="preconnect" href="https://cdn2.stayhappening.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
@@ -190,25 +188,25 @@ const featuredDate = featured ? dateParts(featured.startDate) : null;
 const homePast = pastEvents.slice(0, 3);
 const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
-  <section class="home-hero container">
+  <section class="home-hero container" aria-labelledby="home-title">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="eyebrow-dot"></span> AHMEDABAD · MULTI-SPORT COMMUNITY</span>
-      <h1>Your game.<br/><em>Your people.</em></h1>
-      <p>A focused sports community built to help players find the right circle, stay connected and keep playing.</p>
-      <div class="hero-actions"><a class="button button-primary" href="/tournaments/">Explore tournaments ${icon('arrow')}</a><a class="button button-quiet" href="/about/">Get to know us</a></div>
-      <div class="hero-footnote"><span class="footnote-line"></span><span>OFFICIAL PLAYER NETWORK · AHMEDABAD</span></div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> SPORTS &amp; COMMUNITY · AHMEDABAD</span>
+      <h1 id="home-title">A stronger sporting<br/><em>community starts here.</em></h1>
+      <p>Shuttle Slicers is an Ahmedabad-based, student-led sports initiative connecting players through tournaments, events and community networks.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/tournaments/">View tournaments ${icon('arrow')}</a><a class="button button-outline" href="/results/">Published results</a></div>
+      <div class="hero-footnote"><span class="footnote-line"></span><span>INDEPENDENT INITIATIVE · AHMEDABAD, GUJARAT</span></div>
     </div>
     <div class="hero-visual hero-brand-visual">
-      <div class="hero-brand-card">
-        <span class="hero-brand-index">08</span>
-        <div class="hero-brand-orbit hero-brand-orbit-one"></div><div class="hero-brand-orbit hero-brand-orbit-two"></div>
-        <img src="/assets/shuttle-slicers-logo.webp" alt="Official Shuttle Slicers logo" width="300" height="300" fetchpriority="high" />
-        <div class="hero-brand-caption"><small>BUILT AROUND THE GAME</small><strong>PLAY. CONNECT. REPEAT.</strong></div>
+      <div class="institution-panel">
+        <div class="institution-panel-head"><span>ORGANISATION PROFILE</span><span>GUJARAT · INDIA</span></div>
+        <img src="/assets/shuttle-slicers-logo.webp" alt="Shuttle Slicers organisation logo" width="240" height="240" fetchpriority="high" />
+        <div class="institution-panel-copy"><strong>Shuttle Slicers</strong><span>Independent, student-led sports initiative</span></div>
+        <div class="institution-panel-meta"><div><span>FOCUS</span><strong>Sport &amp; community</strong></div><div><span>ACTIVITY</span><strong>Tournaments · player network</strong></div></div>
       </div>
     </div>
-    <div class="hero-index"><span>01</span><span class="hero-index-rule"></span><span>05</span></div>
   </section>
 
+`;  ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>No upcoming tournaments are listed at present.</h2><p>New event details will be published here after dates and registration information are confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
   ${featured ? `<section class="feature-event-section"><div class="container">${sectionHeading('NEXT ON THE CALENDAR', 'Your next game starts here.', 'Upcoming events, with the details you need before you show up.', { href: '/tournaments/', label: 'All tournaments' })}
     <article class="feature-event-card">
       <div class="feature-event-image${featured.imageFit === 'contain' ? ' feature-event-image-contain' : ''}"><img src="${safeUrl(featured.image)}" data-fallback="${safeUrl(featured.fallbackImage || '/assets/fallback-event.svg')}" alt="${escapeHtml(featured.imageAlt)}" width="900" height="600" loading="lazy" decoding="async"/><span class="feature-image-label">FEATURED EVENT</span></div>
@@ -235,7 +233,7 @@ const homeBody = `
     <div class="community-media-grid"><figure class="community-photo community-photo-main"><img src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in official black and white jerseys" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>THE TEAM</span><strong>One community, many games.</strong></figcaption></figure><figure class="community-photo"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>TABLE TENNIS COMMUNITY</span><strong>Practice. Play. Improve.</strong></figcaption></figure><div class="community-media-note"><span class="eyebrow">FOLLOW THE JOURNEY</span><h3>See the moments between the matches.</h3><p>Event photographs, announcements and short-form videos are shared on the official Instagram account.</p><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Visit @shuttleslicers ${icon('external')}</a><a class="text-link" href="https://www.instagram.com/shuttleslicers/reels/" target="_blank" rel="noopener noreferrer">Watch event Reels ${icon('external')}</a></div></div>
   </section>
 
-  <section class="proof-of-work-section"><div class="container">
+  <section class="proof-of-work-section" id="organisation-record"><div class="container">
     <div class="proof-heading"><div><span class="eyebrow">REAL EVENTS · REAL WORK</span><h2>Credibility comes from <em>showing the work.</em></h2><p>Selected public milestones from Shuttle Slicers events and community activity.</p></div><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Organisation updates ${icon('external')}</a></div>
     <div class="proof-stats"><article><strong>300<span>+</span></strong><small>REGISTRATIONS</small><p>Kuikma Badminton Cup 2026</p></article><article><strong>14</strong><small>DAYS FROM IDEA TO 300+ REGISTRATIONS</small><p>From initial idea to 300+ registrations</p></article><article><strong>2</strong><small>DAYS OF COMPETITION</small><p>15–16 August 2026</p></article><article><strong>₹30K</strong><small>PRIZE POOL</small><p>Across the badminton cup</p></article></div>
     <div class="proof-footnote"><div><b>Event officiating</b><span>Shri P. Satyanarayana (Chief Referee) and Panna Chavda (Deputy Referee), both from Gujarat Badminton Association.</span></div><div><b>Event support</b><span>Decathlon Sports India supported the cup with feather shuttles.</span></div><div><b>Public event listing</b><span>Table Tennis Tournament 5.0 is listed on MY Bharat.</span></div></div>
@@ -338,7 +336,7 @@ await writePage('/about/', layout({ title: 'About Shuttle Slicers', description:
 // CONTACT
 const contactBody = `${pageIntro('CONTACT', 'Let’s get <em>in the game.</em>', 'Questions about a tournament, partnerships, volunteering or something else? Reach the Shuttle Slicers team.')}
   <section class="container contact-layout"><div class="contact-copy"><span class="eyebrow">SAY HELLO</span><h2>We would be glad to hear from you.</h2><p>For tournament enquiries, event collaborations, volunteering and general questions, use the official contact channels below.</p><div class="contact-links"><a href="mailto:${EMAIL}"><span>${icon('mail')} EMAIL</span><strong>${EMAIL}</strong>${icon('arrow')}</a><a href="tel:${PHONE}"><span>${icon('phone')} PHONE</span><strong>+91 93779 60498</strong>${icon('arrow')}</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer"><span>INSTAGRAM</span><strong>@shuttleslicers</strong>${icon('external')}</a></div></div><div class="contact-aside"><span class="eyebrow">BASED IN</span><h3>Ahmedabad,<br/><em>Gujarat, India.</em></h3><p>Follow our social channels for tournament announcements, event updates and community highlights.</p><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Find us on LinkedIn ${icon('external')}</a></div></section>`;
-await writePage('/contact/', layout({ title: 'Contact', description: 'Contact Shuttle Slicers in Ahmedabad for tournament enquiries, partnerships, volunteering and event information.', path: '/contact/', active: '', body: contactBody }));
+await writePage('/contact/', layout({ title: 'Contact', description: 'Contact Shuttle Slicers in Ahmedabad for tournament enquiries, partnerships, volunteering and event information.', path: '/contact/', active: 'contact', body: contactBody }));
 
 // 404
 await writePage('/404.html', layout({ title: 'Page not found', description: 'The page you are looking for could not be found.', path: '/404.html', body: `<section class="container not-found"><span class="eyebrow">404 · PAGE NOT FOUND</span><h1>Looks like this page<br/><em>missed the mark.</em></h1><p>The page may have moved, or the link may be incorrect.</p><a class="button button-primary" href="/">Back to home ${icon('arrow')}</a></section>` }));
