@@ -1,5 +1,13 @@
 // The site is intentionally content-first. This small script only adds a
 // convenience: close the mobile navigation after a visitor follows a link.
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const openMenu = document.querySelector('.mobile-menu[open]');
+  if (!openMenu) return;
+  openMenu.removeAttribute('open');
+  openMenu.querySelector('summary')?.focus();
+});
+
 document.addEventListener('click', (event) => {
   const link = event.target.closest('.mobile-menu a');
   if (!link) return;
