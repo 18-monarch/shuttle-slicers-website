@@ -206,7 +206,8 @@ const homeBody = `
     </div>
   </section>
 
-`;  ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>No upcoming tournaments are listed at present.</h2><p>New event details will be published here after dates and registration information are confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
+
+  ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>No upcoming tournaments are listed at present.</h2><p>New event details will be published here after dates and registration information are confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
   ${featured ? `<section class="feature-event-section"><div class="container">${sectionHeading('NEXT ON THE CALENDAR', 'Your next game starts here.', 'Upcoming events, with the details you need before you show up.', { href: '/tournaments/', label: 'All tournaments' })}
     <article class="feature-event-card">
       <div class="feature-event-image${featured.imageFit === 'contain' ? ' feature-event-image-contain' : ''}"><img src="${safeUrl(featured.image)}" data-fallback="${safeUrl(featured.fallbackImage || '/assets/fallback-event.svg')}" alt="${escapeHtml(featured.imageAlt)}" width="900" height="600" loading="lazy" decoding="async"/><span class="feature-image-label">FEATURED EVENT</span></div>
@@ -218,9 +219,9 @@ const homeBody = `
       <div class="feature-date"><span>${featuredDate.day}</span><strong>${featuredDate.month}</strong><small>${featuredDate.year}</small></div>
     </article></div></section>` : ''}
 
-  <section class="home-calendar container">${sectionHeading('THE CALENDAR', 'Find your next competition.', 'Every event, with its date, venue, categories and registration information.')}
-    ${homeUpcoming.length ? `<div class="event-grid">${homeUpcoming.map((event) => eventCard(event)).join('')}</div>` : `<div class="empty-card">No upcoming tournaments are listed right now. Follow us on Instagram for announcements.</div>`}
-  </section>
+  ${homeUpcoming.length ? `<section class="home-calendar container">${sectionHeading('THE CALENDAR', 'Find your next competition.', 'Every event, with its date, venue, categories and registration information.')}
+    <div class="event-grid">${homeUpcoming.map((event) => eventCard(event)).join('')}</div>
+  </section>` : ''}
 
   <section class="sport-strip"><div class="container sport-strip-inner"><div class="sport-strip-intro"><span class="eyebrow">MORE THAN ONE GAME</span><h2>One community.<br/><em>Many ways to play.</em></h2><p>From the first serve to the final move, we create spaces where more people can experience the joy of sport.</p><a class="text-link" href="/about/">About Shuttle Slicers ${icon('arrow')}</a></div><div class="sport-list"><div><span>01</span><strong>Badminton</strong><small>Rallies, rhythm, resilience</small></div><div><span>02</span><strong>Table Tennis</strong><small>Speed, focus, precision</small></div><div><span>03</span><strong>Chess</strong><small>Strategy, patience, play</small></div><div><span>04</span><strong>And more</strong><small>Discover a wider sporting mix</small></div></div></div></section>
 
