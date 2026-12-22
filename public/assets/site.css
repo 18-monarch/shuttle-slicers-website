@@ -1165,3 +1165,9 @@ th { color: var(--muted); font-size: 8px; letter-spacing: .1em; }
   .sport-3d-reset,.sport-choice { transition:none; }
   .sport-3d-canvas { cursor:grab; }
 }
+
+
+/* Do not expose a non-working reset control while the 3D engine is loading or unavailable. */
+.sport-3d-reset { visibility:hidden; opacity:0; pointer-events:none; }
+.sport-playground-widget.is-3d-ready .sport-3d-reset { visibility:visible; opacity:1; pointer-events:auto; }
+.sport-playground-widget.is-3d-ready .sport-visual-kicker { color:#9a7450; }
