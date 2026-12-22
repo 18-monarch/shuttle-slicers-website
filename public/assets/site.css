@@ -1030,3 +1030,138 @@ th { color: var(--muted); font-size: 8px; letter-spacing: .1em; }
   .sport-playground-widget .sport-choice { min-height:32px; padding:6px 2px; font-size:8px; }
   .footer-disclaimer { font-size:9px; }
 }
+
+
+/* Real WebGL 3D playground — touch, mouse and keyboard interaction */
+.sport-playground-widget {
+  isolation:isolate;
+  border-color:#e7d8c4;
+  background:
+    radial-gradient(ellipse at 58% 44%, rgba(255,255,255,.96) 0%, rgba(255,253,249,.84) 34%, transparent 70%),
+    radial-gradient(circle at 88% 9%, rgba(225,180,94,.22), transparent 29%),
+    linear-gradient(145deg,#fffdf9 0%,#f5ecdf 100%);
+}
+.sport-playground-widget::before {
+  inset:12px;
+  z-index:0;
+  border-color:rgba(168,63,61,.12);
+}
+.sport-visual-head {
+  position:relative;
+  z-index:5;
+  min-height:25px;
+}
+.sport-visual-head > span:first-child {
+  color:#9a7450;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.17em;
+}
+.sport-visual-head-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.sport-visual-head .sport-visual-index {
+  color:var(--brand-red);
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.08em;
+  white-space:nowrap;
+}
+.sport-3d-reset {
+  min-height:29px;
+  padding:5px 9px;
+  border:1px solid #e1d2bd;
+  border-radius:2px;
+  background:rgba(255,253,249,.82);
+  color:#776653;
+  font:700 8px/1.2 var(--sans);
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.sport-3d-reset:hover {
+  border-color:#c69a6a;
+  background:#fff;
+  color:var(--brand-red);
+  transform:translateY(-1px);
+}
+.sport-3d-reset:focus-visible {
+  outline:3px solid rgba(225,180,94,.75);
+  outline-offset:3px;
+}
+.sport-visual-stage {
+  position:relative;
+  z-index:1;
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+}
+.sport-3d-canvas {
+  position:absolute;
+  z-index:2;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  outline:none;
+  cursor:grab;
+  touch-action:pan-y;
+  -webkit-tap-highlight-color:transparent;
+}
+.sport-3d-canvas.is-dragging { cursor:grabbing; }
+.sport-3d-canvas:focus-visible {
+  outline:2px solid rgba(168,63,61,.7);
+  outline-offset:-4px;
+}
+.sport-playground-widget.is-3d-ready .sport-artwork {
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .4s ease,visibility .4s ease;
+}
+.sport-visual-overlay {
+  z-index:4;
+  pointer-events:none;
+  border-color:rgba(226,214,196,.92);
+  background:rgba(255,253,249,.9);
+  box-shadow:0 12px 34px rgba(73,52,31,.11);
+}
+.sport-visual-kicker {
+  color:#9a7450;
+  letter-spacing:.14em;
+}
+.sport-visual-controls {
+  position:relative;
+  z-index:6;
+}
+.sport-choice {
+  min-height:37px;
+  font-size:9px;
+  letter-spacing:.01em;
+}
+.sport-choice.is-active {
+  background:var(--brand-red);
+  border-color:var(--brand-red);
+  box-shadow:0 7px 17px rgba(168,63,61,.2);
+}
+.sport-playground-widget.is-3d-ready .sport-visual-head > span:first-child::after {
+  content:"  ·  THREE DIMENSIONAL";
+  color:#b09a7d;
+  font-size:7px;
+  letter-spacing:.1em;
+  font-weight:700;
+}
+@media (max-width:620px) {
+  .sport-playground-widget { padding:12px 11px 11px; }
+  .sport-visual-head > span:first-child { font-size:7px; letter-spacing:.12em; }
+  .sport-visual-head .sport-visual-index { font-size:13px; }
+  .sport-visual-head-actions { gap:7px; }
+  .sport-3d-reset { min-height:27px; padding:4px 7px; font-size:7px; }
+  .sport-visual-controls { gap:4px; }
+  .sport-choice { min-height:35px; font-size:8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sport-3d-reset,.sport-choice { transition:none; }
+  .sport-3d-canvas { cursor:grab; }
+}
