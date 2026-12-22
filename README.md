@@ -1,15 +1,15 @@
 # Shuttle Slicers — Official Website
 
-An independent, student-led multi-sport community website with a dramatic charcoal, forest-green and crimson editorial identity. The site is a static information and publishing experience rather than an interactive sports platform: there is no login, dashboard, database, booking engine or complex client-side interaction.
+A light, editorial website for Shuttle Slicers, an independent student-led multi-sport community. The homepage pairs real community photography with an interactive four-sport vector illustration. Event information remains pre-rendered and easy to browse; there is no login, dashboard, database or booking engine.
 
 ## Technology
 
 - Semantic HTML5 pages generated at build time
-- Responsive dark editorial CSS with small vanilla JavaScript enhancements for mobile navigation and resilient image fallbacks
+- Responsive light editorial CSS and lightweight vanilla JavaScript for mobile navigation, resilient image fallbacks and the interactive sport selector
 - Node.js 20+ static-site generator using built-in modules only
 - Vercel static hosting with Git-connected deployments
 
-The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. No client framework, database or remote font dependency is required.
+The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. The sport selector changes the vector scene, title and caption without navigating away; keyboard arrows, Home and End are supported, and movement respects reduced-motion preferences. No client framework, database or remote font dependency is required.
 
 ## Run locally
 
@@ -98,8 +98,8 @@ The screenshot-provided logo is raster artwork, not a vector master. When an ori
 
 ```text
 content/events.json                  Tournament and archive source data
-public/assets/site.css               Charcoal / forest / crimson design system
-public/assets/site.js                Minimal navigation enhancement
+public/assets/site.css               Light editorial design system and interactive graphic styles
+public/assets/site.js                Navigation, image fallbacks and sport selector
 public/assets/shuttle-slicers-logo.png Official circular logo
 public/assets/og-cover.png           Social preview image
 public/favicon.png                   Browser icon
@@ -123,7 +123,7 @@ Remote public event photos and posters include a local `data-fallback` artwork. 
 
 The homepage includes a proof-of-work section with attributed event milestones from Shuttle Slicers' public update. The About page contains a distinct website/digital experience credit for Mohit Chaudhari, linking to his public professional profile. This credit does not assign an unverified organisational title.
 
-See `BRAND-GUIDE.md` and `CONTENT-VERIFICATION.md` for the institutional visual direction, brand safeguards, data provenance and source links.
+See `BRAND-GUIDE.md` and `CONTENT-VERIFICATION.md` for the light visual direction, brand safeguards, data provenance and source links.
 
 ## Latest update
 
@@ -132,9 +132,8 @@ This package includes branded local fallbacks for remote images, an updated offi
 
 ## Visual identity and public-information principles
 
-The site uses a charcoal black (#171717), forest green (#06110C) and crimson red (#A31C1B) visual system inspired by the first colour direction in the supplied UI Reel. Its art direction uses an image-led split homepage hero, oversized editorial typography, a restrained navigation and deliberate crimson accents. It remains an independent sports-community website, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The stack remains pre-rendered HTML, CSS, system fonts and minimal vanilla JavaScript.
+The site uses a light-first palette: warm white (#FFFDFA), soft warm surfaces (#F7F1E9), charcoal typography (#262321), logo red (#A83F3D) and muted gold (#E1B45E). Red is reserved for high-value actions and selected states; gold supports small details and visual hierarchy. Do not use a dark page theme or large dark background bands.
 
-## Signature visual direction
+The homepage leads with genuine Shuttle Slicers community photography, then presents an interactive vector sports graphic with selectable Badminton, Table Tennis, Chess and Athletics scenes. Each selection changes the illustration, title and supporting description. The graphic is a visual introduction to the community, not a sports simulator or a claim that these are the only activities offered.
 
-The chosen direction uses charcoal black `#171717`, forest green `#06110C` and crimson red `#A31C1B`, with warm white and grey for legibility. It is inspired by the first palette and image-led automotive hero in the supplied UI Reel, adapted to a real sports-community brand. The homepage uses a split composition: genuine Shuttle Slicers community photography on the left and oversized editorial display typography on a deep forest-green stage on the right. Crimson is reserved for the primary CTA, selected headline emphasis, navigation markers and a few meaningful event/result details. No lime accent remains in the visual system.
-
+Shuttle Slicers remains an independent, student-led sports community, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The stack remains pre-rendered HTML, CSS and lightweight vanilla JavaScript.
