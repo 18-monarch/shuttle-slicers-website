@@ -579,6 +579,7 @@ document.addEventListener('error', (event) => {
       const height = Math.max(1, stage.clientHeight);
       camera.aspect = width / height;
       camera.position.z = width < 420 ? 10.1 : width < 700 ? 9.4 : 8.6;
+      camera.lookAt(0, 0.62, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
     }
