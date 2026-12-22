@@ -192,19 +192,21 @@ const homeBody = `
     <div class="hero-copy">
       <span class="eyebrow"><span class="eyebrow-dot"></span> SPORTS &amp; COMMUNITY · AHMEDABAD</span>
       <h1 id="home-title">A stronger sporting<br/><em>community starts here.</em></h1>
-      <p>Shuttle Slicers is an Ahmedabad-based, student-led sports initiative connecting players through tournaments, events and community networks.</p>
-      <div class="hero-actions"><a class="button button-primary" href="/tournaments/">View tournaments ${icon('arrow')}</a><a class="button button-outline" href="/results/">Published results</a></div>
+      <p>Shuttle Slicers is an Ahmedabad-based, student-led sports initiative bringing people together through tournaments, events and sporting communities.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/tournaments/">Find your next game ${icon('arrow')}</a><a class="button button-outline" href="/about/">Discover Shuttle Slicers</a></div>
+      <div class="hero-proofline"><span class="hero-proofline-mark">${icon('shuttle')}</span><span><strong>More than match day.</strong><small>Sport · people · community</small></span></div>
       <div class="hero-footnote"><span class="footnote-line"></span><span>INDEPENDENT INITIATIVE · AHMEDABAD, GUJARAT</span></div>
     </div>
-    <div class="hero-visual hero-brand-visual">
-      <div class="institution-panel">
-        <div class="institution-panel-head"><span>ORGANISATION PROFILE</span><span>GUJARAT · INDIA</span></div>
-        <img src="/assets/shuttle-slicers-logo.webp" alt="Shuttle Slicers organisation logo" width="240" height="240" fetchpriority="high" />
-        <div class="institution-panel-copy"><strong>Shuttle Slicers</strong><span>Independent, student-led sports initiative</span></div>
-        <div class="institution-panel-meta"><div><span>FOCUS</span><strong>Sport &amp; community</strong></div><div><span>ACTIVITY</span><strong>Tournaments · player network</strong></div></div>
-      </div>
+    <div class="hero-visual hero-community-visual">
+      <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members gathered together in their official jerseys" width="900" height="1100" fetchpriority="high" decoding="async"/>
+      <div class="hero-photo-topline"><span>THE SHUTTLE SLICERS COMMUNITY</span><span>AHMEDABAD · IN</span></div>
+      <span class="hero-photo-index" aria-hidden="true">01</span>
+      <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>SPORTS &amp; COMMUNITY</small><strong>One community.<br/>Many ways to play.</strong></span></div>
+      <span class="hero-photo-side-label" aria-hidden="true">INDEPENDENT · STUDENT-LED</span>
     </div>
   </section>
+
+  <section class="home-sport-rail" aria-label="Sports and activities"><div class="container home-sport-rail-inner"><span class="home-sport-rail-label">A PLACE FOR EVERY GAME</span><div><span>BADMINTON</span><i></i><span>TABLE TENNIS</span><i></i><span>CHESS</span><i></i><span>ATHLETICS</span><i></i><span>AND MORE</span></div></div></section>
 
 
   ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>No upcoming tournaments are listed at present.</h2><p>New event details will be published here after dates and registration information are confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
