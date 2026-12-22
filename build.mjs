@@ -84,10 +84,10 @@ function header(active = '') {
           <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>SPORTS &amp; COMMUNITY</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">${nav}</nav>
-        <a class="header-cta" href="/tournaments/">Tournament calendar ${icon('arrow')}</a>
+        <a class="header-cta" href="/tournaments/">Find your next game ${icon('arrow')}</a>
         <details class="mobile-menu">
           <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
-          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/tournaments/">Tournament calendar ${icon('arrow')}</a></nav>
+          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/tournaments/">Find your next game ${icon('arrow')}</a></nav>
         </details>
       </div>
     </header>`;
@@ -119,7 +119,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#173b63" />
+  <meta name="theme-color" content="#171717" />
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="${canonical}" />
@@ -190,19 +190,19 @@ const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
   <section class="home-hero container" aria-labelledby="home-title">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="eyebrow-dot"></span> SPORTS &amp; COMMUNITY · AHMEDABAD</span>
-      <h1 id="home-title">A stronger sporting<br/><em>community starts here.</em></h1>
-      <p>Shuttle Slicers is an Ahmedabad-based, student-led sports initiative bringing people together through tournaments, events and sporting communities.</p>
-      <div class="hero-actions"><a class="button button-primary" href="/tournaments/">Find your next game ${icon('arrow')}</a><a class="button button-outline" href="/about/">Discover Shuttle Slicers</a></div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> SHUTTLE SLICERS · AHMEDABAD, INDIA</span>
+      <h1 id="home-title">YOUR GAME.<br/><em>YOUR PEOPLE.</em></h1>
+      <p>An independent, student-led sports initiative bringing players together through tournaments, shared experiences and a stronger sporting community.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/tournaments/">Explore tournaments ${icon('arrow')}</a><a class="button button-outline" href="/about/">Get to know us</a></div>
       <div class="hero-proofline"><span class="hero-proofline-mark">${icon('shuttle')}</span><span><strong>More than match day.</strong><small>Sport · people · community</small></span></div>
-      <div class="hero-footnote"><span class="footnote-line"></span><span>INDEPENDENT INITIATIVE · AHMEDABAD, GUJARAT</span></div>
+      <div class="hero-footnote"><span class="footnote-line"></span><span>INDEPENDENT · STUDENT-LED · MULTI-SPORT</span></div>
     </div>
     <div class="hero-visual hero-community-visual">
-      <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members gathered together in their official jerseys" width="900" height="1100" fetchpriority="high" decoding="async"/>
-      <div class="hero-photo-topline"><span>THE SHUTTLE SLICERS COMMUNITY</span><span>AHMEDABAD · IN</span></div>
+      <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in their official black and white jerseys" width="900" height="1100" fetchpriority="high" decoding="async"/>
+      <div class="hero-photo-topline"><span>THE SHUTTLE SLICERS COMMUNITY</span><span>01 / 03</span></div>
       <span class="hero-photo-index" aria-hidden="true">01</span>
       <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>SPORTS &amp; COMMUNITY</small><strong>One community.<br/>Many ways to play.</strong></span></div>
-      <span class="hero-photo-side-label" aria-hidden="true">INDEPENDENT · STUDENT-LED</span>
+      <span class="hero-photo-side-label" aria-hidden="true">AHMEDABAD · GUJARAT · INDIA</span>
     </div>
   </section>
 
