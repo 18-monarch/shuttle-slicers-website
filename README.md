@@ -85,7 +85,7 @@ The standings will then appear on `/results/` and the matching tournament page. 
 
 ## Brand and media assets
 
-- `public/assets/shuttle-slicers-logo.webp` — the official circular Shuttle Slicers logo extracted from the screenshot supplied by the organisation. It is used in the header, homepage brand panel, footer and social artwork.
+- `public/assets/shuttle-slicers-logo.webp` — the official circular Shuttle Slicers logo extracted from the screenshot supplied by the organisation. It is used in the header, homepage photo caption, footer and social artwork.
 - `public/favicon.svg` — favicon derived from the same official logo.
 - `content/results.json` — verified public scoreboard snapshots, separate from full category-wise event result sheets.
 - `public/assets/og-cover.svg` — social sharing image using the real logo and the organisation's "Your game. Your people." line.
@@ -136,5 +136,7 @@ The site uses a restrained navy, white and muted-gold system with a responsive m
 
 ## Signature accent colour
 
-The visual system preserves institutional navy, white and muted gold, with one controlled coral accent: `#B84F3A`. Coral is reserved for primary calls to action, the homepage headline highlight, active navigation, featured-event markers, selected proof-point numbers and first-place result emphasis. Navy remains the structural colour; gold remains the formal secondary accent. Use coral dark `#963D2D` for hover and accessible text, and pale coral `#FBEDE8` only for subtle supporting surfaces. Do not introduce unrelated accent colours or apply coral to every label.
+The visual system preserves institutional navy, white and muted gold, with one unexpected electric-lime accent: `#C8EF55`. Lime is used as a deliberate high-contrast surface for the homepage headline, primary actions, selected proof points, active navigation markers and first-place result emphasis. Use deep navy `#102D4F` text on lime surfaces; pale lime `#F1F8D8` is reserved for quiet supporting backgrounds. Do not use lime as small text on white, recolour the supplied logo, or introduce unrelated accent colours.
+
+The homepage composition pairs oversized editorial typography with a verified Shuttle Slicers community photograph, the organisation logo as a compact brand signature, and a compact sports rail. The same navy/lime visual language carries through tournament, event, results and organisation pages while factual status colours remain separate.
 
