@@ -27,11 +27,16 @@ Use white space and surface contrast to structure pages. Avoid full-bleed dark s
 - Editorial serif display headings for warmth and personality.
 - Keep labels compact and readable; avoid overly dense uppercase text.
 
-## Interactive sport graphic
+## Interactive 3D sports playground
 
-The homepage graphic contains four selectable vector scenes: Badminton, Table Tennis, Chess and Athletics. Selecting a sport changes the scene and the accompanying heading and description. The selected option uses a clear active state. Controls must remain usable on touch screens and with a keyboard; arrow keys move between options, Home and End jump to the first or last option, and reduced-motion preferences disable decorative motion.
+The homepage uses a real-time Three.js 3D diorama on a warm, light canvas. Its procedural models include a badminton court with a racket and shuttlecock, a table-tennis table with paddles and ball, a chessboard with pieces, and an athletics track with a running figure.
 
-This is an illustrative community feature, not a playable sports simulation. Keep the artwork friendly, distinctive and instantly understandable at both desktop and mobile sizes.
+Visitors can switch between the four models. Drag horizontally or vertically with a mouse or touch to orbit the selected scene; use the arrow keys when the canvas is focused, and use Reset view to restore its starting angle. The model has restrained idle movement, soft lighting and shadows, and a plinth that visually connects the four sports.
+
+The Three.js module is pinned to version 0.188.0 and is loaded only when the playground approaches the viewport. The 2D SVG scenes remain in the page as a fallback if WebGL or the CDN cannot load. Reduced-motion settings disable decorative animation while leaving direct interaction available.
+
+This is a visual community feature, not a playable sports simulator. Keep the interface legible and light; avoid dark gaming aesthetics, neon glow, excessive motion or a cluttered control panel.
+
 
 ## Images and media
 
