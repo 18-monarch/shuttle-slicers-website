@@ -12,8 +12,11 @@ The website uses a **modern institutional sports-community** visual direction: c
 - White: #ffffff
 - Cool page background: #f6f8fb
 - Pale blue-grey surface: #edf2f7
-- Muted gold accent: #b18a4a
-- Brand red: retained only as a limited supporting brand colour
+- Muted gold: #b18a4a, reserved for formal details and secondary emphasis
+- **Signature coral accent: #B84F3A**, used sparingly for primary actions, key highlights, active navigation, featured-event details and winner emphasis
+- Coral dark tone: #963D2D for accessible text and hover states; pale coral: #FBEDE8 for restrained backgrounds
+
+The visual hierarchy follows one-accent discipline: navy provides institutional structure, gold preserves the established identity, and coral supplies the unexpected moment of energy. Coral is not used as a general background or applied to every label.
 
 ### Typography
 - System font stack for navigation, headings and body copy.
