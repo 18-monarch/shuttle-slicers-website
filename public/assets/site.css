@@ -960,159 +960,397 @@ h1 em,h2 em,h3 em{color:#9a783f;font-style:normal;font-weight:750}
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 
-/* Distinctive accent system — one controlled coral, grounded by navy and gold. */
+/* Signature accent system — institutional navy with one unexpected electric-lime accent. */
 :root {
-  --accent: #B84F3A;
-  --accent-strong: #963D2D;
-  --accent-soft: #FBEDE8;
-  --accent-line: #E9B9AD;
-  --accent-shadow: rgba(184, 79, 58, .16);
+  --accent: #C8EF55;
+  --accent-strong: #B4DC3D;
+  --accent-soft: #F1F8D8;
+  --accent-line: #D9EC9E;
+  --accent-shadow: rgba(200, 239, 85, .22);
   --brand-red: var(--accent);
   --brand-coral: var(--accent);
+  --brand-gold: #C9A76A;
 }
 
-:focus-visible {
-  outline-color: var(--accent);
-}
+::selection { background: var(--accent); color: #102D4F; }
+:focus-visible { outline: 3px solid #102D4F; outline-offset: 3px; box-shadow: 0 0 0 5px var(--accent); }
+a, button { touch-action: manipulation; }
 
-::selection {
-  background: #F5D9D1;
-  color: #6F2C21;
-}
-
-/* The first impression: one unmistakable accent, not a rainbow of highlights. */
-.hero-copy h1 em {
-  color: var(--accent-strong);
-}
-
-.eyebrow-dot,
-.footnote-line {
-  background: var(--accent);
-}
-
-.eyebrow-dot {
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-.hero-footnote .footnote-line {
-  background: var(--accent);
-}
-
-.nav-link::after {
-  background: var(--accent);
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-  color: var(--accent-strong);
-}
-
-/* Primary actions are the clearest and most consistent use of the accent. */
-.header-cta,
-.mobile-cta,
-.button-primary {
+/* Navigation: quiet structure, with the lime reserved for the active state. */
+.topline { background: #102D4F; color: #D8E3EF; }
+.site-header { background: rgba(255,255,255,.97); border-bottom-color: #D8E1EB; }
+.brand-copy strong { color: #173B63; }
+.nav-link { color: #344C66; }
+.nav-link::after { background: var(--accent); height: 3px; }
+.nav-link:hover, .nav-link.is-active { color: #102D4F; }
+.header-cta, .mobile-cta, .button-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: #102D4F;
+  font-weight: 800;
 }
-
-.header-cta:hover,
-.mobile-cta:hover,
-.button-primary:hover {
+.header-cta:hover, .mobile-cta:hover, .button-primary:hover {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
-  box-shadow: 0 5px 16px var(--accent-shadow);
+  color: #102D4F;
+  box-shadow: 0 7px 18px var(--accent-shadow);
 }
+.button-outline { border-color: #A8B7C8; color: #173B63; }
+.button-outline:hover { border-color: #173B63; background: #EDF2F7; color: #102D4F; }
+.button-quiet:hover, .text-link:hover { color: #173B63; }
+.eyebrow { color: #80602E; }
+.eyebrow-dot { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 
-.button-outline:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+/* Homepage hero: real community photography replaces the logo-only hero card. */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1.02fr) minmax(360px, .88fr);
+  align-items: center;
+  gap: clamp(42px, 6vw, 82px);
+  padding-top: 76px;
+  padding-bottom: 82px;
 }
-
-.text-link:hover {
-  color: var(--accent-strong);
-}
-
-/* Event discovery: small, intentional signals around featured and interactive content. */
-.notice-board {
-  border-left: 3px solid var(--accent);
-  padding-left: 24px;
-}
-
-.feature-event-card {
-  border-top: 3px solid var(--accent);
-}
-
-.feature-image-label {
+.home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 15%;
+  right: -32px;
+  width: 39%;
+  height: 70%;
   background: var(--accent);
+  clip-path: polygon(15% 0, 100% 0, 100% 85%, 0 100%);
+  opacity: .9;
+}
+.hero-copy { max-width: 650px; padding: 0; }
+.hero-copy .eyebrow { color: #78602D; }
+.hero-copy h1 {
+  max-width: 700px;
+  margin: 23px 0 22px;
+  color: #102D4F;
+  font-size: clamp(52px, 5.5vw, 76px);
+  font-weight: 850;
+  line-height: .99;
+  letter-spacing: -.065em;
+}
+.hero-copy h1 em {
+  display: inline-block;
+  margin-top: .11em;
+  padding: .055em .14em .105em;
+  background: var(--accent);
+  color: #102D4F;
+  font-style: normal;
+  font-weight: 850;
+  line-height: 1.02;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hero-copy > p {
+  max-width: 535px;
+  margin-bottom: 0;
+  color: #506176;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.hero-actions { margin-top: 28px; gap: 12px; }
+.hero-proofline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 33px;
+}
+.hero-proofline-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: #102D4F;
+}
+.hero-proofline-mark .icon { width: 21px; height: 21px; }
+.hero-proofline > span:last-child { display: flex; flex-direction: column; gap: 1px; }
+.hero-proofline strong { color: #173B63; font-size: 12px; font-weight: 800; }
+.hero-proofline small { color: #718197; font-size: 10px; letter-spacing: .04em; }
+.hero-footnote { display: flex; align-items: center; gap: 10px; margin-top: 34px; color: #718197; font-size: 8px; letter-spacing: .13em; }
+.footnote-line { width: 30px; height: 2px; background: var(--accent); }
+
+.hero-community-visual {
+  position: relative;
+  min-height: 520px;
+  height: min(58vw, 610px);
+  overflow: visible;
+  isolation: isolate;
+  background: #DCE5ED;
+  border: 0;
+  box-shadow: none;
+}
+.hero-community-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -17px;
+  right: -17px;
+  bottom: 42px;
+  left: 42px;
+  background: var(--accent);
+}
+.hero-community-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 13px;
+  border: 1px solid rgba(255,255,255,.48);
+  pointer-events: none;
+}
+.hero-community-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.hero-photo-topline {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  background: rgba(16,45,79,.86);
+  color: #F4F7FA;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.hero-photo-index {
+  position: absolute;
+  z-index: 3;
+  top: 76px;
+  right: -13px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: var(--accent);
+  color: #102D4F;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+.hero-photo-caption {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 17px;
+  background: #102D4F;
   color: #fff;
 }
-
-.feature-date {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+.hero-photo-caption img {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border: 2px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: #fff;
+}
+.hero-photo-caption > span { display: flex; flex-direction: column; gap: 3px; }
+.hero-photo-caption small { color: var(--accent); font-size: 8px; font-weight: 800; letter-spacing: .15em; }
+.hero-photo-caption strong { color: #fff; font-size: 17px; font-weight: 800; line-height: 1.18; }
+.hero-photo-side-label {
+  position: absolute;
+  z-index: 3;
+  left: -34px;
+  bottom: 76px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #173B63;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .16em;
 }
 
-.feature-date strong {
-  color: var(--accent-strong);
+.home-sport-rail { background: #fff; border-top: 1px solid #DCE4ED; border-bottom: 1px solid #DCE4ED; }
+.home-sport-rail-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
+.home-sport-rail-label { color: #8A6A34; font-size: 8px; font-weight: 900; letter-spacing: .16em; white-space: nowrap; }
+.home-sport-rail-inner > div { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 13px; }
+.home-sport-rail-inner > div span { color: #173B63; font-size: 9px; font-weight: 850; letter-spacing: .1em; }
+.home-sport-rail-inner > div i { width: 6px; height: 6px; display: block; background: var(--accent); transform: rotate(45deg); }
 
-.event-card {
-  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+/* Event discovery and notices. Keep system status colours independent of the brand accent. */
+.public-notice-section { background: #EDF2F7; border-color: #DCE4ED; }
+.notice-board { border-left: 4px solid var(--accent); padding-left: 24px; }
+.feature-event-section { padding: 76px 0 82px; background: #102D4F; border-block: 0; }
+.feature-event-section .section-heading { border-color: rgba(255,255,255,.2); }
+.feature-event-section .section-heading h2 { color: #fff; }
+.feature-event-section .section-heading p { color: #C6D3E0; }
+.feature-event-section .section-heading .eyebrow { color: var(--accent); }
+.feature-event-section .section-heading .text-link { color: var(--accent); }
+.feature-event-card { border: 0; border-top: 5px solid var(--accent); box-shadow: 0 20px 50px rgba(0,0,0,.16); }
+.feature-image-label { background: var(--accent); color: #102D4F; font-weight: 900; }
+.feature-date { background: var(--accent); color: #102D4F; }
+.feature-date strong { color: #102D4F; }
+.event-card { border-color: #D7E0EA; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.event-card:hover { border-color: var(--accent-strong); transform: translateY(-4px); box-shadow: 0 14px 28px rgba(21,44,70,.11); }
+.image-tag { color: #102D4F; background: var(--accent); border: 0; font-weight: 900; }
+.event-card-content h3 a:hover { color: #173B63; text-decoration: underline; text-decoration-color: var(--accent-strong); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.event-card-location .icon { color: #8D6A34; }
+.empty-card { border-left: 4px solid var(--accent); }
+.status-upcoming { background: #E7F0E9; color: #2D6846; }
+.status-past { background: #EDF1F5; color: #536579; }
+
+/* A clear sports chapter, contrasted against the lighter editorial sections. */
+.sport-strip { padding-block: 76px; background: #102D4F; border: 0; color: #fff; }
+.sport-strip-intro h2 { color: #fff; font-size: clamp(34px, 4vw, 48px); }
+.sport-strip-intro h2 em { color: var(--accent); font-style: normal; font-weight: 850; }
+.sport-strip-intro p { color: #C6D3E0; }
+.sport-strip-intro .eyebrow { color: var(--accent); }
+.sport-strip-intro .text-link { color: var(--accent); }
+.sport-list, .sport-list > div { border-color: rgba(255,255,255,.2); }
+.sport-list > div > span { color: var(--accent); font-weight: 900; }
+.sport-list strong { color: #fff; font-size: 20px; font-weight: 800; }
+.sport-list small { color: #B6C7D8; }
+
+.player-groups-section { background: #fff; border-block-color: #DCE4ED; }
+.player-groups-copy h2 { color: #102D4F; }
+.player-groups-copy h2 em { padding: 0 .08em; background: var(--accent); color: #102D4F; font-style: normal; }
+.player-groups-copy .eyebrow { color: #80602E; }
+.player-group-stats article { background: #F6F8FB; border-color: #DCE4ED; }
+.player-group-stats article:first-child { background: var(--accent); border-color: var(--accent); }
+.player-group-stats article:first-child strong, .player-group-stats article:first-child span { color: #102D4F; }
+.player-group-stats article strong { color: #173B63; }
+.player-sports { border-color: #DCE4ED; }
+.player-sports > span { color: #80602E; }
+
+.community-media-note { background: #102D4F; border: 0; color: #fff; }
+.community-media-note .eyebrow { color: var(--accent); }
+.community-media-note h3 { color: #fff; }
+.community-media-note p { color: #C6D3E0; }
+.community-media-note .text-link { color: var(--accent); }
+
+/* Proof points: a single highlighted card makes the accent memorable. */
+.proof-of-work-section, .about-proof-section { background: #EDF2F7; border-color: #DCE4ED; }
+.proof-heading h2, .about-proof-heading h2 { color: #102D4F; }
+.proof-heading p, .about-proof-heading p { color: #536579; }
+.proof-stats article, .about-proof-grid article { background: #fff; border-color: #D7E0EA; }
+.proof-stats article:first-child { background: var(--accent); border-color: var(--accent); }
+.proof-stats article:first-child > strong,
+.proof-stats article:first-child > strong span,
+.proof-stats article:first-child > small,
+.proof-stats article:first-child > p { color: #102D4F; }
+.proof-stats article > strong, .about-proof-grid article > strong { color: #173B63; }
+.proof-stats article > small { color: #80602E; }
+.proof-stats article > p, .proof-footnote span { color: #536579; }
+.proof-footnote { border-color: #D2DCE7; }
+
+/* Results, standings and event detail pages use the same accent logic. */
+.results-banner { background: #102D4F; }
+.results-banner h2, .results-banner h2 em { color: #fff; }
+.results-banner h2 em { color: var(--accent); font-style: normal; }
+.results-banner p { color: #D5DFEB; }
+.results-banner .eyebrow { color: var(--accent); }
+.results-banner .button-light { background: var(--accent); color: #102D4F; font-weight: 850; }
+.results-intro-note { background: #EDF2F7; border-left-color: var(--accent); }
+.result-icon { background: var(--accent-soft); color: #173B63; }
+.result-podium > div { background: #EDF2F7; border-color: #DCE4ED; }
+.result-podium > div:first-child { background: var(--accent); border-color: var(--accent); }
+.result-podium > div:first-child span, .result-podium > div:first-child b { color: #102D4F; }
+.result-podium > div:first-child strong { color: #102D4F; }
+.result-archive-row > a:hover { color: #102D4F; border-color: var(--accent-strong); }
+.result-state { background: #EDF2F7; }
+.archive-note, .contact-aside, .sidebar-contact { border-color: #DCE4ED; }
+.archive-note { border-left: 4px solid var(--accent); }
+.page-intro::before { background: #EDF2F7; border-color: #DCE4ED; }
+.page-intro h1 em, .detail-hero h1 em {
+  display: inline;
+  padding: 0 .1em .04em;
+  background: var(--accent);
+  color: #102D4F;
+  font-style: normal;
+  font-weight: 850;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
+.detail-hero h1 em { line-height: 1.2; }
+.category-list li::before { color: #173B63; }
+.note-card { border-left-color: var(--accent); }
+.detail-location .icon, .sidebar-fact > span .icon { color: #8D6A34; }
+.back-link:hover, .detail-next > a:hover, .contact-links > a:hover strong { color: #173B63; }
+.about-principles, .about-cta { background: #EDF2F7; }
+.principle-grid article { border-color: #D2DCE7; }
+.principle-grid article > span { color: #80602E; }
+.contact-links > span .icon, .contact-links > a > .icon { color: #8D6A34; }
 
-.event-card:hover {
-  border-color: var(--accent-line);
+/* Finish with the same navy/citrus relationship across the organisation footer. */
+.site-footer { background: #102D4F; border-top: 5px solid var(--accent); }
+.footer-label { color: var(--accent); }
+.footer-column a:hover, .footer-bottom a { color: var(--accent); }
+.footer-bottom a { font-weight: 800; }
+.footer-column a { color: #E0E8F1; }
+.footer-disclaimer, .footer-bottom { border-color: rgba(221,233,245,.17); }
+
+/* Tablet and mobile composition. The image remains a meaningful part of the story. */
+@media (max-width: 980px) {
+  .home-hero { grid-template-columns: minmax(0,1fr) minmax(300px,.88fr); gap: 38px; padding-top: 62px; padding-bottom: 68px; }
+  .hero-copy h1 { font-size: clamp(46px,6vw,64px); }
+  .hero-community-visual { min-height: 455px; height: 54vw; }
+  .home-hero::before { right: -24px; width: 40%; }
 }
-
-.event-card-content h3 a:hover {
-  color: var(--accent-strong);
+@media (max-width: 820px) {
+  .home-hero { grid-template-columns: minmax(0,1fr) minmax(285px,.88fr); gap: 28px; }
+  .hero-community-visual { min-height: 420px; }
+  .home-sport-rail-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding-block: 15px; }
+  .home-sport-rail-inner > div { justify-content: flex-start; gap: 10px; }
+  .sport-strip { padding-block: 60px; }
 }
-
-.image-tag {
-  color: var(--accent-strong);
-  border-color: var(--accent-line);
-}
-
-/* Proof and results: use the accent to guide attention, not to imply status. */
-.proof-stats article > strong,
-.about-proof-grid article > strong {
-  color: var(--accent-strong);
-}
-
-.result-icon {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-}
-
-.result-podium > div:first-child {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
-}
-
-.result-podium > div:first-child span,
-.result-podium > div:first-child b {
-  color: var(--accent-strong);
-}
-
-.result-archive-row > a:hover {
-  color: var(--accent-strong);
-  border-color: var(--accent);
-}
-
-/* Keep the official navy/gold structure intact; coral is reserved for interaction. */
 @media (max-width: 620px) {
-  .notice-board {
-    padding-left: 16px;
-  }
+  .home-hero { display: flex; flex-direction: column; align-items: stretch; gap: 34px; padding-top: 44px; padding-bottom: 48px; }
+  .home-hero::before { top: auto; right: -18px; bottom: 30px; width: 76%; height: 340px; }
+  .hero-copy h1 { max-width: 100%; margin: 19px 0 17px; font-size: clamp(40px,11vw,54px); line-height: 1.02; }
+  .hero-copy > p { font-size: 13px; line-height: 1.75; }
+  .hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-actions .button { width: 100%; }
+  .hero-proofline { margin-top: 24px; }
+  .hero-footnote { margin-top: 24px; font-size: 7px; }
+  .hero-community-visual { width: calc(100% - 12px); min-height: 0; height: auto; aspect-ratio: .88; margin-left: 12px; }
+  .hero-community-visual::before { top: -10px; right: -10px; bottom: 28px; left: 28px; }
+  .hero-photo-topline { top: 12px; left: 12px; right: 12px; padding: 9px; font-size: 6px; }
+  .hero-photo-index { top: 58px; right: -9px; width: 45px; height: 45px; font-size: 15px; }
+  .hero-photo-caption { left: 12px; right: 12px; bottom: 12px; gap: 10px; padding: 11px; }
+  .hero-photo-caption img { width: 46px; height: 46px; }
+  .hero-photo-caption strong { font-size: 14px; }
+  .hero-photo-caption small { font-size: 7px; }
+  .hero-photo-side-label { display: none; }
+  .home-sport-rail-inner { gap: 9px; }
+  .home-sport-rail-inner > div { justify-content: flex-start; gap: 7px; }
+  .home-sport-rail-inner > div span { font-size: 8px; }
+  .home-sport-rail-inner > div i { width: 5px; height: 5px; }
+  .notice-board { padding-left: 16px; }
+  .feature-event-section { padding: 52px 0; }
+  .feature-event-section .section-heading h2 { font-size: 29px; }
+  .sport-strip { padding-block: 54px; }
+  .community-media-note { min-height: 220px; }
+  .proof-stats article:first-child { grid-column: 1 / -1; min-height: 112px; }
+  .results-banner .button { margin-top: 21px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .event-card,
-  .header-cta,
-  .button {
-    transition: none;
-  }
+  .event-card, .header-cta, .button { transition: none; }
 }
 
