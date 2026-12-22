@@ -1,7 +1,7 @@
 # Shuttle Slicers — Website Brand & Credibility Guide
 
 ## Brand source
-The circular Shuttle Slicers athlete emblem supplied by the organisation remains the primary brand mark. The website uses that logo across the header, homepage profile panel, footer, favicon and social-sharing artwork. A vector master can replace the supplied raster artwork when the organisation provides its original export.
+The circular Shuttle Slicers athlete emblem supplied by the organisation remains the primary brand mark. The website uses that logo across the header, homepage photo caption, footer, favicon and social-sharing artwork. A vector master can replace the supplied raster artwork when the organisation provides its original export.
 
 ## Website identity
 The website uses a **modern institutional sports-community** visual direction: clear information hierarchy, disciplined spacing, accessible contrast, structured event records and a restrained formal tone. It is designed to feel organised and credible without implying government ownership, statutory authority, or government endorsement.
@@ -13,10 +13,10 @@ The website uses a **modern institutional sports-community** visual direction: c
 - Cool page background: #f6f8fb
 - Pale blue-grey surface: #edf2f7
 - Muted gold: #b18a4a, reserved for formal details and secondary emphasis
-- **Signature coral accent: #B84F3A**, used sparingly for primary actions, key highlights, active navigation, featured-event details and winner emphasis
-- Coral dark tone: #963D2D for accessible text and hover states; pale coral: #FBEDE8 for restrained backgrounds
+- **Signature electric-lime accent: #C8EF55**, used as a deliberate high-contrast surface for the homepage headline, primary actions, selected proof points, active navigation markers and first-place emphasis
+- Deep navy text: #102D4F on lime surfaces for strong contrast; soft lime: #F1F8D8 for quiet supporting backgrounds
 
-The visual hierarchy follows one-accent discipline: navy provides institutional structure, gold preserves the established identity, and coral supplies the unexpected moment of energy. Coral is not used as a general background or applied to every label.
+The visual hierarchy follows one-accent discipline: navy provides institutional structure, gold preserves the established identity, and electric lime supplies the unexpected moment of energy. Use lime as a purposeful block or marker, not as small text on white. Do not recolour the supplied organisation logo.
 
 ### Typography
 - System font stack for navigation, headings and body copy.
@@ -42,3 +42,8 @@ The site distinguishes organisation evidence from personal professional credit. 
 - Prioritise tournaments, event information, results, the archive and player-network access.
 - Publish results only when supported by an official or publicly traceable source.
 - Do not invent winners, scores, event details, affiliations, partners, contacts or notices.
+
+
+## Homepage art direction
+
+The homepage hero uses a verified public Shuttle Slicers community photograph, with the organisation logo retained as a compact brand signature in the photo caption. The composition is intentionally editorial: oversized typography, one lime highlight, a dark photographic caption panel and a compact sports rail. The sports, events and results pages reuse the same navy/lime relationship while keeping factual status colours (such as the upcoming-event indicator) distinct from the brand accent.
