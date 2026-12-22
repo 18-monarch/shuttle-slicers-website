@@ -1,15 +1,15 @@
 # Shuttle Slicers — Official Website
 
-A light, editorial website for Shuttle Slicers, an independent student-led multi-sport community. The homepage pairs real community photography with an interactive four-sport vector illustration. Event information remains pre-rendered and easy to browse; there is no login, dashboard, database or booking engine.
+A light, editorial website for Shuttle Slicers, an independent student-led multi-sport community. The homepage pairs real community photography with a custom interactive 3D sports playground. Event information remains pre-rendered and easy to browse; there is no login, dashboard, database or booking engine.
 
 ## Technology
 
 - Semantic HTML5 pages generated at build time
-- Responsive light editorial CSS and lightweight vanilla JavaScript for mobile navigation, resilient image fallbacks and the interactive sport selector
+- Responsive light editorial CSS and vanilla JavaScript for mobile navigation, image fallbacks and the interactive Three.js sports playground
 - Node.js 20+ static-site generator using built-in modules only
 - Vercel static hosting with Git-connected deployments
 
-The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. The sport selector changes the vector scene, title and caption without navigating away; keyboard arrows, Home and End are supported, and movement respects reduced-motion preferences. No client framework, database or remote font dependency is required.
+The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. The homepage's 3D playground is built from procedural Three.js geometry and loads the pinned Three.js 0.188.0 browser module on demand when the playground approaches the viewport. Visitors can switch between four sports and rotate the models by dragging with a mouse or touch; arrow keys rotate the focused scene, and the reset control restores the camera. If WebGL or the CDN is unavailable, the accessible illustrated scenes remain as a fallback. Motion respects reduced-motion preferences. No client framework, database or npm runtime dependency is required.
 
 ## Run locally
 
@@ -98,8 +98,8 @@ The screenshot-provided logo is raster artwork, not a vector master. When an ori
 
 ```text
 content/events.json                  Tournament and archive source data
-public/assets/site.css               Light editorial design system and interactive graphic styles
-public/assets/site.js                Navigation, image fallbacks and sport selector
+public/assets/site.css               Light editorial system, WebGL canvas and playground styles
+public/assets/site.js                Navigation, media fallbacks and lazy-loaded 3D playground
 public/assets/shuttle-slicers-logo.png Official circular logo
 public/assets/og-cover.png           Social preview image
 public/favicon.png                   Browser icon
@@ -123,7 +123,7 @@ Remote public event photos and posters include a local `data-fallback` artwork. 
 
 The homepage includes a proof-of-work section with attributed event milestones from Shuttle Slicers' public update. The About page contains a distinct website/digital experience credit for Mohit Chaudhari, linking to his public professional profile. This credit does not assign an unverified organisational title.
 
-See `BRAND-GUIDE.md` and `CONTENT-VERIFICATION.md` for the light visual direction, brand safeguards, data provenance and source links.
+See `BRAND-GUIDE.md` and `CONTENT-VERIFICATION.md` for the light visual direction, 3D art direction, brand safeguards, data provenance and source links.
 
 ## Latest update
 
@@ -134,6 +134,6 @@ This package includes branded local fallbacks for remote images, an updated offi
 
 The site uses a light-first palette: warm white (#FFFDFA), soft warm surfaces (#F7F1E9), charcoal typography (#262321), logo red (#A83F3D) and muted gold (#E1B45E). Red is reserved for high-value actions and selected states; gold supports small details and visual hierarchy. Do not use a dark page theme or large dark background bands.
 
-The homepage leads with genuine Shuttle Slicers community photography, then presents an interactive vector sports graphic with selectable Badminton, Table Tennis, Chess and Athletics scenes. Each selection changes the illustration, title and supporting description. The graphic is a visual introduction to the community, not a sports simulator or a claim that these are the only activities offered.
+The homepage leads with genuine Shuttle Slicers community photography, followed by a real-time Three.js 3D diorama with custom geometry for Badminton, Table Tennis, Chess and Athletics. Visitors can change models and orbit the scene by mouse, touch or keyboard. Three.js is loaded lazily from a pinned CDN version; a 2D vector illustration remains available as a graceful fallback.
 
-Shuttle Slicers remains an independent, student-led sports community, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The stack remains pre-rendered HTML, CSS and lightweight vanilla JavaScript.
+Shuttle Slicers remains an independent, student-led sports community, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The publishing stack remains pre-rendered HTML, CSS and lightweight vanilla JavaScript.
