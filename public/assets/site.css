@@ -959,3 +959,160 @@ h1 em,h2 em,h3 em{color:#9a783f;font-style:normal;font-weight:750}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Distinctive accent system — one controlled coral, grounded by navy and gold. */
+:root {
+  --accent: #B84F3A;
+  --accent-strong: #963D2D;
+  --accent-soft: #FBEDE8;
+  --accent-line: #E9B9AD;
+  --accent-shadow: rgba(184, 79, 58, .16);
+  --brand-red: var(--accent);
+  --brand-coral: var(--accent);
+}
+
+:focus-visible {
+  outline-color: var(--accent);
+}
+
+::selection {
+  background: #F5D9D1;
+  color: #6F2C21;
+}
+
+/* The first impression: one unmistakable accent, not a rainbow of highlights. */
+.hero-copy h1 em {
+  color: var(--accent-strong);
+}
+
+.eyebrow-dot,
+.footnote-line {
+  background: var(--accent);
+}
+
+.eyebrow-dot {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.hero-footnote .footnote-line {
+  background: var(--accent);
+}
+
+.nav-link::after {
+  background: var(--accent);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--accent-strong);
+}
+
+/* Primary actions are the clearest and most consistent use of the accent. */
+.header-cta,
+.mobile-cta,
+.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.header-cta:hover,
+.mobile-cta:hover,
+.button-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  box-shadow: 0 5px 16px var(--accent-shadow);
+}
+
+.button-outline:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.text-link:hover {
+  color: var(--accent-strong);
+}
+
+/* Event discovery: small, intentional signals around featured and interactive content. */
+.notice-board {
+  border-left: 3px solid var(--accent);
+  padding-left: 24px;
+}
+
+.feature-event-card {
+  border-top: 3px solid var(--accent);
+}
+
+.feature-image-label {
+  background: var(--accent);
+  color: #fff;
+}
+
+.feature-date {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.feature-date strong {
+  color: var(--accent-strong);
+}
+
+.event-card {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.event-card:hover {
+  border-color: var(--accent-line);
+}
+
+.event-card-content h3 a:hover {
+  color: var(--accent-strong);
+}
+
+.image-tag {
+  color: var(--accent-strong);
+  border-color: var(--accent-line);
+}
+
+/* Proof and results: use the accent to guide attention, not to imply status. */
+.proof-stats article > strong,
+.about-proof-grid article > strong {
+  color: var(--accent-strong);
+}
+
+.result-icon {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.result-podium > div:first-child {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.result-podium > div:first-child span,
+.result-podium > div:first-child b {
+  color: var(--accent-strong);
+}
+
+.result-archive-row > a:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+/* Keep the official navy/gold structure intact; coral is reserved for interaction. */
+@media (max-width: 620px) {
+  .notice-board {
+    padding-left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .header-cta,
+  .button {
+    transition: none;
+  }
+}
+
