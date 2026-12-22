@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">Shuttle Slicers — Sports and Community</title>
-<desc id="desc">An independent, student-led sports initiative based in Ahmedabad, Gujarat.</desc>
+<title id="title">Shuttle Slicers — Your game. Your people.</title>
+<desc id="desc">An independent, student-led multi-sport community based in Ahmedabad, Gujarat.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eaf0f6"/></linearGradient>
-  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#173b63" stroke-opacity=".055"/></pattern>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06110C"/><stop offset="1" stop-color="#171717"/></linearGradient>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#F2F1EC" stroke-opacity=".035"/></pattern>
 </defs>
-<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
-<rect width="1200" height="16" fill="#173b63"/><rect y="16" width="1200" height="7" fill="#C8EF55"/>
-<rect x="70" y="70" width="1060" height="490" rx="4" fill="#ffffff" stroke="#d7e0ea"/>
-<image href="/assets/shuttle-slicers-logo.webp" x="115" y="145" width="330" height="330"/>
-<path d="M500 135V495" stroke="#dce4ed" stroke-width="2"/>
-<text x="560" y="190" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#8d6a34">AHMEDABAD · GUJARAT · INDIA</text>
-<text x="560" y="285" font-family="Arial,sans-serif" font-size="64" font-weight="800" fill="#173b63">SHUTTLE</text>
-<text x="560" y="360" font-family="Arial,sans-serif" font-size="64" font-weight="800" fill="#173b63">SLICERS</text>
-<rect x="560" y="390" width="118" height="8" rx="4" fill="#C8EF55"/>
-<text x="560" y="418" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="2" fill="#526579">SPORTS &amp; COMMUNITY</text>
-<text x="560" y="470" font-family="Arial,sans-serif" font-size="18" fill="#718197">Independent · Student-led · Multi-sport</text>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#grid)"/>
+<rect width="12" height="630" fill="#A31C1B"/>
+<rect x="62" y="58" width="1076" height="514" fill="none" stroke="#F2F1EC" stroke-opacity=".18"/>
+<image href="/assets/shuttle-slicers-logo.webp" x="106" y="145" width="300" height="300"/>
+<path d="M470 112V518" stroke="#F2F1EC" stroke-opacity=".2" stroke-width="1"/>
+<text x="530" y="166" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#C8CEC7">AHMEDABAD · GUJARAT · INDIA</text>
+<text x="525" y="286" font-family="Georgia,serif" font-size="92" letter-spacing="-4" fill="#F2F1EC">YOUR GAME.</text>
+<text x="525" y="386" font-family="Georgia,serif" font-size="92" letter-spacing="-4" fill="#A31C1B">YOUR PEOPLE.</text>
+<rect x="530" y="432" width="118" height="6" fill="#A31C1B"/>
+<text x="530" y="482" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="3" fill="#F2F1EC">SPORTS &amp; COMMUNITY</text>
+<text x="530" y="520" font-family="Arial,sans-serif" font-size="16" letter-spacing="2" fill="#9EA79F">INDEPENDENT · STUDENT-LED · MULTI-SPORT</text>
 </svg>
