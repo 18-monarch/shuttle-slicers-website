@@ -6,14 +6,14 @@
   <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#173b63" stroke-opacity=".055"/></pattern>
 </defs>
 <rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
-<rect width="1200" height="16" fill="#173b63"/><rect y="16" width="1200" height="4" fill="#B84F3A"/>
+<rect width="1200" height="16" fill="#173b63"/><rect y="16" width="1200" height="7" fill="#C8EF55"/>
 <rect x="70" y="70" width="1060" height="490" rx="4" fill="#ffffff" stroke="#d7e0ea"/>
 <image href="/assets/shuttle-slicers-logo.webp" x="115" y="145" width="330" height="330"/>
 <path d="M500 135V495" stroke="#dce4ed" stroke-width="2"/>
 <text x="560" y="190" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#8d6a34">AHMEDABAD · GUJARAT · INDIA</text>
 <text x="560" y="285" font-family="Arial,sans-serif" font-size="64" font-weight="800" fill="#173b63">SHUTTLE</text>
 <text x="560" y="360" font-family="Arial,sans-serif" font-size="64" font-weight="800" fill="#173b63">SLICERS</text>
-<rect x="560" y="390" width="76" height="5" rx="2.5" fill="#B84F3A"/>
+<rect x="560" y="390" width="118" height="8" rx="4" fill="#C8EF55"/>
 <text x="560" y="418" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="2" fill="#526579">SPORTS &amp; COMMUNITY</text>
 <text x="560" y="470" font-family="Arial,sans-serif" font-size="18" fill="#718197">Independent · Student-led · Multi-sport</text>
 </svg>
