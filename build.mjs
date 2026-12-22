@@ -198,12 +198,101 @@ const homeBody = `
       <div class="hero-actions"><a class="button button-primary" href="/tournaments/">Explore tournaments ${icon('arrow')}</a><a class="button button-quiet" href="/about/">Get to know us</a></div>
       <div class="hero-footnote"><span class="footnote-line"></span><span>OFFICIAL PLAYER NETWORK · AHMEDABAD</span></div>
     </div>
-    <div class="hero-visual hero-brand-visual">
-      <div class="hero-brand-card">
-        <span class="hero-brand-index">08</span>
-        <div class="hero-brand-orbit hero-brand-orbit-one"></div><div class="hero-brand-orbit hero-brand-orbit-two"></div>
-        <img src="/assets/shuttle-slicers-logo.webp" alt="Official Shuttle Slicers logo" width="300" height="300" fetchpriority="high" />
-        <div class="hero-brand-caption"><small>BUILT AROUND THE GAME</small><strong>PLAY. CONNECT. REPEAT.</strong></div>
+    <div class="hero-visual hero-sport-visual" data-sport-visual data-active-sport="badminton">
+      <div class="sport-visual-head"><span>SPORTS, IN MOTION</span><span data-sport-index>01 / 04</span></div>
+      <div class="sport-visual-stage">
+        <div class="sport-visual-orbit sport-visual-orbit-one"></div><div class="sport-visual-orbit sport-visual-orbit-two"></div>
+        <svg class="sport-artwork" viewBox="0 0 640 430" role="img" aria-labelledby="sport-art-title sport-art-description">
+          <title id="sport-art-title">Interactive Shuttle Slicers sports illustration</title>
+          <desc id="sport-art-description">Choose badminton, table tennis, chess or athletics to change the animated sports illustration.</desc>
+          <defs>
+            <radialGradient id="sport-halo" cx="50%" cy="44%" r="62%"><stop offset="0%" stop-color="#fffdf9"/><stop offset="100%" stop-color="#f4eadb" stop-opacity=".25"/></radialGradient>
+            <linearGradient id="court-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbf2e4"/><stop offset="1" stop-color="#ead7bd"/></linearGradient>
+            <linearGradient id="sport-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dc735c"/><stop offset="1" stop-color="#a83f3d"/></linearGradient>
+            <pattern id="sport-dot-pattern" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#c9bba6" opacity=".55"/></pattern>
+            <pattern id="chess-board-pattern" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#f8f0e5"/><rect width="28" height="28" fill="#d9c4a4"/><rect x="28" y="28" width="28" height="28" fill="#d9c4a4"/></pattern>
+            <filter id="sport-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle cx="320" cy="211" r="188" fill="url(#sport-halo)"/>
+          <circle cx="320" cy="211" r="181" fill="url(#sport-dot-pattern)" opacity=".6"/>
+          <g data-sport-art="badminton" class="sport-art-scene is-active">
+            <ellipse cx="321" cy="348" rx="234" ry="25" fill="#c8b69b" opacity=".2"/>
+            <path d="M156 91 484 91 563 337 77 337Z" fill="url(#court-fill)" stroke="#c9ad85" stroke-width="2" filter="url(#sport-shadow)"/>
+            <path d="M320 92 320 337M122 188 518 188M100 263 540 263M230 91 209 337M410 91 431 337" fill="none" stroke="#fffdf9" stroke-width="2.5" opacity=".9"/>
+            <path d="M156 91 484 91M77 337 563 337" fill="none" stroke="#b48c62" stroke-width="2"/>
+            <path d="M142 222 498 222" stroke="#9b7650" stroke-width="4" stroke-linecap="round"/>
+            <path d="M142 222 498 222" stroke="#fffaf1" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <path d="M149 204 149 238M491 204 491 238" stroke="#8f6a48" stroke-width="4" stroke-linecap="round"/>
+            <path d="M164 245C226 129 358 77 466 139" fill="none" stroke="#a83f3d" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round" opacity=".8"/>
+            <circle cx="164" cy="245" r="5" fill="#e1b45e"/>
+            <g class="sport-shuttle-flight" transform="translate(466 139)">
+              <path d="M0 0 15 25 0 18 -15 25Z" fill="#fffdf9" stroke="#b58c5d" stroke-width="1.5"/>
+              <path d="M-15 25 0 18 15 25M-10 24 -5 39M0 19 0 40M10 24 5 39" fill="none" stroke="#a83f3d" stroke-width="2" stroke-linecap="round"/>
+              <path d="M-8 39Q0 45 8 39" fill="none" stroke="#a83f3d" stroke-width="2"/>
+            </g>
+            <g transform="translate(124 282) rotate(-27)" opacity=".95">
+              <ellipse cx="0" cy="-34" rx="23" ry="34" fill="none" stroke="#a83f3d" stroke-width="5"/>
+              <path d="M0 0V59" stroke="#a83f3d" stroke-width="6" stroke-linecap="round"/>
+              <path d="M-7 48H7" stroke="#d7a66d" stroke-width="7" stroke-linecap="round"/>
+              <path d="M-15 -55 15 -13M15 -55 -15 -13M-20 -42 20 -25M-22 -27 22 -42" stroke="#d8b994" stroke-width="1.5"/>
+            </g>
+            <circle cx="510" cy="113" r="6" fill="#e1b45e"/>
+          </g>
+          <g data-sport-art="table-tennis" class="sport-art-scene">
+            <ellipse cx="319" cy="343" rx="235" ry="24" fill="#c8b69b" opacity=".2"/>
+            <path d="M119 159 488 159 558 288 62 288Z" fill="#c7d8c4" stroke="#8b9b7c" stroke-width="3" filter="url(#sport-shadow)"/>
+            <path d="M119 159 62 288M488 159 558 288M303 159 320 288M119 159 488 159M62 288 558 288" fill="none" stroke="#fffdf9" stroke-width="3"/>
+            <path d="M136 224 507 224" stroke="#8b9b7c" stroke-width="5"/>
+            <path d="M136 219 507 219" stroke="#fffdf9" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M136 224 136 242M507 224 507 242" stroke="#8b9b7c" stroke-width="3"/>
+            <path d="M150 222C241 116 371 111 469 173" fill="none" stroke="#a83f3d" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+            <g transform="translate(468 173)" class="sport-table-ball"><circle r="13" fill="#fffdf9" stroke="#d5a56b" stroke-width="2"/><path d="M-7 -7Q4 -3 8 7" fill="none" stroke="#e1b45e" stroke-width="1.6"/></g>
+            <g transform="translate(124 153) rotate(-28)">
+              <ellipse cx="0" cy="-25" rx="26" ry="34" fill="url(#sport-red)" stroke="#fffdf9" stroke-width="3"/>
+              <path d="M0 6V66" stroke="#b17d4d" stroke-width="10" stroke-linecap="round"/>
+              <path d="M-13 -41 13 -8M13 -41 -13 -8M-20 -22 20 -22" stroke="#f5d7bb" stroke-width="1.5" opacity=".9"/>
+            </g>
+            <g transform="translate(510 295) rotate(24)">
+              <ellipse cx="0" cy="-22" rx="23" ry="31" fill="#e3b866" stroke="#fffdf9" stroke-width="3"/>
+              <path d="M0 7V54" stroke="#97704a" stroke-width="9" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g data-sport-art="chess" class="sport-art-scene">
+            <ellipse cx="322" cy="354" rx="217" ry="22" fill="#c8b69b" opacity=".2"/>
+            <path d="M320 83 531 179 320 350 109 179Z" fill="#d7c4a7" stroke="#b69a76" stroke-width="3" filter="url(#sport-shadow)"/>
+            <path d="M320 105 501 185 320 329 139 185Z" fill="url(#chess-board-pattern)" stroke="#fffaf3" stroke-width="2"/>
+            <path d="M320 105V329M139 185 501 185M230 145 410 265M410 145 230 265" stroke="#fffdf9" stroke-width="1.5" opacity=".45"/>
+            <g transform="translate(339 85)" filter="url(#sport-shadow)">
+              <path d="M-30 153 31 153 24 137 12 127 20 106 7 89 20 70 13 53 -8 45 -2 23 -18 4 -42 15 -46 39 -34 57 -50 82 -44 109 -27 126 -32 139Z" fill="#fffaf1" stroke="#a77a48" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-19 14 -9 26 -20 31M-42 63 -25 57 -19 72 -35 83Z" fill="#e1b45e"/>
+              <path d="M-25 153H35" stroke="#a83f3d" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <circle cx="175" cy="193" r="7" fill="#a83f3d"/><circle cx="462" cy="236" r="6" fill="#e1b45e"/>
+            <path d="M105 108Q225 25 372 53" fill="none" stroke="#a83f3d" stroke-width="2.5" stroke-dasharray="5 8" stroke-linecap="round" opacity=".55"/>
+          </g>
+          <g data-sport-art="athletics" class="sport-art-scene">
+            <ellipse cx="320" cy="344" rx="236" ry="23" fill="#c8b69b" opacity=".18"/>
+            <ellipse cx="320" cy="218" rx="225" ry="124" fill="#f3e2cb" stroke="#c7a77e" stroke-width="3" filter="url(#sport-shadow)"/>
+            <ellipse cx="320" cy="218" rx="188" ry="98" fill="none" stroke="#fffdf9" stroke-width="3"/>
+            <ellipse cx="320" cy="218" rx="151" ry="72" fill="none" stroke="#fffdf9" stroke-width="3"/>
+            <ellipse cx="320" cy="218" rx="114" ry="47" fill="none" stroke="#fffdf9" stroke-width="3"/>
+            <path d="M95 218H545" stroke="#a83f3d" stroke-width="2" stroke-dasharray="7 8" opacity=".6"/>
+            <path d="M320 95V341" stroke="#a83f3d" stroke-width="2" stroke-dasharray="7 8" opacity=".35"/>
+            <g class="sport-runner" transform="translate(328 214)" stroke="#a83f3d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="1" cy="-61" r="15" fill="#e1b45e" stroke="#a83f3d" stroke-width="4"/>
+              <path d="M-4 -43 17 -4 1 25M10 -29 -26 -10M13 -28 43 -48M2 22 -31 58M3 22 40 49"/>
+              <path d="M-1 -35 27 -17" stroke="#d99a6b" stroke-width="8"/>
+            </g>
+            <circle cx="500" cy="122" r="7" fill="#e1b45e"/><circle cx="129" cy="302" r="5" fill="#a83f3d"/>
+          </g>
+        </svg>
+        <div class="sport-visual-overlay"><span class="sport-visual-kicker">NOW IN PLAY</span><strong data-sport-title>Badminton</strong><span data-sport-description>Fast footwork. Sharp timing.</span></div>
+      </div>
+      <div class="sport-visual-controls" role="group" aria-label="Choose a sport to animate the illustration">
+        <button type="button" class="sport-choice is-active" data-sport-select="badminton" aria-pressed="true">Badminton</button>
+        <button type="button" class="sport-choice" data-sport-select="table-tennis" aria-pressed="false">Table tennis</button>
+        <button type="button" class="sport-choice" data-sport-select="chess" aria-pressed="false">Chess</button>
+        <button type="button" class="sport-choice" data-sport-select="athletics" aria-pressed="false">Athletics</button>
       </div>
     </div>
     <div class="hero-index"><span>01</span><span class="hero-index-rule"></span><span>05</span></div>
