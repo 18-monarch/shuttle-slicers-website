@@ -695,7 +695,9 @@ document.addEventListener('error', (event) => {
       modelRoot.rotation.y += (targetRotationY - modelRoot.rotation.y) * 0.075;
       modelRoot.rotation.x += (targetRotationX - modelRoot.rotation.x) * 0.075;
       if (activeGroup) {
-        activeGroup.scale.lerp(new THREE.Vector3(1, 1, 1), 0.08);
+        activeGroup.scale.x += (1 - activeGroup.scale.x) * 0.08;
+        activeGroup.scale.y += (1 - activeGroup.scale.y) * 0.08;
+        activeGroup.scale.z += (1 - activeGroup.scale.z) * 0.08;
       }
       if (!reducedMotion) {
         const badminton = animationParts.badminton;
@@ -744,13 +746,4 @@ document.addEventListener('error', (event) => {
     load3D();
   }
 
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && renderer && !disposed && !animationFrame) {
-      animationFrame = requestAnimationFrame(function tick(now) {
-        if (disposed) return;
-        animationFrame = requestAnimationFrame(tick);
-        if (!document.hidden) renderer.render(scene, camera);
-      });
-    }
-  });
 })();
