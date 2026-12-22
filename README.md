@@ -1,15 +1,15 @@
 # Shuttle Slicers — Official Website
 
-A light, editorial, information-first website for Shuttle Slicers. The site is a static information and publishing experience rather than an interactive sports platform: there is no login, dashboard, database, booking engine or complex client-side interaction.
+A light, editorial, information-first website for Shuttle Slicers. The homepage includes an interactive, animated multi-sport SVG visual; the rest of the site remains a straightforward public information and publishing experience, with no login, dashboard, database or booking engine.
 
 ## Technology
 
 - Semantic HTML5 pages generated at build time
-- Responsive CSS with a small vanilla JavaScript enhancement for the mobile navigation
+- Responsive CSS and lightweight vanilla JavaScript for mobile navigation, image fallbacks and the interactive homepage sport selector
 - Node.js 20+ static-site generator using built-in modules only
 - Vercel static hosting with Git-connected deployments
 
-The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files.
+The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. The sport selector is a progressive enhancement: the default badminton illustration is present in the HTML, and JavaScript enables the other sport scenes.
 
 ## Run locally
 
@@ -85,6 +85,8 @@ The standings will then appear on `/results/` and the matching tournament page. 
 
 ## Brand and media assets
 
+- The homepage hero contains an interactive four-sport vector illustration. Visitors can switch between Badminton, Table Tennis, Chess and Athletics; each selection changes the artwork, motion and supporting caption. The control is keyboard accessible and respects reduced-motion preferences.
+
 - `public/assets/shuttle-slicers-logo.webp` — the official circular Shuttle Slicers logo extracted from the screenshot supplied by the organisation. It is used in the header, homepage brand panel, footer and social artwork.
 - `public/favicon.svg` — favicon derived from the same official logo.
 - `content/results.json` — verified public scoreboard snapshots, separate from full category-wise event result sheets.
@@ -99,7 +101,7 @@ The screenshot-provided logo is raster artwork, not a vector master. When an ori
 ```text
 content/events.json                  Tournament and archive source data
 public/assets/site.css               Responsive light design system
-public/assets/site.js                Minimal navigation enhancement
+public/assets/site.js                Mobile navigation, image fallbacks and sport selector
 public/assets/shuttle-slicers-logo.png Official circular logo
 public/assets/og-cover.png           Social preview image
 public/favicon.png                   Browser icon
