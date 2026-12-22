@@ -1,6 +1,6 @@
 # Shuttle Slicers — Official Website
 
-A modern institutional, information-first website for Shuttle Slicers. The site is a static information and publishing experience rather than an interactive sports platform: there is no login, dashboard, database, booking engine or complex client-side interaction.
+An independent, student-led multi-sport community website with a dramatic charcoal, forest-green and crimson editorial identity. The site is a static information and publishing experience rather than an interactive sports platform: there is no login, dashboard, database, booking engine or complex client-side interaction.
 
 ## Technology
 
