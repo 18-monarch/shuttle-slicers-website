@@ -189,138 +189,35 @@ const featuredDate = featured ? dateParts(featured.startDate) : null;
 const homePast = pastEvents.slice(0, 3);
 const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
-  <section class="home-hero container" aria-labelledby="home-title">
+  <section class="home-hero home-hero-editorial container" aria-labelledby="home-title">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="eyebrow-dot"></span> SHUTTLE SLICERS · AHMEDABAD, INDIA</span>
+      <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span><span>AHMEDABAD, INDIA</span><i aria-hidden="true"></i><span>INDEPENDENT · STUDENT-LED</span></div>
       <h1 id="home-title">YOUR GAME.<br/><em>YOUR PEOPLE.</em></h1>
-      <p>An independent, student-led sports initiative bringing players together through tournaments, shared experiences and a stronger sporting community.</p>
-      <div class="hero-actions"><a class="button button-primary" href="/tournaments/">Explore tournaments ${icon('arrow')}</a><a class="button button-outline" href="/about/">Get to know us</a></div>
-      <div class="hero-proofline"><span class="hero-proofline-mark">${icon('shuttle')}</span><span><strong>More than match day.</strong><small>Sport · people · community</small></span></div>
-      <div class="hero-footnote"><span class="footnote-line"></span><span>INDEPENDENT · STUDENT-LED · MULTI-SPORT</span></div>
+      <p>A sports community built around the people who play. We bring players together through tournaments, regular sessions and shared experiences — on court, at the table and beyond.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/tournaments/">Explore tournaments <span aria-hidden="true">→</span></a>
+        <a class="button button-outline" href="/about/">Discover the community <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-sport-tags" aria-label="Featured sports and activities"><span>BADMINTON</span><span>TABLE TENNIS</span><span>CHESS</span><span>ATHLETICS</span><span>AND MORE</span></div>
+      <div class="hero-copy-footer"><span class="hero-copy-footer-mark" aria-hidden="true"></span><span>BUILT THROUGH SPORT. CONNECTED BY COMMUNITY.</span></div>
     </div>
     <div class="hero-visual hero-community-visual">
-      <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in their official black and white jerseys" width="900" height="1100" fetchpriority="high" decoding="async"/>
-      <div class="hero-photo-topline"><span>THE SHUTTLE SLICERS COMMUNITY</span><span>01 / 03</span></div>
-      <span class="hero-photo-index" aria-hidden="true">01</span>
-      <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>SPORTS &amp; COMMUNITY</small><strong>One community.<br/>Many ways to play.</strong></span></div>
-      <span class="hero-photo-side-label" aria-hidden="true">AHMEDABAD · GUJARAT · INDIA</span>
+      <div class="hero-community-frame">
+        <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members together in their black and white community jerseys" width="900" height="900" fetchpriority="high" decoding="async" sizes="(max-width: 820px) 100vw, 52vw"/>
+        <div class="hero-photo-topline"><span>SHUTTLE SLICERS / THE COMMUNITY</span><span>01 — AHMEDABAD</span></div>
+        <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>MORE THAN MATCH DAY</small><strong>One community.<br/>Many ways to play.</strong></span></div>
+      </div>
+      <div class="hero-photo-inset"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" width="480" height="360" loading="eager" decoding="async"/><span>THE GAME BRINGS US TOGETHER</span></div>
     </div>
   </section>
 
-  <section class="sport-playground-section" aria-labelledby="sport-playground-title">
-    <div class="container sport-playground-inner">
-      <div class="sport-playground-copy">
-        <span class="eyebrow">MORE THAN ONE GAME</span>
-        <h2 id="sport-playground-title">Pick your game.<br/><em>Find your rhythm.</em></h2>
-        <p>Every sport has its own pace, focus and feeling. Choose one to bring its little moment to life.</p>
-        <div class="sport-playground-note"><strong>Four featured activities</strong><span>Part of a wider player network across Shuttle Slicers.</span></div>
-        <a class="text-link" href="/about/">Explore the community ${icon('arrow')}</a>
-      </div>
-      <div class="sport-playground-widget" data-sport-visual data-active-sport="badminton">
-      <div class="sport-visual-head">
-        <span>LIVE 3D PLAYGROUND</span>
-        <div class="sport-visual-head-actions">
-          <span class="sport-visual-index" data-sport-index>01 / 04</span>
-          <button type="button" class="sport-3d-reset" data-3d-reset aria-label="Reset 3D view">Reset view ↺</button>
-        </div>
-      </div>
-      <div class="sport-visual-stage">
-        <div class="sport-visual-orbit sport-visual-orbit-one"></div><div class="sport-visual-orbit sport-visual-orbit-two"></div>
-        <svg class="sport-artwork" viewBox="0 0 640 430" role="img" aria-labelledby="sport-art-title sport-art-description">
-          <title id="sport-art-title">Interactive Shuttle Slicers sports illustration</title>
-          <desc id="sport-art-description">Choose badminton, table tennis, chess or athletics to change the animated sports illustration.</desc>
-          <defs>
-            <radialGradient id="sport-halo" cx="50%" cy="44%" r="62%"><stop offset="0%" stop-color="#fffdf9"/><stop offset="100%" stop-color="#f4eadb" stop-opacity=".25"/></radialGradient>
-            <linearGradient id="court-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbf2e4"/><stop offset="1" stop-color="#ead7bd"/></linearGradient>
-            <linearGradient id="sport-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dc735c"/><stop offset="1" stop-color="#a83f3d"/></linearGradient>
-            <pattern id="sport-dot-pattern" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#c9bba6" opacity=".55"/></pattern>
-            <pattern id="chess-board-pattern" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#f8f0e5"/><rect width="28" height="28" fill="#d9c4a4"/><rect x="28" y="28" width="28" height="28" fill="#d9c4a4"/></pattern>
-            <filter id="sport-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <circle cx="320" cy="211" r="188" fill="url(#sport-halo)"/>
-          <circle cx="320" cy="211" r="181" fill="url(#sport-dot-pattern)" opacity=".6"/>
-          <g data-sport-art="badminton" class="sport-art-scene is-active">
-            <ellipse cx="321" cy="348" rx="234" ry="25" fill="#c8b69b" opacity=".2"/>
-            <path d="M156 91 484 91 563 337 77 337Z" fill="url(#court-fill)" stroke="#c9ad85" stroke-width="2" filter="url(#sport-shadow)"/>
-            <path d="M320 92 320 337M122 188 518 188M100 263 540 263M230 91 209 337M410 91 431 337" fill="none" stroke="#fffdf9" stroke-width="2.5" opacity=".9"/>
-            <path d="M156 91 484 91M77 337 563 337" fill="none" stroke="#b48c62" stroke-width="2"/>
-            <path d="M142 222 498 222" stroke="#9b7650" stroke-width="4" stroke-linecap="round"/>
-            <path d="M142 222 498 222" stroke="#fffaf1" stroke-width="1.5" stroke-dasharray="4 5"/>
-            <path d="M149 204 149 238M491 204 491 238" stroke="#8f6a48" stroke-width="4" stroke-linecap="round"/>
-            <path d="M164 245C226 129 358 77 466 139" fill="none" stroke="#a83f3d" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round" opacity=".8"/>
-            <circle cx="164" cy="245" r="5" fill="#e1b45e"/>
-            <g class="sport-shuttle-flight" transform="translate(466 139)">
-              <path d="M0 0 15 25 0 18 -15 25Z" fill="#fffdf9" stroke="#b58c5d" stroke-width="1.5"/>
-              <path d="M-15 25 0 18 15 25M-10 24 -5 39M0 19 0 40M10 24 5 39" fill="none" stroke="#a83f3d" stroke-width="2" stroke-linecap="round"/>
-              <path d="M-8 39Q0 45 8 39" fill="none" stroke="#a83f3d" stroke-width="2"/>
-            </g>
-            <g transform="translate(124 282) rotate(-27)" opacity=".95">
-              <ellipse cx="0" cy="-34" rx="23" ry="34" fill="none" stroke="#a83f3d" stroke-width="5"/>
-              <path d="M0 0V59" stroke="#a83f3d" stroke-width="6" stroke-linecap="round"/>
-              <path d="M-7 48H7" stroke="#d7a66d" stroke-width="7" stroke-linecap="round"/>
-              <path d="M-15 -55 15 -13M15 -55 -15 -13M-20 -42 20 -25M-22 -27 22 -42" stroke="#d8b994" stroke-width="1.5"/>
-            </g>
-            <circle cx="510" cy="113" r="6" fill="#e1b45e"/>
-          </g>
-          <g data-sport-art="table-tennis" class="sport-art-scene">
-            <ellipse cx="319" cy="343" rx="235" ry="24" fill="#c8b69b" opacity=".2"/>
-            <path d="M119 159 488 159 558 288 62 288Z" fill="#c7d8c4" stroke="#8b9b7c" stroke-width="3" filter="url(#sport-shadow)"/>
-            <path d="M119 159 62 288M488 159 558 288M303 159 320 288M119 159 488 159M62 288 558 288" fill="none" stroke="#fffdf9" stroke-width="3"/>
-            <path d="M136 224 507 224" stroke="#8b9b7c" stroke-width="5"/>
-            <path d="M136 219 507 219" stroke="#fffdf9" stroke-width="2" stroke-dasharray="5 5"/>
-            <path d="M136 224 136 242M507 224 507 242" stroke="#8b9b7c" stroke-width="3"/>
-            <path d="M150 222C241 116 371 111 469 173" fill="none" stroke="#a83f3d" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round"/>
-            <g transform="translate(468 173)" class="sport-table-ball"><circle r="13" fill="#fffdf9" stroke="#d5a56b" stroke-width="2"/><path d="M-7 -7Q4 -3 8 7" fill="none" stroke="#e1b45e" stroke-width="1.6"/></g>
-            <g transform="translate(124 153) rotate(-28)">
-              <ellipse cx="0" cy="-25" rx="26" ry="34" fill="url(#sport-red)" stroke="#fffdf9" stroke-width="3"/>
-              <path d="M0 6V66" stroke="#b17d4d" stroke-width="10" stroke-linecap="round"/>
-              <path d="M-13 -41 13 -8M13 -41 -13 -8M-20 -22 20 -22" stroke="#f5d7bb" stroke-width="1.5" opacity=".9"/>
-            </g>
-            <g transform="translate(510 295) rotate(24)">
-              <ellipse cx="0" cy="-22" rx="23" ry="31" fill="#e3b866" stroke="#fffdf9" stroke-width="3"/>
-              <path d="M0 7V54" stroke="#97704a" stroke-width="9" stroke-linecap="round"/>
-            </g>
-          </g>
-          <g data-sport-art="chess" class="sport-art-scene">
-            <ellipse cx="322" cy="354" rx="217" ry="22" fill="#c8b69b" opacity=".2"/>
-            <path d="M320 83 531 179 320 350 109 179Z" fill="#d7c4a7" stroke="#b69a76" stroke-width="3" filter="url(#sport-shadow)"/>
-            <path d="M320 105 501 185 320 329 139 185Z" fill="url(#chess-board-pattern)" stroke="#fffaf3" stroke-width="2"/>
-            <path d="M320 105V329M139 185 501 185M230 145 410 265M410 145 230 265" stroke="#fffdf9" stroke-width="1.5" opacity=".45"/>
-            <g transform="translate(339 85)" filter="url(#sport-shadow)">
-              <path d="M-30 153 31 153 24 137 12 127 20 106 7 89 20 70 13 53 -8 45 -2 23 -18 4 -42 15 -46 39 -34 57 -50 82 -44 109 -27 126 -32 139Z" fill="#fffaf1" stroke="#a77a48" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-19 14 -9 26 -20 31M-42 63 -25 57 -19 72 -35 83Z" fill="#e1b45e"/>
-              <path d="M-25 153H35" stroke="#a83f3d" stroke-width="7" stroke-linecap="round"/>
-            </g>
-            <circle cx="175" cy="193" r="7" fill="#a83f3d"/><circle cx="462" cy="236" r="6" fill="#e1b45e"/>
-            <path d="M105 108Q225 25 372 53" fill="none" stroke="#a83f3d" stroke-width="2.5" stroke-dasharray="5 8" stroke-linecap="round" opacity=".55"/>
-          </g>
-          <g data-sport-art="athletics" class="sport-art-scene">
-            <ellipse cx="320" cy="344" rx="236" ry="23" fill="#c8b69b" opacity=".18"/>
-            <ellipse cx="320" cy="218" rx="225" ry="124" fill="#f3e2cb" stroke="#c7a77e" stroke-width="3" filter="url(#sport-shadow)"/>
-            <ellipse cx="320" cy="218" rx="188" ry="98" fill="none" stroke="#fffdf9" stroke-width="3"/>
-            <ellipse cx="320" cy="218" rx="151" ry="72" fill="none" stroke="#fffdf9" stroke-width="3"/>
-            <ellipse cx="320" cy="218" rx="114" ry="47" fill="none" stroke="#fffdf9" stroke-width="3"/>
-            <path d="M95 218H545" stroke="#a83f3d" stroke-width="2" stroke-dasharray="7 8" opacity=".6"/>
-            <path d="M320 95V341" stroke="#a83f3d" stroke-width="2" stroke-dasharray="7 8" opacity=".35"/>
-            <g class="sport-runner" transform="translate(328 214)" stroke="#a83f3d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <circle cx="1" cy="-61" r="15" fill="#e1b45e" stroke="#a83f3d" stroke-width="4"/>
-              <path d="M-4 -43 17 -4 1 25M10 -29 -26 -10M13 -28 43 -48M2 22 -31 58M3 22 40 49"/>
-              <path d="M-1 -35 27 -17" stroke="#d99a6b" stroke-width="8"/>
-            </g>
-            <circle cx="500" cy="122" r="7" fill="#e1b45e"/><circle cx="129" cy="302" r="5" fill="#a83f3d"/>
-          </g>
-        </svg>
-        <div class="sport-visual-overlay"><span class="sport-visual-kicker">INTERACTIVE 3D · DRAG TO ORBIT</span><strong data-sport-title>Badminton</strong><span data-sport-description>Fast footwork. Sharp timing.</span></div>
-      </div>
-      <div class="sport-visual-controls" role="group" aria-label="Choose a sport to animate the illustration">
-        <button type="button" class="sport-choice is-active" data-sport-select="badminton" aria-pressed="true">Badminton</button>
-        <button type="button" class="sport-choice" data-sport-select="table-tennis" aria-pressed="false">Table tennis</button>
-        <button type="button" class="sport-choice" data-sport-select="chess" aria-pressed="false">Chess</button>
-        <button type="button" class="sport-choice" data-sport-select="athletics" aria-pressed="false">Athletics</button>
-      </div>
-    </div>
-    </div>
+  <section class="hero-identity-strip container" aria-label="What defines Shuttle Slicers">
+    <div class="hero-identity-intro"><span class="eyebrow">WHY WE PLAY</span><strong>Good sport starts with good people.</strong></div>
+    <div class="hero-identity-item"><span>01</span><div><strong>Community first</strong><small>People before podiums.</small></div></div>
+    <div class="hero-identity-item"><span>02</span><div><strong>Many ways to play</strong><small>One community, many sports.</small></div></div>
+    <div class="hero-identity-item"><span>03</span><div><strong>Rooted in Ahmedabad</strong><small>Built around local players.</small></div></div>
   </section>
+
 
 
   ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>No upcoming tournaments are listed at present.</h2><p>New event details will be published here after dates and registration information are confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
