@@ -321,7 +321,7 @@ document.addEventListener('error', (event) => {
       addCylinder(THREE, parent, 0.025, 0.03, 0.7, 0, 1.19, z, legs, 16);
     });
     const paddle = new THREE.Group();
-    paddle.position.set(-1.36, 0.5, 1.14);
+    paddle.position.set(-1.36, 0.94, 1.14);
     paddle.rotation.x = -0.22;
     paddle.rotation.z = -0.28;
     parent.add(paddle);
