@@ -128,6 +128,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <link rel="preconnect" href="https://cdn2.allevents.in" crossorigin />
   <link rel="preconnect" href="https://cdn2.stayhappening.com" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
@@ -216,7 +217,13 @@ const homeBody = `
         <a class="text-link" href="/about/">Explore the community ${icon('arrow')}</a>
       </div>
       <div class="sport-playground-widget" data-sport-visual data-active-sport="badminton">
-      <div class="sport-visual-head"><span>SPORTS, IN MOTION</span><span data-sport-index>01 / 04</span></div>
+      <div class="sport-visual-head">
+        <span>LIVE 3D PLAYGROUND</span>
+        <div class="sport-visual-head-actions">
+          <span class="sport-visual-index" data-sport-index>01 / 04</span>
+          <button type="button" class="sport-3d-reset" data-3d-reset aria-label="Reset 3D view">Reset view ↺</button>
+        </div>
+      </div>
       <div class="sport-visual-stage">
         <div class="sport-visual-orbit sport-visual-orbit-one"></div><div class="sport-visual-orbit sport-visual-orbit-two"></div>
         <svg class="sport-artwork" viewBox="0 0 640 430" role="img" aria-labelledby="sport-art-title sport-art-description">
@@ -303,7 +310,7 @@ const homeBody = `
             <circle cx="500" cy="122" r="7" fill="#e1b45e"/><circle cx="129" cy="302" r="5" fill="#a83f3d"/>
           </g>
         </svg>
-        <div class="sport-visual-overlay"><span class="sport-visual-kicker">NOW IN PLAY</span><strong data-sport-title>Badminton</strong><span data-sport-description>Fast footwork. Sharp timing.</span></div>
+        <div class="sport-visual-overlay"><span class="sport-visual-kicker">INTERACTIVE 3D · DRAG TO ORBIT</span><strong data-sport-title>Badminton</strong><span data-sport-description>Fast footwork. Sharp timing.</span></div>
       </div>
       <div class="sport-visual-controls" role="group" aria-label="Choose a sport to animate the illustration">
         <button type="button" class="sport-choice is-active" data-sport-select="badminton" aria-pressed="true">Badminton</button>
