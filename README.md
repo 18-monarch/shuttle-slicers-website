@@ -133,3 +133,8 @@ This package includes branded local fallbacks for remote images, an updated offi
 ## Visual identity and public-information principles
 
 The site uses a restrained navy, white and muted-gold system with a responsive masthead, clear page hierarchy and structured event records. It is an independent sports-community website, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The current stack stays intentionally lean: pre-rendered HTML, CSS, system fonts and minimal vanilla JavaScript.
+
+## Signature accent colour
+
+The visual system preserves institutional navy, white and muted gold, with one controlled coral accent: `#B84F3A`. Coral is reserved for primary calls to action, the homepage headline highlight, active navigation, featured-event markers, selected proof-point numbers and first-place result emphasis. Navy remains the structural colour; gold remains the formal secondary accent. Use coral dark `#963D2D` for hover and accessible text, and pale coral `#FBEDE8` only for subtle supporting surfaces. Do not introduce unrelated accent colours or apply coral to every label.
+
