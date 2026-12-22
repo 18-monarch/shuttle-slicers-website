@@ -18,6 +18,12 @@ The website remains light and content-first:
 
 No dark theme, neon effects or government-portal styling.
 
+## Interactive sports graphic
+
+The homepage hero uses a light, illustrated sports graphic rather than a dark or photographic overlay. It has selectable scenes for Badminton, Table Tennis, Chess and Athletics. Each selection updates the vector artwork and short caption; restrained motion gives the active scene life without turning the page into a game interface.
+
+The graphic stays within the identity: warm white and sand surfaces, charcoal typography, logo red and muted gold, with a small amount of soft sage in the table-tennis scene. Controls are keyboard accessible, and movement is reduced when the visitor has enabled reduced motion in their device settings.
+
 ## Typography
 
 - Wordmark and compact sport labels: Barlow Condensed, bold and uppercase.
