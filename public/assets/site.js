@@ -20,3 +20,59 @@ document.addEventListener('error', (event) => {
   image.dataset.fallbackApplied = 'true';
   image.src = fallback;
 }, true);
+
+
+// Interactive sport artwork in the homepage hero.
+(() => {
+  const visual = document.querySelector('[data-sport-visual]');
+  if (!visual) return;
+
+  const sports = {
+    badminton: { title: 'Badminton', description: 'Fast footwork. Sharp timing.', index: '01 / 04' },
+    'table-tennis': { title: 'Table tennis', description: 'Quick reactions. Clean returns.', index: '02 / 04' },
+    chess: { title: 'Chess', description: 'Think ahead. Stay composed.', index: '03 / 04' },
+    athletics: { title: 'Athletics', description: 'Find your pace. Keep moving.', index: '04 / 04' }
+  };
+
+  const buttons = Array.from(visual.querySelectorAll('[data-sport-select]'));
+  const scenes = Array.from(visual.querySelectorAll('[data-sport-art]'));
+  const title = visual.querySelector('[data-sport-title]');
+  const description = visual.querySelector('[data-sport-description]');
+  const index = visual.querySelector('[data-sport-index]');
+
+  function activateSport(key, moveFocus = false) {
+    const sport = sports[key];
+    if (!sport) return;
+
+    visual.dataset.activeSport = key;
+    if (title) title.textContent = sport.title;
+    if (description) description.textContent = sport.description;
+    if (index) index.textContent = sport.index;
+
+    buttons.forEach((button) => {
+      const active = button.dataset.sportSelect === key;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+      if (active && moveFocus) button.focus();
+    });
+    scenes.forEach((scene) => {
+      scene.classList.toggle('is-active', scene.dataset.sportArt === key);
+    });
+  }
+
+  buttons.forEach((button, buttonIndex) => {
+    button.addEventListener('click', () => activateSport(button.dataset.sportSelect));
+    button.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      let nextIndex = buttonIndex;
+      if (event.key === 'ArrowRight') nextIndex = (buttonIndex + 1) % buttons.length;
+      if (event.key === 'ArrowLeft') nextIndex = (buttonIndex - 1 + buttons.length) % buttons.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = buttons.length - 1;
+      activateSport(buttons[nextIndex].dataset.sportSelect, true);
+    });
+  });
+
+  activateSport(visual.dataset.activeSport || 'badminton');
+})();
