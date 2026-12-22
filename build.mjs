@@ -128,7 +128,6 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <link rel="preconnect" href="https://cdn2.allevents.in" crossorigin />
   <link rel="preconnect" href="https://cdn2.stayhappening.com" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
