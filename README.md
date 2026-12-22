@@ -5,7 +5,7 @@ A modern institutional, information-first website for Shuttle Slicers. The site 
 ## Technology
 
 - Semantic HTML5 pages generated at build time
-- Responsive, system-font CSS with small vanilla JavaScript enhancements for mobile navigation and resilient image fallbacks
+- Responsive dark editorial CSS with small vanilla JavaScript enhancements for mobile navigation and resilient image fallbacks
 - Node.js 20+ static-site generator using built-in modules only
 - Vercel static hosting with Git-connected deployments
 
@@ -98,7 +98,7 @@ The screenshot-provided logo is raster artwork, not a vector master. When an ori
 
 ```text
 content/events.json                  Tournament and archive source data
-public/assets/site.css               Responsive light design system
+public/assets/site.css               Charcoal / forest / crimson design system
 public/assets/site.js                Minimal navigation enhancement
 public/assets/shuttle-slicers-logo.png Official circular logo
 public/assets/og-cover.png           Social preview image
@@ -132,11 +132,9 @@ This package includes branded local fallbacks for remote images, an updated offi
 
 ## Visual identity and public-information principles
 
-The site uses a restrained navy, white and muted-gold system with a responsive masthead, clear page hierarchy and structured event records. It is an independent sports-community website, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The current stack stays intentionally lean: pre-rendered HTML, CSS, system fonts and minimal vanilla JavaScript.
+The site uses a charcoal black (#171717), forest green (#06110C) and crimson red (#A31C1B) visual system inspired by the first colour direction in the supplied UI Reel. Its art direction uses an image-led split homepage hero, oversized editorial typography, a restrained navigation and deliberate crimson accents. It remains an independent sports-community website, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The stack remains pre-rendered HTML, CSS, system fonts and minimal vanilla JavaScript.
 
-## Signature accent colour
+## Signature visual direction
 
-The visual system preserves institutional navy, white and muted gold, with one unexpected electric-lime accent: `#C8EF55`. Lime is used as a deliberate high-contrast surface for the homepage headline, primary actions, selected proof points, active navigation markers and first-place result emphasis. Use deep navy `#102D4F` text on lime surfaces; pale lime `#F1F8D8` is reserved for quiet supporting backgrounds. Do not use lime as small text on white, recolour the supplied logo, or introduce unrelated accent colours.
-
-The homepage composition pairs oversized editorial typography with a verified Shuttle Slicers community photograph, the organisation logo as a compact brand signature, and a compact sports rail. The same navy/lime visual language carries through tournament, event, results and organisation pages while factual status colours remain separate.
+The chosen direction uses charcoal black `#171717`, forest green `#06110C` and crimson red `#A31C1B`, with warm white and grey for legibility. It is inspired by the first palette and image-led automotive hero in the supplied UI Reel, adapted to a real sports-community brand. The homepage uses a split composition: genuine Shuttle Slicers community photography on the left and oversized editorial display typography on a deep forest-green stage on the right. Crimson is reserved for the primary CTA, selected headline emphasis, navigation markers and a few meaningful event/result details. No lime accent remains in the visual system.
 
