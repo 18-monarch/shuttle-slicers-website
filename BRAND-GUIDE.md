@@ -65,3 +65,7 @@ The site distinguishes organisation evidence from personal professional credit. 
 - Prioritise tournaments, event information, results, the archive and player-network access.
 - Publish results only when supported by an official or publicly traceable source.
 - Do not invent winners, scores, event details, affiliations, partners, contacts or notices.
+
+## Cinematic homepage
+
+The homepage has a dedicated seven-chapter sports-film experience. Video is loaded lazily for the active chapter, and the original Shuttle Slicers photographs, event posters, facts and results remain the actual organisation record. Stock footage is illustrative only; all Pexels source pages and licence information are listed in ASSET-SOURCES.md.

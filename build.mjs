@@ -142,6 +142,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  ${pagePath === '/' ? '<link rel="preconnect" href="https://videos.pexels.com" crossorigin />' : ''}
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
@@ -225,7 +226,29 @@ const SPORTS_VISUALS = {
 };
 const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
-  <section class="home-hero home-hero-editorial container" aria-labelledby="home-title">
+  <div class="ss-cinematic-story" id="ss-cinematic-story">
+    <div class="ss-cinematic-stage" aria-hidden="true">
+    <video class="ss-cinema-video" muted playsinline loop preload="none" poster="/assets/cinema-poster.svg" disablepictureinpicture></video>
+    <div class="ss-cinema-grade"></div><div class="ss-cinema-vignette"></div>
+    <div class="ss-cinema-light ss-cinema-light-one"></div><div class="ss-cinema-light ss-cinema-light-two"></div>
+    <div class="ss-cinema-grain"></div><div class="ss-cinema-frame ss-cinema-frame-top"></div><div class="ss-cinema-frame ss-cinema-frame-bottom"></div>
+    <div class="ss-cinema-progress"><span></span></div>
+    <div class="ss-cinema-topline"><span>SHUTTLE SLICERS</span><i></i><span>AHMEDABAD · INDIA</span></div>
+    <div class="ss-cinema-watermark">SS<span> / SPORT IS BETTER TOGETHER</span></div>
+  </div>
+  <nav class="ss-chapter-rail" aria-label="Shuttle Slicers homepage chapters">
+    <a href="#opening-chapter" class="is-active" data-chapter-link="0" aria-current="step"><span>01</span><b>Opening</b></a>
+    <a href="#sports-chapter" data-chapter-link="1"><span>02</span><b>Sports</b></a>
+    <a href="#tournament-chapter" data-chapter-link="2"><span>03</span><b>Tournaments</b></a>
+    <a href="#community-chapter" data-chapter-link="3"><span>04</span><b>Community</b></a>
+    <a href="#moments-chapter" data-chapter-link="4"><span>05</span><b>Moments</b></a>
+    <a href="#organisation-record" data-chapter-link="5"><span>06</span><b>Records</b></a>
+    <a href="#final-chapter" data-chapter-link="6"><span>07</span><b>Join us</b></a>
+  </nav>
+  <div class="ss-chapter-readout" aria-live="polite"><span class="ss-chapter-number">01</span><span class="ss-chapter-copy"><small>NOW PLAYING</small><strong>THE OPENING</strong></span></div>
+  <div class="ss-footage-note">ILLUSTRATIVE STOCK FOOTAGE · NOT SHUTTLE SLICERS EVENT FILM</div>
+    <div class="ss-story-content">
+  <section class="home-hero home-hero-editorial container ss-chapter" id="opening-chapter" data-cinematic-chapter="0" aria-labelledby="home-title">
     <div class="hero-copy">
       <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span><span>AHMEDABAD, INDIA</span><i aria-hidden="true"></i><span>INDEPENDENT · STUDENT-LED</span></div>
       <h1 id="home-title">YOUR GAME.<br/><em>YOUR PEOPLE.</em></h1>
@@ -254,7 +277,7 @@ const homeBody = `
     <div class="hero-identity-item"><span>03</span><div><strong>Rooted in Ahmedabad</strong><small>Built around local players.</small></div></div>
   </section>
 
-  <section class="sports-showcase-section">
+  <section class="sports-showcase-section ss-chapter" id="sports-chapter" data-cinematic-chapter="1">
     <div class="container">
       <div class="editorial-section-heading">
         <div><span class="eyebrow">THE SPORTS WE BRING TOGETHER</span><h2>Different games.<br/><em>One shared spirit.</em></h2></div>
@@ -282,7 +305,7 @@ const homeBody = `
     </div>
   </section>
 
-  ${latestCompleted ? `<section class="latest-event-section"><div class="container latest-event-layout">
+  ${latestCompleted ? `<section class="latest-event-section ss-chapter" id="tournament-chapter" data-cinematic-chapter="2"><div class="container latest-event-layout">
     <div class="latest-event-art${latestCompleted.imageFit === "contain" ? " latest-event-art-contain" : ""}"><img src="${safeUrl(latestCompleted.image)}" data-fallback="${safeUrl(latestCompleted.fallbackImage || "/assets/fallback-event.svg")}" alt="${escapeHtml(latestCompleted.imageAlt || latestCompleted.title)}" loading="lazy" decoding="async"/><span>THE LATEST FROM THE COMMUNITY</span></div>
     <div class="latest-event-copy"><span class="eyebrow">MOST RECENT TOURNAMENT · ${escapeHtml(latestCompleted.sport)}</span><div class="latest-event-index">EVENT / 0${events.indexOf(latestCompleted) + 1}</div><h2>${escapeHtml(latestCompleted.title)}</h2><p>${escapeHtml(latestCompleted.summary)}</p><div class="latest-event-facts"><div><small>WHEN</small><strong>${escapeHtml(dateRange(latestCompleted))}</strong></div><div><small>WHERE</small><strong>${escapeHtml(latestCompleted.venue)}</strong></div>${latestCompleted.prizePool ? `<div><small>PRIZE POOL</small><strong>${escapeHtml(latestCompleted.prizePool)}</strong></div>` : ""}</div><a class="button button-outline" href="${eventHref(latestCompleted)}">Explore the event record ${icon("arrow")}</a></div>
   </div></section>` : ""}
@@ -303,27 +326,29 @@ const homeBody = `
     <div class="event-grid">${homeUpcoming.map((event) => eventCard(event)).join('')}</div>
   </section>` : ''}
 
-  <section class="player-groups-section" id="player-groups"><div class="container player-groups-inner">
+  <section class="player-groups-section ss-chapter" id="community-chapter" data-cinematic-chapter="3"><div class="container player-groups-inner">
     <div class="player-groups-copy"><span class="eyebrow">OFFICIAL PLAYER NETWORK</span><h2>Find your <em>people.</em></h2><p>The original Shuttle Slicers website lists eight dedicated sports groups, one official community and direct WhatsApp access. Ask the team for the right group link for your sport.</p><a class="button button-primary" href="https://wa.me/919377960498?text=Hello%20Shuttle%20Slicers%2C%20please%20share%20the%20official%20player%20group%20links." target="_blank" rel="noopener noreferrer">Ask for player group links ${icon('external')}</a></div>
     <div class="player-group-stats"><article><strong>08</strong><span>DEDICATED SPORTS GROUPS</span></article><article><strong>01</strong><span>OFFICIAL COMMUNITY</span></article><article><strong>Direct</strong><span>WHATSAPP ACCESS</span></article><div class="player-sports"><span>SPORTS & ACTIVITIES</span><p>Badminton · Table Tennis · Chess · Athletics · Football · Cricket · Pickleball · Community Fitness</p></div></div>
   </div></section>
 
-  <section class="community-media container">${sectionHeading('THE PEOPLE BEHIND THE GAME', 'More than match day.', 'A look at the players and community sessions behind Shuttle Slicers.', { href: INSTAGRAM, label: 'Photos & Reels on Instagram' })}
+  <section class="community-media container ss-chapter" id="moments-chapter" data-cinematic-chapter="4">${sectionHeading('THE PEOPLE BEHIND THE GAME', 'More than match day.', 'A look at the players and community sessions behind Shuttle Slicers.', { href: INSTAGRAM, label: 'Photos & Reels on Instagram' })}
     <div class="community-media-grid"><figure class="community-photo community-photo-main"><img src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in official black and white jerseys" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>THE TEAM</span><strong>One community, many games.</strong></figcaption></figure><figure class="community-photo"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>TABLE TENNIS COMMUNITY</span><strong>Practice. Play. Improve.</strong></figcaption></figure><div class="community-media-note"><span class="eyebrow">FOLLOW THE JOURNEY</span><h3>See the moments between the matches.</h3><p>Event photographs, announcements and short-form videos are shared on the official Instagram account.</p><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Visit @shuttleslicers ${icon('external')}</a><a class="text-link" href="https://www.instagram.com/shuttleslicers/reels/" target="_blank" rel="noopener noreferrer">Watch event Reels ${icon('external')}</a></div></div>
   </section>
 
-  <section class="proof-of-work-section" id="organisation-record"><div class="container">
+  <section class="proof-of-work-section ss-chapter" id="organisation-record" data-cinematic-chapter="5"><div class="container">
     <div class="proof-heading"><div><span class="eyebrow">REAL EVENTS · REAL WORK</span><h2>Credibility comes from <em>showing the work.</em></h2><p>Selected public milestones from Shuttle Slicers events and community activity.</p></div><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Organisation updates ${icon('external')}</a></div>
     <div class="proof-stats"><article><strong>300<span>+</span></strong><small>REGISTRATIONS</small><p>Kuikma Badminton Cup 2026</p></article><article><strong>14</strong><small>DAYS FROM IDEA TO 300+ REGISTRATIONS</small><p>From initial idea to 300+ registrations</p></article><article><strong>2</strong><small>DAYS OF COMPETITION</small><p>15–16 August 2026</p></article><article><strong>₹30K</strong><small>PRIZE POOL</small><p>Across the badminton cup</p></article></div>
     <div class="proof-footnote"><div><b>Event officiating</b><span>Shri P. Satyanarayana (Chief Referee) and Panna Chavda (Deputy Referee), both from Gujarat Badminton Association.</span></div><div><b>Event support</b><span>Decathlon Sports India supported the cup with feather shuttles.</span></div><div><b>Public event listing</b><span>Table Tennis Tournament 5.0 is listed on MY Bharat.</span></div></div>
     <div class="proof-links"><a href="https://in.linkedin.com/company/shuttle-slicers" target="_blank" rel="noopener noreferrer">Read Shuttle Slicers’ event recap ${icon('external')}</a><a href="https://cdn2.stayhappening.com/thumbs/thumb6a7c4f6201f59.jpg" target="_blank" rel="noopener noreferrer">View the Kuikma Cup poster ${icon('external')}</a><a href="https://mybharat.gov.in/pages/health_and_fitness_detail?event_name=Table-Tennis-Tournament-5.0&key=731237757731" target="_blank" rel="noopener noreferrer">View MY Bharat listing ${icon('external')}</a></div>
   </div></section>
 
-  <section class="home-archive container">${sectionHeading('FROM THE ARCHIVE', 'The games that brought us here.', 'A look back at recent tournaments and the sporting moments around them.', { href: '/events/', label: 'Explore past events' })}
+  <section class="home-archive container ss-chapter" id="archive-chapter" data-cinematic-chapter="5">${sectionHeading('FROM THE ARCHIVE', 'The games that brought us here.', 'A look back at recent tournaments and the sporting moments around them.', { href: '/events/', label: 'Explore past events' })}
     ${homePast.length ? `<div class="event-grid event-grid-three">${homePast.map((event) => eventCard(event, { compact: true })).join('')}</div>` : `<div class="empty-card">Past events will appear here.</div>`}
   </section>
 
-  <section class="results-banner"><div class="container results-banner-inner"><div><span class="eyebrow">EVERY RESULT COUNTS</span><h2>Good competition deserves a <em>clear record.</em></h2><p>Find published standings, winners and official result sheets in one place.</p></div><a class="button button-light" href="/results/">Explore results ${icon('arrow')}</a></div></section>
+  <section class="results-banner ss-chapter" id="final-chapter" data-cinematic-chapter="6"><div class="container results-banner-inner"><div><span class="eyebrow">EVERY RESULT COUNTS</span><h2>Good competition deserves a <em>clear record.</em></h2><p>Find published standings, winners and official result sheets in one place.</p></div><a class="button button-light" href="/results/">Explore results ${icon('arrow')}</a></div></section>
+    </div>
+  </div>
 `;
 
 const homeSchema = {
@@ -425,7 +450,7 @@ await copyFile(path.join(ROOT, 'public/assets/site.js'), path.join(DIST, 'assets
 await copyFile(path.join(ROOT, 'public/assets/shuttle-slicers-logo.webp'), path.join(DIST, 'assets/shuttle-slicers-logo.webp'));
 await copyFile(path.join(ROOT, 'public/favicon.svg'), path.join(DIST, 'favicon.svg'));
 await copyFile(path.join(ROOT, 'public/assets/og-cover.svg'), path.join(DIST, 'assets/og-cover.svg'));
-for (const asset of ['fallback-event.svg','fallback-badminton.svg','fallback-table-tennis.svg','fallback-chess.svg','fallback-community.svg','table-tennis-5-poster-fallback.svg','scoreboard-nov-2025.svg','brand-court-lines.svg','brand-shuttle-trail.svg']) { await copyFile(path.join(ROOT, 'public/assets', asset), path.join(DIST, 'assets', asset)); }
+for (const asset of ['fallback-event.svg','fallback-badminton.svg','fallback-table-tennis.svg','fallback-chess.svg','fallback-community.svg','table-tennis-5-poster-fallback.svg','scoreboard-nov-2025.svg','brand-court-lines.svg','brand-shuttle-trail.svg','cinema-poster.svg']) { await copyFile(path.join(ROOT, 'public/assets', asset), path.join(DIST, 'assets', asset)); }
 await copyFile(path.join(ROOT, 'public/assets/og-cover.svg'), path.join(DIST, 'og-cover.svg'));
 
 const routes = ['/', '/tournaments/', ...events.map(eventHref), '/events/', '/results/', '/about/', '/contact/'];

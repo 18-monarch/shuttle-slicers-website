@@ -77,3 +77,106 @@ document.addEventListener('error', (event) => {
   window.addEventListener('resize', onScroll, { passive: true });
 })();
 
+// Cinematic sports chapters — lazy-load one Pexels clip for the active story chapter.
+(() => {
+  const experience = document.querySelector('.ss-cinematic-story');
+  if (!experience) return;
+  const stage = experience.querySelector('.ss-cinema-video');
+  const chapters = [...experience.querySelectorAll('[data-cinematic-chapter]')];
+  const links = [...document.querySelectorAll('[data-chapter-link]')];
+  const number = document.querySelector('.ss-chapter-number');
+  const title = document.querySelector('.ss-chapter-copy strong');
+  const progress = document.querySelector('.ss-cinema-progress span');
+  if (!stage || !chapters.length) return;
+
+  const films = [
+    { label:'THE OPENING', desktop:'https://videos.pexels.com/video-files/8052834/8052834-hd_1920_1080_25fps.mp4', mobile:'https://videos.pexels.com/video-files/8053313/8053313-hd_1080_1920_25fps.mp4' },
+    { label:'THE SPORTS', desktop:'https://videos.pexels.com/video-files/9058477/9058477-hd_1920_1080_25fps.mp4' },
+    { label:'THE TOURNAMENTS', desktop:'https://videos.pexels.com/video-files/8052834/8052834-hd_1920_1080_25fps.mp4' },
+    { label:'THE COMMUNITY', desktop:'https://videos.pexels.com/video-files/9058477/9058477-hd_1920_1080_25fps.mp4' },
+    { label:'THE MOMENTS', desktop:'https://videos.pexels.com/video-files/7187078/7187078-hd_1920_1080_24fps.mp4' },
+    { label:'THE RECORD', desktop:'https://videos.pexels.com/video-files/7195752/7195752-hd_1920_1080_25fps.mp4' },
+    { label:'THE NEXT CHAPTER', desktop:'https://videos.pexels.com/video-files/8052834/8052834-hd_1920_1080_25fps.mp4' }
+  ];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)');
+  let activeIndex = -1;
+  let loadToken = 0;
+  let scrollQueued = false;
+
+  const setChapter = (index) => {
+    if (index < 0 || index >= films.length || index === activeIndex) return;
+    activeIndex = index;
+    const film = films[index];
+    const token = ++loadToken;
+    const source = mobile.matches && film.mobile ? film.mobile : film.desktop;
+    experience.dataset.activeChapter = String(index);
+    if (number) number.textContent = String(index + 1).padStart(2, '0');
+    if (title) title.textContent = film.label;
+    links.forEach((link) => {
+      const active = Number(link.dataset.chapterLink) === index;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    if (reduceMotion.matches || document.visibilityState === 'hidden') {
+      stage.pause();
+      experience.classList.add('ss-motion-static');
+      return;
+    }
+    experience.classList.remove('ss-motion-static','ss-video-fallback');
+    stage.classList.remove('is-playing');
+    stage.pause();
+    stage.src = source;
+    stage.load();
+    const reveal = () => {
+      if (token !== loadToken) return;
+      stage.classList.add('is-playing');
+      const play = stage.play();
+      if (play && play.catch) play.catch(() => experience.classList.add('ss-video-fallback'));
+    };
+    stage.addEventListener('loadeddata', reveal, { once: true });
+    stage.addEventListener('error', () => {
+      if (token === loadToken) experience.classList.add('ss-video-fallback');
+    }, { once: true });
+    if (stage.readyState >= 2) reveal();
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if (visible) setChapter(Number(visible.target.dataset.cinematicChapter));
+  }, { threshold:[0.12,0.28,0.45,0.62], rootMargin:'-12% 0px -28% 0px' });
+  chapters.forEach(chapter => observer.observe(chapter));
+
+  const updateProgress = () => {
+    const rect = experience.getBoundingClientRect();
+    const value = Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height-window.innerHeight)));
+    if (progress) progress.style.transform = \`scaleX(\${value})\`;
+    scrollQueued = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(updateProgress);
+  }, { passive:true });
+  window.addEventListener('resize', () => {
+    updateProgress();
+    if (activeIndex >= 0) { const previous=activeIndex; activeIndex=-1; setChapter(previous); }
+  }, { passive:true });
+  reduceMotion.addEventListener?.('change', () => {
+    if (activeIndex >= 0) { const previous=activeIndex; activeIndex=-1; setChapter(previous); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') stage.pause();
+    else if (!reduceMotion.matches && activeIndex >= 0) stage.play().catch(() => undefined);
+  });
+  links.forEach(link => link.addEventListener('click', event => {
+    const target=experience.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior:reduceMotion.matches?'auto':'smooth', block:'start' });
+  }));
+  setChapter(0);
+  updateProgress();
+})();
+

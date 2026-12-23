@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07090d"/><stop offset=".55" stop-color="#171014"/><stop offset="1" stop-color="#080a0d"/></linearGradient><radialGradient id="glow"><stop stop-color="#a83f3d" stop-opacity=".55"/><stop offset="1" stop-color="#a83f3d" stop-opacity="0"/></radialGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e4b46a" stop-opacity="0"/><stop offset=".5" stop-color="#e4b46a" stop-opacity=".9"/><stop offset="1" stop-color="#e4b46a" stop-opacity="0"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#bg)"/><ellipse cx="1450" cy="430" rx="760" ry="620" fill="url(#glow)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".11" stroke-width="3"><path d="M980 0v1080M1260 0v1080M1540 0v1080M0 360h1920M0 720h1920"/><path d="M1120 0l-520 1080M1720 0l-520 1080"/></g><path d="M0 870h1920" stroke="url(#line)" stroke-width="3"/>
+<g fill="none" stroke="#a83f3d" stroke-width="6" stroke-opacity=".42"><path d="M1330 120h460v840h-460z"/><path d="M1560 120v840M1330 540h460"/></g>
+<g transform="translate(1450 260) rotate(24)" fill="none" stroke="#f6e9d8" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"><path d="M20 0l-110 330M80 0l-50 345M140 0l10 330M200 0l75 300M20 0h180"/><path d="M-72 330q155 110 355-30" stroke="#a83f3d" stroke-width="18"/></g>
+<text x="104" y="180" fill="#fff" fill-opacity=".55" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="12">SHUTTLE SLICERS · AHMEDABAD</text>
+<text x="100" y="820" fill="#fff" font-family="Arial,sans-serif" font-size="108" font-weight="900" letter-spacing="-5">THE GAME</text><text x="100" y="930" fill="#fff" font-family="Arial,sans-serif" font-size="108" font-weight="900" letter-spacing="-5">NEVER STOPS.</text>
+</svg>
