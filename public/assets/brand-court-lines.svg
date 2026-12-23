@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420" fill="none">
+  <g stroke="#A83F3D" stroke-width="2" opacity=".18">
+    <path d="M420 18H602V402H18V190"/>
+    <path d="M478 18V402M18 210H602M310 18V402"/>
+    <path d="M18 86H602M18 326H602" opacity=".5"/>
+    <path d="M18 18H602V402" stroke-width="3"/>
+  </g>
+  <g stroke="#E1B45E" stroke-width="1.5" opacity=".28">
+    <path d="M465 18V402M18 162H602M18 258H602"/>
+    <path d="M115 18V402M18 115H602M18 305H602"/>
+  </g>
+</svg>

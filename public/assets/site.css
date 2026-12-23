@@ -1727,3 +1727,89 @@ img { backface-visibility: hidden; }
 @keyframes ss-page-out { to { opacity: 0; transform: translateY(-5px); } }
 @keyframes ss-page-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 
+
+
+/* Licensed sports imagery — photos are illustrative, not Shuttle Slicers event evidence. */
+.sports-showcase-section {
+  position: relative;
+  isolation: isolate;
+  background-image: url("/assets/brand-court-lines.svg");
+  background-repeat: no-repeat;
+  background-position: calc(100% + 90px) 42px;
+  background-size: 430px auto;
+}
+.sports-showcase-badminton::after,
+.sports-showcase-tabletennis::after,
+.sports-showcase-chess::after { display: block; }
+.sports-showcase-item img.sports-showcase-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  background: transparent;
+  filter: saturate(.91) contrast(1.03);
+  transition: transform .8s cubic-bezier(.16,1,.3,1), filter .5s ease;
+}
+.sports-showcase-tabletennis img.sports-showcase-photo { filter: brightness(1.16) saturate(.78) contrast(1.05); object-position: center 70%; }
+.sports-showcase-chess img.sports-showcase-photo { object-position: center 57%; }
+.sports-showcase-athletics img.sports-showcase-photo { object-position: center 56%; }
+.sports-showcase-item:hover img.sports-showcase-photo { filter: saturate(1) contrast(1.06); }
+.sports-showcase-badminton .sports-showcase-number,
+.sports-showcase-tabletennis .sports-showcase-number,
+.sports-showcase-chess .sports-showcase-number {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  color: rgba(255,255,255,.92);
+  background: transparent;
+  border: 0;
+  text-shadow: 0 1px 10px rgba(0,0,0,.3);
+}
+.sports-showcase-badminton .sports-showcase-name,
+.sports-showcase-tabletennis .sports-showcase-name,
+.sports-showcase-chess .sports-showcase-name {
+  left: 20px;
+  bottom: 17px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.sports-showcase-badminton .sports-showcase-name small,
+.sports-showcase-tabletennis .sports-showcase-name small,
+.sports-showcase-chess .sports-showcase-name small { color: rgba(255,255,255,.78); }
+.sports-showcase-badminton .sports-showcase-name strong,
+.sports-showcase-tabletennis .sports-showcase-name strong,
+.sports-showcase-chess .sports-showcase-name strong { color: #fff; font-size: clamp(24px,2.6vw,34px); }
+.sports-showcase-badminton .sports-showcase-arrow,
+.sports-showcase-tabletennis .sports-showcase-arrow,
+.sports-showcase-chess .sports-showcase-arrow {
+  color: #fff;
+  border-color: rgba(255,255,255,.65);
+  background: transparent;
+}
+.sports-showcase-note {
+  margin-top: 12px;
+  color: #9b9084;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.home-hero-editorial .hero-community-visual::after {
+  background: url("/assets/brand-shuttle-trail.svg") center/contain no-repeat;
+  opacity: .75;
+  z-index: -1;
+}
+.hero-community-photo { object-position: 70% center; }
+.hero-photo-inset img { object-position: center 68%; }
+.community-photo img { object-fit: cover; }
+.community-media-note { background-image: url("/assets/brand-court-lines.svg"); background-repeat: no-repeat; background-position: right -90px bottom -90px; background-size: 250px auto; }
+@media(max-width:620px) {
+  .sports-showcase-section { background-position: calc(100% + 140px) 32px; background-size: 300px auto; }
+  .sports-showcase-badminton .sports-showcase-name,
+  .sports-showcase-tabletennis .sports-showcase-name,
+  .sports-showcase-chess .sports-showcase-name { left: 14px; bottom: 13px; }
+}
+

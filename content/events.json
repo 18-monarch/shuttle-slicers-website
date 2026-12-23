@@ -125,8 +125,8 @@
     "entryFees": [],
     "prizePool": null,
     "partner": null,
-    "image": "https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg",
-    "imageAlt": "Shuttle Slicers players gathered around a table-tennis table during a community session",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Pingpong_equip.jpg/1280px-Pingpong_equip.jpg",
+    "imageAlt": "Illustrative public-domain photograph of table-tennis equipment; an illustrative record image, not an official tournament photo or poster.",
     "imagePosition": "center",
     "resultsPublished": false,
     "sources": [
@@ -134,7 +134,6 @@
       "https://in.linkedin.com/company/shuttle-slicers"
     ],
     "imageFit": "cover",
-    "communityPhoto": "https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg",
     "fallbackImage": "/assets/fallback-table-tennis.svg"
   },
   {

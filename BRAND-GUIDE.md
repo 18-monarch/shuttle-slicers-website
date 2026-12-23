@@ -29,7 +29,7 @@ Use white space and surface contrast to structure pages. Avoid full-bleed dark s
 
 ## Hybrid sports/lifestyle experience
 
-Use authentic Shuttle Slicers photographs as the primary proof of community and use verified event posters/listings to represent the tournament archive. A custom typographic/graphic treatment may be used for a sport when no authentic matching photograph exists, but do not invent a real event scene. Do not substitute stock athletes, unrelated sports imagery or AI-generated players for the actual community.
+Use verified Shuttle Slicers event posters/listings to represent tournament records. Open-licensed CC0/public-domain sports images may be used as clearly labelled illustrative category imagery only; never present them as Shuttle Slicers players, venues or event photographs. Reintroduce real community photographs only when the organisation supplies the originals or confirms publication rights. Do not substitute stock athletes, unrelated teams, commercial brand marks or AI-generated players for the actual community.
 
 The homepage should move through deliberately different compositions: a brand-led hero, editorial sport collage, latest-event feature, clear upcoming-event notice, documentary community spread, verified milestone typography and a direct player-network call to action. Interior pages should use the same typography, image framing and spacing while keeping their own layouts.
 
@@ -43,9 +43,13 @@ Use subtle image movement, scroll reveals, a compact sticky navigation, reading 
 - Use image scale, framing and subtle transitions instead of decorative objects that do not help tell the story.
 - Keep headers and footers useful, memorable and consistent across all pages.
 
+## Images, media and attribution
+
+See `ASSET-SOURCES.md` for the complete source and licence register. Do not add imagery without recording the source and licence first.
+
 ## Images and media
 
-Use real public Shuttle Slicers photographs and event posters only when the image can be matched to the relevant event or community moment. Guard remote images with bundled local SVG fallbacks. Fallback artwork must never be presented as genuine photography. Keep image crops respectful of faces, event branding and logos.
+Use public event posters only on the matching event record. Use CC0/public-domain assets for generic sport-category illustrations, with source/licence recorded in `ASSET-SOURCES.md` and alt text that makes the illustrative status clear. Do not use third-party-hosted community photos unless publication rights are confirmed. Guard remote images with bundled local SVG fallbacks. Fallback artwork must never be presented as genuine photography. Keep image crops respectful of event branding and logos.
 
 The social preview artwork uses the same light-first palette and the supplied logo.
 

@@ -123,7 +123,7 @@ Remote public event photos and posters include a local `data-fallback` artwork. 
 
 The homepage includes a proof-of-work section with attributed event milestones from Shuttle Slicers' public update. The About page contains a distinct website/digital experience credit for Mohit Chaudhari, linking to his public professional profile. This credit does not assign an unverified organisational title.
 
-See `BRAND-GUIDE.md` and `CONTENT-VERIFICATION.md` for the photography direction, brand safeguards, data provenance and source links.
+See `BRAND-GUIDE.md`, `ASSET-SOURCES.md` and `CONTENT-VERIFICATION.md` for the visual direction, image/font licensing, brand safeguards, data provenance and source links.
 
 ## Latest update
 
@@ -134,6 +134,6 @@ This package includes branded local fallbacks for remote images, an updated offi
 
 The site uses a light-first palette: warm white (#FFFDFA), soft warm surfaces (#F7F1E9), charcoal typography (#262321), logo red (#A83F3D) and muted gold (#E1B45E). Red is reserved for high-value actions and key emphasis; gold supports small details and visual hierarchy. Do not use a dark page theme or large dark background bands.
 
-The homepage is led by genuine Shuttle Slicers community photography, with an editorial headline, clear tournament and community actions, and a supporting image from an actual table-tennis session. The imagery is sourced from public Shuttle Slicers event/community listings and uses local branded fallbacks if a remote host becomes unavailable.
+The homepage uses a branded editorial hero and clearly labelled CC0/public-domain sports imagery for its sport-category visuals. These generic images are not represented as Shuttle Slicers event photographs or venues. Official event posters remain attached only to their matching tournament records; community photographs are only used when publication rights are confirmed. Remote images use bundled, branded fallbacks, and `ASSET-SOURCES.md` records image and font licences.
 
 Shuttle Slicers remains an independent, student-led sports community, not a government portal or public authority. Government emblems, state seals and unverified endorsement language are not used. The publishing stack remains pre-rendered HTML, CSS and lightweight vanilla JavaScript.

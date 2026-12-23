@@ -139,6 +139,11 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <link rel="apple-touch-icon" href="/assets/shuttle-slicers-logo.webp" />
   <link rel="preconnect" href="https://cdn2.allevents.in" crossorigin />
   <link rel="preconnect" href="https://cdn2.stayhappening.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
+  <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
@@ -210,9 +215,14 @@ const featured = upcomingEvents[0] || null;
 const featuredDate = featured ? dateParts(featured.startDate) : null;
 const homePast = pastEvents.slice(0, 3);
 const latestCompleted = pastEvents[0] || null;
-const badmintonEvent = events.find((event) => event.sportKey === 'badminton') || null;
-const tableTennisEvent = events.find((event) => event.sportKey === 'table-tennis') || null;
-const chessEvent = events.find((event) => event.sportKey === 'chess') || null;
+
+// Open-licensed illustrative sports imagery. These are not Shuttle Slicers event photos.
+const SPORTS_VISUALS = {
+  badminton: "https://upload.wikimedia.org/wikipedia/commons/2/25/Badminton_court_view.jpg",
+  tableTennis: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Pingpong_equip.jpg/1280px-Pingpong_equip.jpg",
+  chess: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Image_Chess.jpg/1280px-Image_Chess.jpg",
+  athletics: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg/1280px-Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg"
+};
 const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
   <section class="home-hero home-hero-editorial container" aria-labelledby="home-title">
@@ -229,11 +239,11 @@ const homeBody = `
     </div>
     <div class="hero-visual hero-community-visual">
       <div class="hero-community-frame">
-        <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members together in their black and white community jerseys" width="900" height="900" fetchpriority="high" decoding="async" sizes="(max-width: 820px) 100vw, 52vw"/>
-        <div class="hero-photo-topline"><span>SHUTTLE SLICERS / THE COMMUNITY</span><span>01 — AHMEDABAD</span></div>
-        <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>MORE THAN MATCH DAY</small><strong>One community.<br/>Many ways to play.</strong></span></div>
+        <img class="hero-community-photo" src="${safeUrl(SPORTS_VISUALS.badminton)}" data-fallback="/assets/fallback-badminton.svg" alt="Illustrative CC0 photograph of a badminton court with rackets and shuttlecocks; not a Shuttle Slicers event photograph" width="1280" height="720" fetchpriority="high" decoding="async" sizes="(max-width: 820px) 100vw, 52vw" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Badminton_court_view.jpg"/>
+        <div class="hero-photo-topline"><span>SHUTTLE SLICERS / SPORTS &amp; COMMUNITY</span><span>01 — THE COURT</span></div>
+        <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>SPORTS &amp; COMMUNITY</small><strong>Many games.<br/>One shared spirit.</strong></span></div>
       </div>
-      <div class="hero-photo-inset"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" width="480" height="360" loading="eager" decoding="async"/><span>THE GAME BRINGS US TOGETHER</span></div>
+      <div class="hero-photo-inset"><img src="${safeUrl(SPORTS_VISUALS.tableTennis)}" data-fallback="/assets/fallback-table-tennis.svg" alt="Illustrative public-domain photograph of table-tennis equipment; not a Shuttle Slicers event photograph" width="1280" height="960" loading="eager" decoding="async" referrerpolicy="no-referrer" data-asset-license="Public Domain" data-asset-source="https://commons.wikimedia.org/wiki/File:Pingpong_equip.jpg"/><span>AT THE TABLE</span></div>
     </div>
   </section>
 
@@ -252,23 +262,23 @@ const homeBody = `
       </div>
       <div class="sports-showcase-grid">
         <a class="sports-showcase-item sports-showcase-badminton" href="/tournaments/">
-          <img src="${badmintonEvent ? safeUrl(badmintonEvent.image) : "/assets/fallback-badminton.svg"}" data-fallback="${badmintonEvent ? safeUrl(badmintonEvent.fallbackImage || "/assets/fallback-badminton.svg") : "/assets/fallback-badminton.svg"}" alt="Shuttle Slicers badminton tournament visual" loading="lazy" decoding="async"/>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.badminton)}" data-fallback="/assets/fallback-badminton.svg" alt="Illustrative CC0 badminton court photograph; not a Shuttle Slicers event venue" loading="lazy" decoding="async" width="1280" height="720" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Badminton_court_view.jpg"/>
           <span class="sports-showcase-number">01</span><span class="sports-showcase-name"><small>ON THE COURT</small><strong>Badminton</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
         <a class="sports-showcase-item sports-showcase-tabletennis" href="/tournaments/">
-          <img src="${tableTennisEvent ? safeUrl(tableTennisEvent.image) : "/assets/fallback-table-tennis.svg"}" data-fallback="${tableTennisEvent ? safeUrl(tableTennisEvent.fallbackImage || "/assets/fallback-table-tennis.svg") : "/assets/fallback-table-tennis.svg"}" alt="Shuttle Slicers table-tennis tournament visual" loading="lazy" decoding="async"/>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.tableTennis)}" data-fallback="/assets/fallback-table-tennis.svg" alt="Illustrative public-domain table-tennis equipment photograph; not a Shuttle Slicers event photograph" loading="lazy" decoding="async" width="1280" height="960" referrerpolicy="no-referrer" data-asset-license="Public Domain" data-asset-source="https://commons.wikimedia.org/wiki/File:Pingpong_equip.jpg"/>
           <span class="sports-showcase-number">02</span><span class="sports-showcase-name"><small>AT THE TABLE</small><strong>Table tennis</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
         <a class="sports-showcase-item sports-showcase-chess" href="/tournaments/">
-          <img src="${chessEvent ? safeUrl(chessEvent.image) : "/assets/fallback-chess.svg"}" data-fallback="${chessEvent ? safeUrl(chessEvent.fallbackImage || "/assets/fallback-chess.svg") : "/assets/fallback-chess.svg"}" alt="Shuttle Slicers chess tournament visual" loading="lazy" decoding="async"/>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.chess)}" data-fallback="/assets/fallback-chess.svg" alt="Illustrative CC0 photograph of chess pieces on a board; not a Shuttle Slicers tournament photograph" loading="lazy" decoding="async" width="1280" height="856" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Image_Chess.jpg"/>
           <span class="sports-showcase-number">03</span><span class="sports-showcase-name"><small>AT THE BOARD</small><strong>Chess</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
         <a class="sports-showcase-item sports-showcase-athletics" href="/about/">
-          <div class="athletics-track-art" aria-hidden="true"><span></span><span></span><span></span><b>GO</b></div>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.athletics)}" data-fallback="/assets/fallback-event.svg" alt="Illustrative CC0 photograph of an athletics running track; not a Shuttle Slicers venue" loading="lazy" decoding="async" width="1280" height="720" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Parc_Martin-Luther-King,_piste_d'athlétisme.jpg"/>
           <span class="sports-showcase-number">04</span><span class="sports-showcase-name"><small>FIND YOUR PACE</small><strong>Athletics</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
       </div>
-      <div class="sports-showcase-footer"><span>AND MORE ACROSS THE COMMUNITY</span><a class="text-link" href="/about/">Explore all sports &amp; activities ${icon("arrow")}</a></div>
+      <div class="sports-showcase-footer"><span>ILLUSTRATIVE SPORTS PHOTOGRAPHY · EVENT RECORDS REMAIN VERIFIED</span><a class="text-link" href="/about/">Explore all sports &amp; activities ${icon("arrow")}</a></div>
     </div>
   </section>
 
@@ -298,8 +308,8 @@ const homeBody = `
     <div class="player-group-stats"><article><strong>08</strong><span>DEDICATED SPORTS GROUPS</span></article><article><strong>01</strong><span>OFFICIAL COMMUNITY</span></article><article><strong>Direct</strong><span>WHATSAPP ACCESS</span></article><div class="player-sports"><span>SPORTS & ACTIVITIES</span><p>Badminton · Table Tennis · Chess · Athletics · Football · Cricket · Pickleball · Community Fitness</p></div></div>
   </div></section>
 
-  <section class="community-media container">${sectionHeading('THE PEOPLE BEHIND THE GAME', 'More than match day.', 'A look at the players and community sessions behind Shuttle Slicers.', { href: INSTAGRAM, label: 'Photos & Reels on Instagram' })}
-    <div class="community-media-grid"><figure class="community-photo community-photo-main"><img src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in official black and white jerseys" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>THE TEAM</span><strong>One community, many games.</strong></figcaption></figure><figure class="community-photo"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>TABLE TENNIS COMMUNITY</span><strong>Practice. Play. Improve.</strong></figcaption></figure><div class="community-media-note"><span class="eyebrow">FOLLOW THE JOURNEY</span><h3>See the moments between the matches.</h3><p>Event photographs, announcements and short-form videos are shared on the official Instagram account.</p><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Visit @shuttleslicers ${icon('external')}</a><a class="text-link" href="https://www.instagram.com/shuttleslicers/reels/" target="_blank" rel="noopener noreferrer">Watch event Reels ${icon('external')}</a></div></div>
+  <section class="community-media container">${sectionHeading('THE MANY WAYS WE PLAY', 'More than match day.', 'Rallies, strategy, movement and shared experiences all have a place in the Shuttle Slicers community.', { href: INSTAGRAM, label: 'Photos & Reels on Instagram' })}
+    <div class="community-media-grid"><figure class="community-photo community-photo-main"><img src="${safeUrl(SPORTS_VISUALS.chess)}" data-fallback="/assets/fallback-chess.svg" alt="Illustrative CC0 chessboard and pieces; a sport-category image, not an organisation event photograph" loading="lazy" decoding="async" width="1280" height="856" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Image_Chess.jpg"/><figcaption><span>STRATEGY &amp; FOCUS</span><strong>Every move creates a new possibility.</strong></figcaption></figure><figure class="community-photo"><img src="${safeUrl(SPORTS_VISUALS.athletics)}" data-fallback="/assets/fallback-event.svg" alt="Illustrative CC0 athletics track; a sport-category image, not a Shuttle Slicers venue" loading="lazy" decoding="async" width="1280" height="720" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Parc_Martin-Luther-King,_piste_d'athlétisme.jpg"/><figcaption><span>MOVEMENT &amp; MOMENTUM</span><strong>Find your pace. Keep moving.</strong></figcaption></figure><div class="community-media-note"><span class="eyebrow">FOLLOW THE JOURNEY</span><h3>Stay close to the action.</h3><p>Official announcements, event artwork and short-form updates are shared through the Shuttle Slicers social channels.</p><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Visit @shuttleslicers ${icon('external')}</a><a class="text-link" href="https://www.instagram.com/shuttleslicers/reels/" target="_blank" rel="noopener noreferrer">Watch event Reels ${icon('external')}</a></div></div>
   </section>
 
   <section class="proof-of-work-section" id="organisation-record"><div class="container">
@@ -391,7 +401,7 @@ await writePage('/results/', layout({ title: 'Official tournament results', desc
 
 // ABOUT
 const aboutBody = `${pageIntro('ABOUT SHUTTLE SLICERS', 'A community built <em>around the game.</em>', 'A focused sports community built to help players find the right circle, stay connected and keep playing.')}
-  <section class="container about-feature"><div class="about-image"><img src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in their official sports jerseys" width="900" height="1000" loading="lazy" decoding="async"/><span class="about-image-caption">COMMUNITY THROUGH SPORT.</span></div><div class="about-copy"><span class="eyebrow">WHO WE ARE</span><h2>From a few players to a wider sporting community.</h2><p>Shuttle Slicers is an Ahmedabad-based, student-led sports initiative. What began as a badminton movement around a university campus has evolved into a community of players, volunteers and organisers across multiple sports.</p><p>The organisation describes its work as connecting people through tournaments, sports events, local player networks and fitness activities. Its public company profile records Ahmedabad as its base and 2024 as its founding year.</p><p>Our focus is to make it easier for people to find a game, take part in well-organised competition and build meaningful connections through sport.</p><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Read the organisation profile ${icon('external')}</a></div></section>
+  <section class="container about-feature"><div class="about-image"><img src="${safeUrl(SPORTS_VISUALS.athletics)}" data-fallback="/assets/fallback-event.svg" alt="Illustrative CC0 athletics track photograph; not a Shuttle Slicers venue" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Parc_Martin-Luther-King,_piste_d'athlétisme.jpg"/><span class="about-image-caption">A COMMUNITY BUILT THROUGH SPORT.</span></div><div class="about-copy"><span class="eyebrow">WHO WE ARE</span><h2>From a few players to a wider sporting community.</h2><p>Shuttle Slicers is an Ahmedabad-based, student-led sports initiative. What began as a badminton movement around a university campus has evolved into a community of players, volunteers and organisers across multiple sports.</p><p>The organisation describes its work as connecting people through tournaments, sports events, local player networks and fitness activities. Its public company profile records Ahmedabad as its base and 2024 as its founding year.</p><p>Our focus is to make it easier for people to find a game, take part in well-organised competition and build meaningful connections through sport.</p><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Read the organisation profile ${icon('external')}</a></div></section>
   <section class="about-principles"><div class="container"><span class="eyebrow">WHAT GUIDES US</span><div class="principle-grid"><article><span>01</span><h3>Access</h3><p>Create more opportunities for people to participate in sport.</p></article><article><span>02</span><h3>Good competition</h3><p>Organise events with clarity, fairness and respect for players.</p></article><article><span>03</span><h3>Community</h3><p>Bring players, volunteers, partners and institutions together.</p></article></div></div></section>
   <section class="sports-about-section"><div class="container sports-about"><div><span class="eyebrow">A MULTI-SPORT OUTLOOK</span><h2>Many ways to play.<br/><em>One place to belong.</em></h2><p>Shuttle Slicers brings people together around a wider mix of sports and community fitness activities.</p></div><div class="sports-tags"><span>01 <b>Badminton</b></span><span>02 <b>Table Tennis</b></span><span>03 <b>Chess</b></span><span>04 <b>Athletics</b></span><span>05 <b>Football</b></span><span>06 <b>Cricket</b></span><span>07 <b>Pickleball</b></span><span>08 <b>Community Fitness</b></span></div></div></section>
   <section class="about-proof-section"><div class="container">
