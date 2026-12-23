@@ -51,3 +51,35 @@ document.addEventListener('error', (event) => {
     observer.observe(target);
   });
 })();
+
+
+// Premium page chrome: scroll progress and a compact sticky header state.
+(() => {
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+  const progress = document.querySelector('.reading-progress > span');
+  let scheduled = false;
+  const update = () => {
+    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progressValue = Math.min(1, Math.max(0, window.scrollY / scrollable));
+    if (progress) progress.style.transform = \`scaleX(\${progressValue})\`;
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 18);
+    root.classList.toggle('page-at-top', window.scrollY <= 8);
+    scheduled = false;
+  };
+  const onScroll = () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+// Close mobile navigation when its disclosure loses focus through navigation.
+document.querySelectorAll('.mobile-menu a').forEach((link) => {
+  link.addEventListener('click', () => {
+    link.closest('.mobile-menu')?.removeAttribute('open');
+  });
+});

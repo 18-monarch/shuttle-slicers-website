@@ -66,17 +66,15 @@ function icon(name, cls = '') {
 
 function header(active = '') {
   const links = [
-    ['Home', '/', 'home'],
     ['Tournaments', '/tournaments/', 'tournaments'],
     ['Results', '/results/', 'results'],
-    ['Event archive', '/events/', 'events'],
-    ['Player network', '/#player-groups', 'groups'],
-    ['About', '/about/', 'about'],
-    ['Contact', '/contact/', 'contact']
+    ['Archive', '/events/', 'events'],
+    ['Community', '/#player-groups', 'groups'],
+    ['About', '/about/', 'about']
   ];
   const nav = links.map(([label, href, key]) => `<a class="nav-link${activeClass(active, key)}" href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `
-    <div class="topline"><div class="container topline-inner"><span>AHMEDABAD, GUJARAT · INDIA</span><span>INDEPENDENT · STUDENT-LED SPORTS INITIATIVE</span></div></div>
+    <div class="topline"><div class="container topline-inner"><span>AHMEDABAD, GUJARAT · INDIA</span><span>SPORT IS BETTER TOGETHER <i aria-hidden="true">/</i> INDEPENDENT · STUDENT-LED</span></div></div>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Shuttle Slicers home">
@@ -84,14 +82,28 @@ function header(active = '') {
           <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>SPORTS &amp; COMMUNITY</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">${nav}</nav>
-        <a class="header-cta" href="/tournaments/">Find your next game ${icon('arrow')}</a>
+        <a class="header-cta${activeClass(active, 'contact')}" href="/contact/"${active === 'contact' ? ' aria-current="page"' : ''}>Get in touch ${icon('arrow')}</a>
         <details class="mobile-menu">
           <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
-          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/tournaments/">Find your next game ${icon('arrow')}</a></nav>
+          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/contact/">Get in touch ${icon('arrow')}</a></nav>
         </details>
       </div>
     </header>`;
 }
+function footerInvitation() {
+  return `
+    <section class="footer-invitation" aria-label="Explore Shuttle Slicers">
+      <div class="container footer-invitation-inner">
+        <div class="footer-invitation-copy">
+          <span class="eyebrow">THE NEXT GAME STARTS WITH A HELLO</span>
+          <h2>Find your people.<br/><em>Make your move.</em></h2>
+        </div>
+        <a class="footer-invitation-link" href="/tournaments/"><span>Explore Shuttle Slicers</span><b aria-hidden="true">↗</b></a>
+      </div>
+      <div class="footer-invitation-watermark" aria-hidden="true">SS</div>
+    </section>`;
+}
+
 function footer() {
   return `
     <footer class="site-footer">
@@ -140,8 +152,10 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
   ${header(active)}
   <main id="main">${body}</main>
+  ${footerInvitation()}
   ${footer()}
   <script src="/assets/site.js" defer></script>
 </body>
@@ -150,28 +164,37 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
 
 function eventCard(event, { compact = false } = {}) {
   const date = dateRange(event);
-  const badge = isUpcoming(event) ? '<span class="status status-upcoming">Upcoming</span>' : '<span class="status status-past">Completed</span>';
+  const status = isUpcoming(event) ? 'UPCOMING' : 'COMPLETED';
   return `<article class="event-card${compact ? ' event-card-compact' : ''}">
     <a class="event-card-image${event.imageFit === 'contain' ? ' event-card-image-contain' : ''}" href="${eventHref(event)}" aria-label="View ${escapeHtml(event.title)} details">
       <img src="${safeUrl(event.image)}" data-fallback="${safeUrl(event.fallbackImage || '/assets/fallback-event.svg')}" alt="${escapeHtml(event.imageAlt || event.title)}" loading="lazy" decoding="async" width="720" height="480" style="object-position:${escapeHtml(event.imagePosition || 'center')}" />
+      <span class="event-card-index" aria-hidden="true">SS / ${String(events.indexOf(event)+1).padStart(2,'0')}</span>
+      <span class="event-card-status">${status}</span>
       <span class="image-tag">${escapeHtml(event.sport)}</span>
+      <span class="event-card-open" aria-hidden="true">↗</span>
     </a>
     <div class="event-card-content">
-      <div class="event-card-meta"><span>${escapeHtml(date)}</span>${badge}</div>
+      <div class="event-card-meta"><span>${escapeHtml(date)}</span><span>AHMEDABAD</span></div>
       <h3><a href="${eventHref(event)}">${escapeHtml(event.title)}</a></h3>
       <p>${escapeHtml(event.summary)}</p>
       <div class="event-card-location">${icon('pin')}<span>${escapeHtml(event.venue)}, ${escapeHtml(event.city)}</span></div>
-      <a class="text-link" href="${eventHref(event)}">Event details ${icon('arrow')}</a>
+      <a class="text-link" href="${eventHref(event)}">Explore event <span class="event-link-arrow" aria-hidden="true">↗</span></a>
     </div>
   </article>`;
 }
 
 function sectionHeading(eyebrow, title, copy = '', link = null) {
-  return `<div class="section-heading"><div><span class="eyebrow">${escapeHtml(eyebrow)}</span><h2>${title}</h2>${copy ? `<p>${escapeHtml(copy)}</p>` : ''}</div>${link ? `<a class="text-link section-link" href="${link.href}">${escapeHtml(link.label)} ${icon('arrow')}</a>` : ''}</div>`;
+  return `<div class="section-heading"><div class="section-heading-main"><span class="section-heading-kicker"><i></i> ${escapeHtml(eyebrow)}</span><h2>${title}</h2>${copy ? `<p>${escapeHtml(copy)}</p>` : ''}</div>${link ? `<a class="text-link section-link" href="${link.href}">${escapeHtml(link.label)} <span class="section-link-arrow" aria-hidden="true">↗</span></a>` : ''}</div>`;
 }
 
 function pageIntro(eyebrow, title, copy, extra = '') {
-  return `<section class="page-intro container"><span class="eyebrow">${escapeHtml(eyebrow)}</span><h1>${title}</h1><p>${escapeHtml(copy)}</p>${extra}</section>`;
+  return `<section class="page-intro container">
+    <div class="page-intro-topline"><span class="eyebrow">${escapeHtml(eyebrow)}</span><span class="page-intro-context">SHUTTLE SLICERS <i>/</i> AHMEDABAD, INDIA</span></div>
+    <h1>${title}</h1>
+    <p>${escapeHtml(copy)}</p>
+    ${extra}
+    <div class="page-intro-bottomline"><span>SPORTS · TOURNAMENTS · COMMUNITY</span><span>INDEPENDENT / STUDENT-LED</span></div>
+  </section>`;
 }
 
 function resultsPanel(event) {

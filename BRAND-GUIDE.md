@@ -8,7 +8,7 @@ The circular Shuttle Slicers athlete emblem supplied by the organisation remains
 
 The website is **light, editorial and community-led**. Its purpose is to help people understand Shuttle Slicers, discover tournaments, browse results and connect with the player network. The visual experience should feel energetic and polished without becoming a dark gaming interface, a government portal or an over-designed dashboard.
 
-The website follows a hybrid sports/lifestyle art direction: premium editorial restraint combined with sporting energy and community-led storytelling. The homepage uses oversized typography and authentic community photography, then moves through a custom sports index, the latest completed tournament, upcoming-event information, community photographs, verified milestones and the player network. Interior pages share the same visual grammar without repeating the homepage layout. Use real event artwork and real community photographs; keep faces, team jerseys and the supplied logo visible and naturally coloured.
+The website follows a hybrid sports/lifestyle art direction with Premium Presentation as the execution standard: confident editorial restraint combined with sporting energy and community-led storytelling. The homepage uses oversized typography and authentic community photography, then moves through a custom sports index, the latest completed tournament, upcoming-event information, community photographs, verified milestones and the player network. Interior pages share the same visual grammar without repeating the homepage layout. Use real event artwork and real community photographs; keep faces, team jerseys and the supplied logo visible and naturally coloured.
 
 ## Colour system
 
@@ -33,7 +33,15 @@ Use authentic Shuttle Slicers photographs as the primary proof of community and 
 
 The homepage should move through deliberately different compositions: a brand-led hero, editorial sport collage, latest-event feature, clear upcoming-event notice, documentary community spread, verified milestone typography and a direct player-network call to action. Interior pages should use the same typography, image framing and spacing while keeping their own layouts.
 
-Use subtle image movement and scroll reveals only as progressive enhancement. Keep transitions restrained, respect reduced-motion preferences, and ensure all important content remains available without JavaScript.
+Use subtle image movement, scroll reveals, a compact sticky navigation, reading progress and native page transitions only as progressive enhancement. Keep transitions restrained, respect reduced-motion preferences, and ensure all important content remains available without JavaScript. Every interactive element must have a visible keyboard focus state. Do not add a third-party animation runtime for small effects.
+
+## Premium presentation standards
+
+- Treat each major section as a distinct composition; avoid repeated card grids and identical split layouts.
+- Keep typography, image crop, spacing and motion under deliberate art direction.
+- Use event posters as posters: preserve readable text and original artwork; use `contain` rather than cropping where needed.
+- Use image scale, framing and subtle transitions instead of decorative objects that do not help tell the story.
+- Keep headers and footers useful, memorable and consistent across all pages.
 
 ## Images and media
 

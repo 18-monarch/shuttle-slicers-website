@@ -5,11 +5,11 @@ A light, photography-led website for Shuttle Slicers, an independent student-led
 ## Technology
 
 - Semantic HTML5 pages generated at build time
-- Responsive light editorial CSS and lightweight vanilla JavaScript for accessible mobile navigation and resilient image fallbacks
+- Responsive editorial CSS and lightweight vanilla JavaScript for accessible navigation, image fallbacks, reading progress and progressive section reveals
 - Node.js 20+ static-site generator using built-in modules only
 - Vercel static hosting with Git-connected deployments
 
-The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. The homepage uses a hybrid sports/lifestyle editorial composition: genuine community photography, a custom sports index built from verified event artwork, the latest completed tournament, a clear current-events notice, community imagery and verified milestones. Supporting pages use the same typography and visual framing while retaining distinct page structures. Remote photographs use bundled, branded fallbacks so an unavailable third-party image does not leave a broken-image icon. No client framework, database or npm runtime dependency is required.
+The pages are pre-rendered and crawlable. Tournament content is maintained in one JSON file, and the output can be deployed as static files. Premium Presentation is the execution standard across the hybrid sports/lifestyle site: considered navigation, expressive editorial page openings, bespoke event cards, a shared closing brand moment, reading progress and optional native page transitions. The homepage uses a hybrid sports/lifestyle editorial composition: genuine community photography, a custom sports index built from verified event artwork, the latest completed tournament, a clear current-events notice, community imagery and verified milestones. Supporting pages use the same typography and visual framing while retaining distinct page structures. Remote photographs use bundled, branded fallbacks so an unavailable third-party image does not leave a broken-image icon. No client framework, database or npm runtime dependency is required.
 
 ## Run locally
 
