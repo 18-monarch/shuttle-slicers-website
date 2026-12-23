@@ -186,6 +186,10 @@ function resultsPanel(event) {
 const featured = upcomingEvents[0] || null;
 const featuredDate = featured ? dateParts(featured.startDate) : null;
 const homePast = pastEvents.slice(0, 3);
+const latestCompleted = pastEvents[0] || null;
+const badmintonEvent = events.find((event) => event.sportKey === 'badminton') || null;
+const tableTennisEvent = events.find((event) => event.sportKey === 'table-tennis') || null;
+const chessEvent = events.find((event) => event.sportKey === 'chess') || null;
 const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
   <section class="home-hero home-hero-editorial container" aria-labelledby="home-title">
@@ -217,9 +221,40 @@ const homeBody = `
     <div class="hero-identity-item"><span>03</span><div><strong>Rooted in Ahmedabad</strong><small>Built around local players.</small></div></div>
   </section>
 
+  <section class="sports-showcase-section">
+    <div class="container">
+      <div class="editorial-section-heading">
+        <div><span class="eyebrow">THE SPORTS WE BRING TOGETHER</span><h2>Different games.<br/><em>One shared spirit.</em></h2></div>
+        <p>From quick rallies to considered moves, there is more than one way to find your people through sport.</p>
+      </div>
+      <div class="sports-showcase-grid">
+        <a class="sports-showcase-item sports-showcase-badminton" href="/tournaments/">
+          <img src="${badmintonEvent ? safeUrl(badmintonEvent.image) : "/assets/fallback-badminton.svg"}" data-fallback="${badmintonEvent ? safeUrl(badmintonEvent.fallbackImage || "/assets/fallback-badminton.svg") : "/assets/fallback-badminton.svg"}" alt="Shuttle Slicers badminton tournament visual" loading="lazy" decoding="async"/>
+          <span class="sports-showcase-number">01</span><span class="sports-showcase-name"><small>ON THE COURT</small><strong>Badminton</strong></span><span class="sports-showcase-arrow">↗</span>
+        </a>
+        <a class="sports-showcase-item sports-showcase-tabletennis" href="/tournaments/">
+          <img src="${tableTennisEvent ? safeUrl(tableTennisEvent.image) : "/assets/fallback-table-tennis.svg"}" data-fallback="${tableTennisEvent ? safeUrl(tableTennisEvent.fallbackImage || "/assets/fallback-table-tennis.svg") : "/assets/fallback-table-tennis.svg"}" alt="Shuttle Slicers table-tennis tournament visual" loading="lazy" decoding="async"/>
+          <span class="sports-showcase-number">02</span><span class="sports-showcase-name"><small>AT THE TABLE</small><strong>Table tennis</strong></span><span class="sports-showcase-arrow">↗</span>
+        </a>
+        <a class="sports-showcase-item sports-showcase-chess" href="/tournaments/">
+          <img src="${chessEvent ? safeUrl(chessEvent.image) : "/assets/fallback-chess.svg"}" data-fallback="${chessEvent ? safeUrl(chessEvent.fallbackImage || "/assets/fallback-chess.svg") : "/assets/fallback-chess.svg"}" alt="Shuttle Slicers chess tournament visual" loading="lazy" decoding="async"/>
+          <span class="sports-showcase-number">03</span><span class="sports-showcase-name"><small>AT THE BOARD</small><strong>Chess</strong></span><span class="sports-showcase-arrow">↗</span>
+        </a>
+        <a class="sports-showcase-item sports-showcase-athletics" href="/about/">
+          <div class="athletics-track-art" aria-hidden="true"><span></span><span></span><span></span><b>GO</b></div>
+          <span class="sports-showcase-number">04</span><span class="sports-showcase-name"><small>FIND YOUR PACE</small><strong>Athletics</strong></span><span class="sports-showcase-arrow">↗</span>
+        </a>
+      </div>
+      <div class="sports-showcase-footer"><span>AND MORE ACROSS THE COMMUNITY</span><a class="text-link" href="/about/">Explore all sports &amp; activities ${icon("arrow")}</a></div>
+    </div>
+  </section>
 
+  ${latestCompleted ? `<section class="latest-event-section"><div class="container latest-event-layout">
+    <div class="latest-event-art${latestCompleted.imageFit === "contain" ? " latest-event-art-contain" : ""}"><img src="${safeUrl(latestCompleted.image)}" data-fallback="${safeUrl(latestCompleted.fallbackImage || "/assets/fallback-event.svg")}" alt="${escapeHtml(latestCompleted.imageAlt || latestCompleted.title)}" loading="lazy" decoding="async"/><span>THE LATEST FROM THE COMMUNITY</span></div>
+    <div class="latest-event-copy"><span class="eyebrow">MOST RECENT TOURNAMENT · ${escapeHtml(latestCompleted.sport)}</span><div class="latest-event-index">EVENT / 0${events.indexOf(latestCompleted) + 1}</div><h2>${escapeHtml(latestCompleted.title)}</h2><p>${escapeHtml(latestCompleted.summary)}</p><div class="latest-event-facts"><div><small>WHEN</small><strong>${escapeHtml(dateRange(latestCompleted))}</strong></div><div><small>WHERE</small><strong>${escapeHtml(latestCompleted.venue)}</strong></div>${latestCompleted.prizePool ? `<div><small>PRIZE POOL</small><strong>${escapeHtml(latestCompleted.prizePool)}</strong></div>` : ""}</div><a class="button button-outline" href="${eventHref(latestCompleted)}">Explore the event record ${icon("arrow")}</a></div>
+  </div></section>` : ""}
 
-  ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>No upcoming tournaments are listed at present.</h2><p>New event details will be published here after dates and registration information are confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
+  ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>The next tournament will appear here first.</h2><p>There are no upcoming tournaments listed at present. New dates and registration details will be added once confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
   ${featured ? `<section class="feature-event-section"><div class="container">${sectionHeading('NEXT ON THE CALENDAR', 'Your next game starts here.', 'Upcoming events, with the details you need before you show up.', { href: '/tournaments/', label: 'All tournaments' })}
     <article class="feature-event-card">
       <div class="feature-event-image${featured.imageFit === 'contain' ? ' feature-event-image-contain' : ''}"><img src="${safeUrl(featured.image)}" data-fallback="${safeUrl(featured.fallbackImage || '/assets/fallback-event.svg')}" alt="${escapeHtml(featured.imageAlt)}" width="900" height="600" loading="lazy" decoding="async"/><span class="feature-image-label">FEATURED EVENT</span></div>
@@ -335,7 +370,7 @@ await writePage('/results/', layout({ title: 'Official tournament results', desc
 const aboutBody = `${pageIntro('ABOUT SHUTTLE SLICERS', 'A community built <em>around the game.</em>', 'A focused sports community built to help players find the right circle, stay connected and keep playing.')}
   <section class="container about-feature"><div class="about-image"><img src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in their official sports jerseys" width="900" height="1000" loading="lazy" decoding="async"/><span class="about-image-caption">COMMUNITY THROUGH SPORT.</span></div><div class="about-copy"><span class="eyebrow">WHO WE ARE</span><h2>From a few players to a wider sporting community.</h2><p>Shuttle Slicers is an Ahmedabad-based, student-led sports initiative. What began as a badminton movement around a university campus has evolved into a community of players, volunteers and organisers across multiple sports.</p><p>The organisation describes its work as connecting people through tournaments, sports events, local player networks and fitness activities. Its public company profile records Ahmedabad as its base and 2024 as its founding year.</p><p>Our focus is to make it easier for people to find a game, take part in well-organised competition and build meaningful connections through sport.</p><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Read the organisation profile ${icon('external')}</a></div></section>
   <section class="about-principles"><div class="container"><span class="eyebrow">WHAT GUIDES US</span><div class="principle-grid"><article><span>01</span><h3>Access</h3><p>Create more opportunities for people to participate in sport.</p></article><article><span>02</span><h3>Good competition</h3><p>Organise events with clarity, fairness and respect for players.</p></article><article><span>03</span><h3>Community</h3><p>Bring players, volunteers, partners and institutions together.</p></article></div></div></section>
-  <section class="container sports-about"><div><span class="eyebrow">A MULTI-SPORT OUTLOOK</span><h2>Different games.<br/><em>Shared sporting spirit.</em></h2></div><div class="sports-tags"><span>Badminton</span><span>Table Tennis</span><span>Chess</span><span>Athletics</span><span>Football</span><span>Cricket</span><span>Pickleball</span><span>Community Fitness</span></div></section>
+  <section class="sports-about-section"><div class="container sports-about"><div><span class="eyebrow">A MULTI-SPORT OUTLOOK</span><h2>Many ways to play.<br/><em>One place to belong.</em></h2><p>Shuttle Slicers brings people together around a wider mix of sports and community fitness activities.</p></div><div class="sports-tags"><span>01 <b>Badminton</b></span><span>02 <b>Table Tennis</b></span><span>03 <b>Chess</b></span><span>04 <b>Athletics</b></span><span>05 <b>Football</b></span><span>06 <b>Cricket</b></span><span>07 <b>Pickleball</b></span><span>08 <b>Community Fitness</b></span></div></div></section>
   <section class="about-proof-section"><div class="container">
     <div class="about-proof-heading"><span class="eyebrow">A TRACK RECORD IN THE WORK</span><h2>Not just a name. <em>Real sporting activity.</em></h2><p>Publicly documented milestones, event partners and an official event listing provide visitors with ways to check the work for themselves.</p></div>
     <div class="about-proof-grid"><article><span class="eyebrow">KUIKMA BADMINTON CUP 2026</span><strong>300+ registrations</strong><p>Reported by Shuttle Slicers within 14 days of the event idea.</p><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Read event recap ${icon('external')}</a></article><article><span class="eyebrow">ON THE COURT</span><strong>Two days · ₹30,000</strong><p>Two days of competition and a published total prize pool for the Kuikma Cup.</p><a class="text-link" href="https://cdn2.stayhappening.com/thumbs/thumb6a7c4f6201f59.jpg" target="_blank" rel="noopener noreferrer">View event poster ${icon('external')}</a></article><article><span class="eyebrow">PUBLIC LISTING</span><strong>MY Bharat</strong><p>Table Tennis Tournament 5.0 has a public event listing with categories, venue, dates and registration details.</p><a class="text-link" href="https://mybharat.gov.in/pages/health_and_fitness_detail?event_name=Table-Tennis-Tournament-5.0&key=731237757731" target="_blank" rel="noopener noreferrer">View listing ${icon('external')}</a></article></div>

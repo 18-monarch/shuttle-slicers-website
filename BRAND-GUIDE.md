@@ -8,7 +8,7 @@ The circular Shuttle Slicers athlete emblem supplied by the organisation remains
 
 The website is **light, editorial and community-led**. Its purpose is to help people understand Shuttle Slicers, discover tournaments, browse results and connect with the player network. The visual experience should feel energetic and polished without becoming a dark gaming interface, a government portal or an over-designed dashboard.
 
-The homepage is led by authentic Shuttle Slicers community photography. Its visual language is editorial and image-first: oversized display typography, generous warm-white space, restrained brand-red and muted-gold accents, and clear paths into tournaments and the wider player community. A supporting community photograph adds context without turning the hero into a collage. Keep faces, team jerseys and the supplied logo visible and naturally coloured.
+The website follows a hybrid sports/lifestyle art direction: premium editorial restraint combined with sporting energy and community-led storytelling. The homepage uses oversized typography and authentic community photography, then moves through a custom sports index, the latest completed tournament, upcoming-event information, community photographs, verified milestones and the player network. Interior pages share the same visual grammar without repeating the homepage layout. Use real event artwork and real community photographs; keep faces, team jerseys and the supplied logo visible and naturally coloured.
 
 ## Colour system
 
@@ -27,13 +27,13 @@ Use white space and surface contrast to structure pages. Avoid full-bleed dark s
 - Editorial serif display headings for warmth and personality.
 - Keep labels compact and readable; avoid overly dense uppercase text.
 
-## Photography-led homepage hero
+## Hybrid sports/lifestyle experience
 
-Use real Shuttle Slicers community images as the main visual proof of the organisation. The lead image should show the people behind the community; a smaller supporting image can introduce a real practice setting. Do not substitute stock athletes, unrelated sports imagery, AI-generated team photos or fictional event scenes for real community photography.
+Use authentic Shuttle Slicers photographs as the primary proof of community and use verified event posters/listings to represent the tournament archive. A custom typographic/graphic treatment may be used for a sport when no authentic matching photograph exists, but do not invent a real event scene. Do not substitute stock athletes, unrelated sports imagery or AI-generated players for the actual community.
 
-The hero should be confident and spacious rather than crowded: a strong two-line brand headline, concise explanation, two clear calls to action, and a compact line of featured sports. On mobile, preserve the same reading order and keep the photography prominent without hiding the headline or actions.
+The homepage should move through deliberately different compositions: a brand-led hero, editorial sport collage, latest-event feature, clear upcoming-event notice, documentary community spread, verified milestone typography and a direct player-network call to action. Interior pages should use the same typography, image framing and spacing while keeping their own layouts.
 
-Use subtle image movement only as progressive enhancement. Keep transitions short and restrained, respect reduced-motion preferences, and ensure all important content remains available without JavaScript.
+Use subtle image movement and scroll reveals only as progressive enhancement. Keep transitions restrained, respect reduced-motion preferences, and ensure all important content remains available without JavaScript.
 
 ## Images and media
 
