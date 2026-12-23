@@ -62,7 +62,7 @@ document.addEventListener('error', (event) => {
   const update = () => {
     const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const progressValue = Math.min(1, Math.max(0, window.scrollY / scrollable));
-    if (progress) progress.style.transform = \`scaleX(\${progressValue})\`;
+    if (progress) progress.style.transform = progress.style.transform = 'scaleX(' + progressValue + ')';
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 18);
     root.classList.toggle('page-at-top', window.scrollY <= 8);
     scheduled = false;
@@ -151,7 +151,7 @@ document.addEventListener('error', (event) => {
   const updateProgress = () => {
     const rect = experience.getBoundingClientRect();
     const value = Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height-window.innerHeight)));
-    if (progress) progress.style.transform = \`scaleX(\${value})\`;
+    if (progress) progress.style.transform = progress.style.transform = 'scaleX(' + value + ')';
     scrollQueued = false;
   };
   window.addEventListener('scroll', () => {
