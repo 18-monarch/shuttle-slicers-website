@@ -1300,3 +1300,55 @@ body { background: var(--ss-paper); }
   .footer-main { padding-top: 42px; }
 }
 
+
+
+/* Poster-led sport tiles keep the original event artwork legible. */
+.sports-showcase-badminton::after,
+.sports-showcase-tabletennis::after,
+.sports-showcase-chess::after { display:none; }
+.sports-showcase-badminton .sports-showcase-number,
+.sports-showcase-tabletennis .sports-showcase-number,
+.sports-showcase-chess .sports-showcase-number {
+  display:grid;
+  width:30px;
+  height:30px;
+  place-items:center;
+  color:var(--ss-red);
+  background:rgba(255,253,249,.94);
+  border:1px solid rgba(168,63,61,.18);
+}
+.sports-showcase-badminton .sports-showcase-name,
+.sports-showcase-tabletennis .sports-showcase-name,
+.sports-showcase-chess .sports-showcase-name {
+  left:13px;
+  bottom:13px;
+  gap:3px;
+  padding:9px 12px;
+  color:var(--ss-ink);
+  background:rgba(255,253,249,.96);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 6px 18px rgba(38,35,33,.08);
+}
+.sports-showcase-badminton .sports-showcase-name small,
+.sports-showcase-tabletennis .sports-showcase-name small,
+.sports-showcase-chess .sports-showcase-name small { color:#8b7660; }
+.sports-showcase-badminton .sports-showcase-name strong,
+.sports-showcase-tabletennis .sports-showcase-name strong,
+.sports-showcase-chess .sports-showcase-name strong { color:var(--ss-ink); font-size:23px; }
+.sports-showcase-badminton .sports-showcase-arrow,
+.sports-showcase-tabletennis .sports-showcase-arrow,
+.sports-showcase-chess .sports-showcase-arrow {
+  color:var(--ss-red);
+  border-color:rgba(168,63,61,.35);
+  background:rgba(255,253,249,.92);
+}
+.latest-event-art > span { top:27px; bottom:auto; }
+@media(max-width:620px) {
+  .sports-showcase-badminton .sports-showcase-name strong,
+  .sports-showcase-tabletennis .sports-showcase-name strong,
+  .sports-showcase-chess .sports-showcase-name strong { font-size:19px; }
+  .sports-showcase-badminton .sports-showcase-name,
+  .sports-showcase-tabletennis .sports-showcase-name,
+  .sports-showcase-chess .sports-showcase-name { left:9px; bottom:9px; padding:7px 9px; }
+}
+
