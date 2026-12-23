@@ -29,8 +29,13 @@ The SIL Open Font License allows fonts to be used and embedded in websites and s
 - `/assets/og-cover.svg`, `/assets/fallback-*.svg`, `/assets/brand-court-lines.svg` and `/assets/brand-shuttle-trail.svg` — original project graphics created for this website.
 - Event posters in the tournament catalogue are shown only in the context of the matching public event record. They are not used as generic sports stock photography.
 
-## Exclusions
+## Existing Shuttle Slicers community-image references
 
-The previous community-photo URLs hosted on AllEvents have been removed from homepage and About placements because their re-use licence was not recorded in the project. The site should only reintroduce organisation photographs when Shuttle Slicers supplies the originals or confirms the right to publish them on its website.
+The historically used Shuttle Slicers team and table-tennis community images have been restored to their original organisation-specific contexts on the homepage, community section, About page and Table Tennis Tournament 4.0 record. Their existing public image URLs are hosted on AllEvents:
+
+- Team/community image: https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg
+- Table-tennis community image: https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg
+
+These are retained as pre-existing Shuttle Slicers website content at the user's explicit direction. The current project records do not identify the original photographer or state an explicit reuse licence, so this register does **not** claim CC0/public-domain status or independent ownership. Keep the images confined to their existing Shuttle Slicers contexts; replace them with organisation-supplied original files when available, and confirm publication permissions before adding new photos or redistributing the images separately.
 
 No competitor logos, club identities, commercial sportswear marks, copied website layouts or unrelated campaign graphics are used as Shuttle Slicers brand assets.

@@ -49,7 +49,7 @@ See `ASSET-SOURCES.md` for the complete source and licence register. Do not add 
 
 ## Images and media
 
-Use public event posters only on the matching event record. Use CC0/public-domain assets for generic sport-category illustrations, with source/licence recorded in `ASSET-SOURCES.md` and alt text that makes the illustrative status clear. Do not use third-party-hosted community photos unless publication rights are confirmed. Guard remote images with bundled local SVG fallbacks. Fallback artwork must never be presented as genuine photography. Keep image crops respectful of event branding and logos.
+Use public event posters only on the matching event record. Use CC0/public-domain assets for generic sport-category illustrations, with source/licence recorded in `ASSET-SOURCES.md` and alt text that makes the illustrative status clear. Preserve historical Shuttle Slicers team/community image references in their original organisation-specific contexts; their reuse status is documented transparently in `ASSET-SOURCES.md` and must not be generalized to new third-party photos. Prefer original files supplied by the organisation when available. Guard remote images with bundled local SVG fallbacks. Fallback artwork must never be presented as genuine photography. Keep image crops respectful of event branding and logos.
 
 The social preview artwork uses the same light-first palette and the supplied logo.
 
