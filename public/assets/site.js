@@ -77,9 +77,3 @@ document.addEventListener('error', (event) => {
   window.addEventListener('resize', onScroll, { passive: true });
 })();
 
-// Close mobile navigation when its disclosure loses focus through navigation.
-document.querySelectorAll('.mobile-menu a').forEach((link) => {
-  link.addEventListener('click', () => {
-    link.closest('.mobile-menu')?.removeAttribute('open');
-  });
-});

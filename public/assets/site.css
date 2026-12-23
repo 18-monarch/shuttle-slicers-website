@@ -1721,11 +1721,9 @@ img { backface-visibility: hidden; }
   .footer-invitation-link { min-width: 100%; }
   .footer-invitation-watermark { right: -3%; bottom: -13%; font-size: 230px; }
 }
-@supports (view-transition-name: root) {
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: ss-page-out .18s ease both; }
-  ::view-transition-new(root) { animation: ss-page-in .32s var(--ss-ease-out) both; }
-  @keyframes ss-page-out { to { opacity: 0; transform: translateY(-5px); } }
-  @keyframes ss-page-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
-}
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: ss-page-out .18s ease both; }
+::view-transition-new(root) { animation: ss-page-in .32s var(--ss-ease-out) both; }
+@keyframes ss-page-out { to { opacity: 0; transform: translateY(-5px); } }
+@keyframes ss-page-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 
