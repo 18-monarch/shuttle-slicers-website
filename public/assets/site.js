@@ -129,6 +129,7 @@ document.addEventListener('error', (event) => {
     const reveal = () => {
       if (token !== loadToken) return;
       stage.classList.add('is-playing');
+      stage.closest('.ss-cinematic-stage')?.classList.add('is-playing');
       const promise = stage.play();
       if (promise?.catch) promise.catch(() => experience.classList.add('ss-video-fallback'));
     };
@@ -155,6 +156,7 @@ document.addEventListener('error', (event) => {
 
     loadedSource = source;
     stage.classList.remove('is-playing');
+    stage.closest('.ss-cinematic-stage')?.classList.remove('is-playing');
     experience.classList.remove('ss-video-fallback');
     stage.pause();
     stage.src = source;

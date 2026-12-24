@@ -230,6 +230,7 @@ const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
   <div class="ss-cinematic-story" id="ss-cinematic-story">
     <div class="ss-cinematic-stage" aria-hidden="true">
+    <img class="ss-cinema-poster" src="/assets/cinema-poster.svg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"/>
     <video class="ss-cinema-video" muted playsinline loop preload="none" crossorigin="anonymous" poster="/assets/cinema-poster.svg" disablepictureinpicture></video>
     <div class="ss-cinema-grade"></div><div class="ss-cinema-vignette"></div>
     <div class="ss-cinema-light ss-cinema-light-one"></div><div class="ss-cinema-light ss-cinema-light-two"></div>
