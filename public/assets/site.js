@@ -256,4 +256,11 @@ document.addEventListener('error', (event) => {
 
   setChapter(0);
   updateProgress();
+  const startAfterPaint = () => {
+    if (reduceMotion.matches || constrainedConnection()) return;
+    if ('requestIdleCallback' in window) window.requestIdleCallback(startVideo, { timeout:1100 });
+    else window.setTimeout(startVideo, 650);
+  };
+  if (document.visibilityState === 'visible') startAfterPaint();
+  else document.addEventListener('visibilitychange', startAfterPaint, { once:true });
 })();
