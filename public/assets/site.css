@@ -1989,3 +1989,212 @@ img { backface-visibility: hidden; }
 .ss-cinema-poster{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:1;transform:scale(1.01);transition:opacity .9s cubic-bezier(.2,.72,.2,1),transform 5s ease}
 .ss-cinematic-stage.is-playing .ss-cinema-poster{opacity:.18;transform:scale(1)}
 
+
+
+/* SHUTTLE SLICERS — visual balance system */
+:root {
+  --ss-space-section: clamp(104px, 7.6vw, 132px);
+  --ss-space-section-mobile: 78px;
+  --ss-space-inner: clamp(26px, 3vw, 46px);
+  --ss-heading-measure: 15ch;
+}
+.ss-cinematic-stage {
+  background-color:#08090d;
+  background-image:none;
+}
+.ss-cinema-video {
+  filter:saturate(.76) contrast(1.08) brightness(.72);
+  transition:opacity .95s cubic-bezier(.2,.72,.2,1),transform 7s ease,filter .95s ease;
+}
+.ss-cinema-video.is-playing { opacity:.60; }
+.ss-cinema-grade {
+  background:
+    linear-gradient(90deg,rgba(4,6,10,.88) 0%,rgba(4,6,10,.70) 34%,rgba(4,6,10,.28) 72%,rgba(4,6,10,.36) 100%),
+    linear-gradient(0deg,rgba(4,6,10,.78) 0%,rgba(4,6,10,.16) 32%,rgba(4,6,10,.12) 68%,rgba(4,6,10,.32) 100%);
+}
+.ss-cinema-light-one { opacity:.24; }
+.ss-cinema-light-two { opacity:.14; }
+.ss-cinema-vignette { box-shadow:inset 0 0 170px rgba(0,0,0,.34); }
+.ss-cinematic-story .ss-chapter { scroll-margin-top:108px; }
+
+/* A single editorial rhythm: generous section boundaries and calmer content gaps. */
+.ss-cinematic-story .sports-showcase-section,
+.ss-cinematic-story .latest-event-section,
+.ss-cinematic-story .player-groups-section,
+.ss-cinematic-story .community-media,
+.ss-cinematic-story .proof-of-work-section,
+.ss-cinematic-story .home-archive {
+  padding-block:var(--ss-space-section);
+}
+.ss-cinematic-story .sports-showcase-section { background:rgba(7,8,11,.92); }
+.ss-cinematic-story .latest-event-section { background:rgba(248,242,233,.975); }
+.ss-cinematic-story .player-groups-section {
+  background:
+    radial-gradient(ellipse at 86% 18%,rgba(168,63,61,.17),transparent 35%),
+    linear-gradient(120deg,rgba(7,9,13,.97),rgba(18,13,16,.965));
+}
+.ss-cinematic-story .community-media { background:rgba(8,10,13,.94); }
+.ss-cinematic-story .proof-of-work-section { background:rgba(18,13,16,.975); }
+.ss-cinematic-story .home-archive { background:rgba(255,253,249,.985); }
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar { background:rgba(255,253,249,.985); }
+
+.ss-cinematic-story .editorial-section-heading {
+  align-items:end;
+  column-gap:clamp(36px,6vw,88px);
+  margin-bottom:clamp(38px,4.2vw,56px);
+}
+.ss-cinematic-story .editorial-section-heading h2,
+.ss-cinematic-story .latest-event-copy h2,
+.ss-cinematic-story .community-media .section-heading h2,
+.ss-cinematic-story .proof-heading h2,
+.ss-cinematic-story .results-banner h2 {
+  max-width:var(--ss-heading-measure);
+  font-size:clamp(54px,5vw,72px);
+  line-height:.98;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+.ss-cinematic-story .player-groups-copy h2 {
+  font-size:clamp(62px,6vw,80px);
+  line-height:.94;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.ss-cinematic-story .editorial-section-heading>p,
+.ss-cinematic-story .latest-event-copy>p,
+.ss-cinematic-story .player-groups-copy>p,
+.ss-cinematic-story .community-media .section-heading>p,
+.ss-cinematic-story .proof-heading p,
+.ss-cinematic-story .results-banner p {
+  max-width:58ch;
+  font-size:clamp(15px,1.1vw,17px);
+  line-height:1.85;
+  text-wrap:pretty;
+}
+.ss-cinematic-story .sports-showcase-grid { gap:clamp(12px,1.2vw,18px); }
+.ss-cinematic-story .sports-showcase-item { min-height:260px; }
+.ss-cinematic-story .sports-showcase-name strong { font-size:clamp(24px,2.3vw,32px); }
+.ss-cinematic-story .latest-event-layout {
+  gap:clamp(60px,6.4vw,92px);
+  align-items:center;
+}
+.ss-cinematic-story .latest-event-art { min-height:450px; }
+.ss-cinematic-story .latest-event-copy { max-width:590px; }
+.ss-cinematic-story .latest-event-facts { row-gap:22px; }
+.ss-cinematic-story .player-groups-inner { gap:clamp(48px,6vw,88px); }
+.ss-cinematic-story .player-group-stats { row-gap:0; }
+.ss-cinematic-story .community-media .section-heading { margin-bottom:clamp(34px,4vw,48px); }
+.ss-cinematic-story .community-media-grid { gap:clamp(16px,1.6vw,24px); }
+.ss-cinematic-story .community-photo { min-height:320px; }
+.ss-cinematic-story .proof-heading {
+  align-items:end;
+  column-gap:clamp(30px,4vw,58px);
+  margin-bottom:clamp(40px,4.2vw,56px);
+}
+.ss-cinematic-story .proof-stats { margin-top:4px; }
+.ss-cinematic-story .proof-footnote { margin-top:34px; padding-top:26px; }
+.ss-cinematic-story .home-archive .section-heading { margin-bottom:clamp(38px,4vw,52px); }
+.ss-cinematic-story .event-grid { gap:clamp(22px,2vw,30px); }
+.ss-cinematic-story .results-banner { padding:clamp(112px,10vw,156px) 0; }
+.ss-cinematic-story .results-banner-inner { gap:clamp(42px,5vw,72px); }
+.ss-cinematic-story .eyebrow { font-size:10px; letter-spacing:.17em; }
+.ss-cinematic-story .button {
+  min-height:50px;
+  padding-inline:20px;
+  font-size:11px;
+  letter-spacing:.045em;
+}
+.ss-cinematic-story .hero-identity-strip {
+  margin-bottom:clamp(72px,6vw,92px);
+  padding:28px 32px;
+}
+
+/* Keep the chapter control readable without competing with the content. */
+.ss-chapter-rail { gap:15px; }
+.ss-chapter-rail a { grid-template-columns:26px auto; gap:10px; }
+.ss-chapter-rail a span { width:26px; height:26px; font-size:11px; }
+.ss-footage-note { max-width:260px; text-align:right; line-height:1.55; }
+
+/* Calm, deliberate mobile hierarchy and comfortable touch spacing. */
+@media(max-width:820px) {
+  :root { --ss-space-section-mobile:74px; }
+  .ss-cinematic-story .editorial-section-heading,
+  .ss-cinematic-story .proof-heading { row-gap:16px; }
+  .ss-cinematic-story .latest-event-layout { gap:32px; }
+  .ss-cinematic-story .player-groups-inner { gap:34px; }
+  .ss-cinematic-story .community-media-grid { gap:16px; }
+  .ss-chapter-rail {
+    bottom:max(12px,env(safe-area-inset-bottom));
+    width:min(520px,calc(100% - 32px));
+    gap:7px;
+    padding:8px 10px;
+  }
+  .ss-chapter-rail a span { width:28px; height:28px; }
+}
+@media(max-width:620px) {
+  :root { --ss-space-section-mobile:76px; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .home-archive {
+    padding-block:var(--ss-space-section-mobile);
+  }
+  .ss-cinematic-story .editorial-section-heading {
+    margin-bottom:32px;
+    gap:13px;
+  }
+  .ss-cinematic-story .editorial-section-heading h2,
+  .ss-cinematic-story .latest-event-copy h2,
+  .ss-cinematic-story .community-media .section-heading h2,
+  .ss-cinematic-story .proof-heading h2,
+  .ss-cinematic-story .results-banner h2 {
+    font-size:clamp(38px,10.2vw,44px);
+    line-height:1.02;
+    letter-spacing:-.04em;
+  }
+  .ss-cinematic-story .player-groups-copy h2 {
+    font-size:clamp(46px,11vw,50px);
+    line-height:.98;
+  }
+  .ss-cinematic-story .editorial-section-heading>p,
+  .ss-cinematic-story .latest-event-copy>p,
+  .ss-cinematic-story .player-groups-copy>p,
+  .ss-cinematic-story .community-media .section-heading>p,
+  .ss-cinematic-story .proof-heading p,
+  .ss-cinematic-story .results-banner p {
+    font-size:15px;
+    line-height:1.8;
+  }
+  .ss-cinematic-story .sports-showcase-grid { gap:11px; }
+  .ss-cinematic-story .sports-showcase-item { min-height:235px; }
+  .ss-cinematic-story .latest-event-art { min-height:0; height:clamp(300px,84vw,350px); }
+  .ss-cinematic-story .latest-event-layout { gap:29px; }
+  .ss-cinematic-story .latest-event-facts { margin-top:22px; padding-block:17px; gap:13px; }
+  .ss-cinematic-story .player-group-stats { row-gap:0; }
+  .ss-cinematic-story .community-media .section-heading { margin-bottom:30px; }
+  .ss-cinematic-story .community-photo { min-height:270px; }
+  .ss-cinematic-story .proof-heading { margin-bottom:32px; }
+  .ss-cinematic-story .proof-footnote { margin-top:24px; padding-top:20px; }
+  .ss-cinematic-story .home-archive .section-heading { margin-bottom:30px; }
+  .ss-cinematic-story .event-grid { gap:20px; }
+  .ss-cinematic-story .results-banner { padding:84px 0 96px; }
+  .ss-cinematic-story .results-banner-inner { gap:28px; }
+  .ss-cinematic-story .hero-identity-strip { margin-bottom:64px; padding:22px 20px; }
+  .ss-chapter-rail {
+    bottom:max(12px,env(safe-area-inset-bottom));
+    width:calc(100% - 28px);
+    gap:4px;
+    padding:7px 8px;
+  }
+  .ss-chapter-rail a span { width:28px; height:28px; }
+  .ss-cinema-watermark { opacity:.65; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ss-cinema-video { transition:none; }
+  .ss-cinema-light-one,.ss-cinema-light-two { animation:none; }
+}
+
