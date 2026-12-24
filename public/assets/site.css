@@ -3528,3 +3528,27 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .mobile-cta { background: #f5ee
       rgba(255,253,249,.035) 72%,
       rgba(255,253,249,.12) 100%) !important;
 }
+
+
+/* Second cinematic clarity pass: enrich the footage while keeping the page light. */
+.ss-cinematic-stage .ss-cinema-video,
+.ss-cinematic-stage .ss-cinema-video.is-ready,
+.ss-cinematic-stage .ss-cinema-video.is-playing {
+  opacity: 1 !important;
+  filter: saturate(1.16) contrast(1.10) brightness(1.055) !important;
+  transform: scale(1.035) !important;
+}
+
+.ss-cinematic-stage .ss-cinema-grade {
+  background:
+    linear-gradient(90deg,
+      rgba(255,253,249,.085) 0%,
+      rgba(255,253,249,.035) 34%,
+      rgba(255,253,249,.02) 68%,
+      rgba(255,253,249,.07) 100%),
+    linear-gradient(0deg,
+      rgba(255,253,249,.11) 0%,
+      rgba(255,253,249,.035) 28%,
+      rgba(255,253,249,.02) 72%,
+      rgba(255,253,249,.075) 100%) !important;
+}
