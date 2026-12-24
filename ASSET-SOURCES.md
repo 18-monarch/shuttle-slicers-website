@@ -48,8 +48,8 @@ The homepage uses short, lower-resolution Pexels renditions as **illustrative sp
 | Chapter / subject | Creator | Pexels source page | Clip / direct media |
 |---|---|---|---|
 | Badminton action | SHVETS production | https://www.pexels.com/video/badminton-player-playing-indoors-8052834/ | https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4 |
-| Table tennis | SHVETS production | https://www.pexels.com/video/people-playing-table-tennis-at-home-9058477/ | https://videos.pexels.com/video-files/9058477/9058477-sd_640_360_25fps.mp4 |
-| Chess | SHVETS production | https://www.pexels.com/video/people-playing-chess-7195752/ | https://videos.pexels.com/video-files/7195752/7195752-sd_640_360_25fps.mp4 |
+| Table tennis | SHVETS production | https://www.pexels.com/video/people-playing-table-tennis-at-home-9058477/ | https://videos.pexels.com/video-files/9058477/9058477-sd_960_540_25fps.mp4 |
+| Chess | SHVETS production | https://www.pexels.com/video/people-playing-chess-7195752/ | https://videos.pexels.com/video-files/7195752/7195752-sd_960_540_25fps.mp4 |
 | Athletics | RDNE Stock project | https://www.pexels.com/video/a-man-running-on-the-track-field-7187078/ | https://videos.pexels.com/video-files/7187078/7187078-sd_640_360_24fps.mp4 |
 | Portrait badminton | SHVETS production | https://www.pexels.com/video/person-putting-shuttlecock-on-a-badminton-racket-8053313/ | https://videos.pexels.com/video-files/8053313/8053313-sd_540_960_25fps.mp4 |
 
