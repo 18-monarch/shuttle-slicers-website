@@ -232,8 +232,8 @@ const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
   <div class="ss-cinematic-story" id="ss-cinematic-story">
     <div class="ss-cinematic-stage" aria-hidden="true">
-    <img class="ss-cinema-poster" src="/assets/cinema-poster.svg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"/>
-    <video class="ss-cinema-video" muted playsinline loop preload="none" crossorigin="anonymous" poster="/assets/cinema-poster.svg" disablepictureinpicture></video>
+    <img class="ss-cinema-poster" src="/video/shuttle-story-poster.webp" srcset="/video/shuttle-story-poster-mobile.webp 540w, /video/shuttle-story-poster.webp 1280w" sizes="100vw" alt="" width="1280" height="720" fetchpriority="high" decoding="async"/>
+    <video class="ss-cinema-video" muted playsinline preload="none" poster="/video/shuttle-story-poster.webp" disablepictureinpicture></video>
     <div class="ss-cinema-grade"></div><div class="ss-cinema-vignette"></div>
     <div class="ss-cinema-light ss-cinema-light-one"></div><div class="ss-cinema-light ss-cinema-light-two"></div>
     <div class="ss-cinema-grain"></div><div class="ss-cinema-frame ss-cinema-frame-top"></div><div class="ss-cinema-frame ss-cinema-frame-bottom"></div>
@@ -251,7 +251,7 @@ const homeBody = `
     <a href="#final-chapter" data-chapter-link="6" aria-label="Go to join us chapter"><span>07</span><b>Join us</b></a>
   </nav>
   <div class="ss-chapter-readout" aria-live="polite"><span class="ss-chapter-number">01</span><span class="ss-chapter-copy"><small>NOW PLAYING</small><strong>THE OPENING</strong></span></div>
-  <div class="ss-footage-note">ILLUSTRATIVE STOCK FOOTAGE · NOT SHUTTLE SLICERS EVENT FILM</div>
+  <div class="ss-footage-note">SCROLL TO CONTROL THE FILM · ILLUSTRATIVE FOOTAGE, NOT EVENT FILM</div>
     <div class="ss-story-content">
   <section class="home-hero home-hero-editorial container ss-chapter" id="opening-chapter" data-cinematic-chapter="0" aria-labelledby="home-title">
     <div class="hero-copy">
