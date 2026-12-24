@@ -85,21 +85,9 @@ document.addEventListener('error', (event) => {
   const stage = experience.querySelector('.ss-cinema-video');
   const stageFrame = experience.querySelector('.ss-cinematic-stage');
   const chapters = [...experience.querySelectorAll('[data-cinematic-chapter]')];
-  const links = [...experience.querySelectorAll('[data-chapter-link]')];
-  const number = experience.querySelector('.ss-chapter-number');
-  const title = experience.querySelector('.ss-chapter-copy strong');
   const progress = experience.querySelector('.ss-cinema-progress span');
   if (!stage || !stageFrame || !chapters.length) return;
 
-  const chapterNames = [
-    'THE OPENING',
-    'THE SPORTS',
-    'THE TOURNAMENTS',
-    'THE COMMUNITY',
-    'THE MOMENTS',
-    'THE RECORD',
-    'THE NEXT CHAPTER',
-  ];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = window.matchMedia('(max-width: 760px)');
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -119,17 +107,9 @@ document.addEventListener('error', (event) => {
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
   const setChapter = (index) => {
-    if (index < 0 || index >= chapterNames.length || index === activeChapter) return;
+    if (index < 0 || index >= chapters.length || index === activeChapter) return;
     activeChapter = index;
     experience.dataset.activeChapter = String(index);
-    if (number) number.textContent = String(index + 1).padStart(2, '0');
-    if (title) title.textContent = chapterNames[index];
-    links.forEach((link) => {
-      const active = Number(link.dataset.chapterLink) === index;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
-    });
   };
 
   const getScrollProgress = () => {
