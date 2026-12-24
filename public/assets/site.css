@@ -1205,17 +1205,8 @@ body { background: var(--ss-paper); }
   transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
 }
 .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
-/* Keep the hero photograph out of entrance animations so it can paint as LCP. */
-.has-reveal .home-hero-editorial { animation: none; }
-.has-reveal .home-hero-editorial .hero-copy > * {
-  animation: ss-hero-copy-in .48s cubic-bezier(.2,.72,.2,1) both;
-}
-.has-reveal .home-hero-editorial .hero-copy > :nth-child(1) { animation-delay: .04s; }
-.has-reveal .home-hero-editorial .hero-copy > :nth-child(2) { animation-delay: .09s; }
-.has-reveal .home-hero-editorial .hero-copy > :nth-child(3) { animation-delay: .14s; }
-.has-reveal .home-hero-editorial .hero-copy > :nth-child(4) { animation-delay: .19s; }
-.has-reveal .home-hero-editorial .hero-copy > :nth-child(5) { animation-delay: .24s; }
-@keyframes ss-hero-copy-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* The hero image remains immediately paintable; no entrance animation delays LCP. */
+.has-reveal .home-hero-editorial { animation:none; }
 @media(prefers-reduced-motion:reduce) {
   .reveal-on-scroll, .reveal-on-scroll.is-visible { opacity: 1; transform: none; transition: none; }
   .has-reveal .home-hero-editorial,
@@ -1865,8 +1856,8 @@ img { backface-visibility: hidden; }
 .ss-cinematic-story .home-hero-editorial .hero-copy>p{max-width:540px;color:rgba(255,255,255,.8);font-size:clamp(14px,1.25vw,17px);line-height:1.8;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .ss-cinematic-story .hero-sport-tags span{color:rgba(255,255,255,.83);border-color:rgba(255,255,255,.27);background:rgba(10,10,12,.3);backdrop-filter:blur(10px)}
 .ss-cinematic-story .hero-copy-footer{color:rgba(255,255,255,.55)}.ss-cinematic-story .hero-copy-footer-mark{background:var(--ss-film-gold)}
-.ss-cinematic-story .home-hero-editorial .hero-community-visual{filter:drop-shadow(0 30px 55px rgba(0,0,0,.32))}
-.ss-cinematic-story .hero-community-frame{border:1px solid rgba(255,255,255,.62);box-shadow:0 0 0 8px rgba(255,255,255,.035),0 22px 55px rgba(0,0,0,.24)}
+.ss-cinematic-story .home-hero-editorial .hero-community-visual{filter:none}
+.ss-cinematic-story .hero-community-frame{border:1px solid rgba(255,255,255,.62);box-shadow:0 8px 34px rgba(0,0,0,.32)}
 .ss-cinematic-story .hero-community-photo{filter:saturate(.88) contrast(1.04)}
 .ss-cinematic-story .hero-photo-topline{color:white}
 .ss-cinematic-story .hero-photo-inset{border:1px solid rgba(255,255,255,.5);box-shadow:0 22px 52px rgba(0,0,0,.36)}
