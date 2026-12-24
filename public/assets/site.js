@@ -93,11 +93,11 @@ document.addEventListener('error', (event) => {
   // not the primary evidence of Shuttle Slicers events or players.
   const films = [
     { label:'THE OPENING', desktop:'https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4', mobile:'https://videos.pexels.com/video-files/8053313/8053313-sd_540_960_25fps.mp4' },
-    { label:'THE SPORTS', desktop:'https://videos.pexels.com/video-files/9058477/9058477-sd_960_540_25fps.mp4' },
+    { label:'THE SPORTS', desktop:'https://videos.pexels.com/video-files/9058477/9058477-sd_960_540_25fps.mp4', mobile:'https://videos.pexels.com/video-files/9058477/9058477-sd_640_360_25fps.mp4' },
     { label:'THE TOURNAMENTS', desktop:'https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4' },
     { label:'THE COMMUNITY', desktop:'https://videos.pexels.com/video-files/9058477/9058477-sd_960_540_25fps.mp4' },
     { label:'THE MOMENTS', desktop:'https://videos.pexels.com/video-files/7187078/7187078-sd_640_360_24fps.mp4' },
-    { label:'THE RECORD', desktop:'https://videos.pexels.com/video-files/7195752/7195752-sd_960_540_25fps.mp4' },
+    { label:'THE RECORD', desktop:'https://videos.pexels.com/video-files/7195752/7195752-sd_960_540_25fps.mp4', mobile:'https://videos.pexels.com/video-files/7195752/7195752-sd_640_360_25fps.mp4' },
     { label:'THE NEXT CHAPTER', desktop:'https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4' }
   ];
 
