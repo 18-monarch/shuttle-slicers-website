@@ -176,16 +176,9 @@ document.addEventListener('error', (event) => {
   };
 
   const startVideo = () => {
-    if (reduceMotion.matches || constrainedConnection() || document.visibilityState === 'hidden') return;
-    if (videoStarted) return;
+    if (reduceMotion.matches || constrainedConnection() || document.visibilityState === 'hidden' || videoStarted) return;
     videoStarted = true;
     setChapter(activeIndex < 0 ? 0 : activeIndex);
-  };
-
-  const scheduleVideoStart = () => {
-    if (reduceMotion.matches || constrainedConnection()) return;
-    if ('requestIdleCallback' in window) window.requestIdleCallback(startVideo, { timeout:1800 });
-    else window.setTimeout(startVideo, 900);
   };
 
   const chapterObserver = new IntersectionObserver((entries) => {
@@ -225,8 +218,8 @@ document.addEventListener('error', (event) => {
     if (reduceMotion.matches) {
       stage.pause();
       experience.classList.add('ss-motion-static');
-    } else {
-      scheduleVideoStart();
+    } else if (videoStarted && activeIndex >= 0) {
+      loadChapterVideo(activeIndex);
     }
   });
 
@@ -234,25 +227,33 @@ document.addEventListener('error', (event) => {
     if (constrainedConnection()) {
       stage.pause();
       experience.classList.add('ss-motion-static');
-    } else {
-      scheduleVideoStart();
+    } else if (videoStarted && activeIndex >= 0) {
+      loadChapterVideo(activeIndex);
     }
   });
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') stage.pause();
     else if (videoStarted && activeIndex >= 0) loadChapterVideo(activeIndex);
-    else scheduleVideoStart();
   });
+
+  // Start cinematic media only after the visitor engages; this keeps the poster
+  // as the initial LCP image and avoids spending mobile data before interaction.
+  window.addEventListener('wheel', startVideo, { once:true, passive:true });
+  window.addEventListener('touchstart', startVideo, { once:true, passive:true });
+  window.addEventListener('keydown', (event) => {
+    if (['ArrowDown','PageDown',' ','Enter'].includes(event.key)) startVideo();
+  }, { passive:true });
+  experience.addEventListener('pointerdown', startVideo, { once:true });
 
   links.forEach((link) => link.addEventListener('click', (event) => {
     const target = experience.querySelector(link.getAttribute('href'));
     if (!target) return;
     event.preventDefault();
+    startVideo();
     target.scrollIntoView({ behavior:reduceMotion.matches ? 'auto' : 'smooth', block:'start' });
   }));
 
   setChapter(0);
   updateProgress();
-  scheduleVideoStart();
 })();
