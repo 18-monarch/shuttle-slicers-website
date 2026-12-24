@@ -265,7 +265,7 @@ const homeBody = `
     </div>
     <div class="hero-visual hero-community-visual">
       <div class="hero-community-frame">
-        <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members together in their black and white community jerseys" width="1139" height="938" fetchpriority="high" decoding="async" sizes="(max-width: 820px) 100vw, 52vw"/>
+        <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members together in their black and white community jerseys" width="1139" height="938" fetchpriority="high" decoding="sync" sizes="(max-width: 820px) 100vw, 52vw"/>
         <div class="hero-photo-topline"><span>SHUTTLE SLICERS / SPORTS &amp; COMMUNITY</span><span>01 — THE COURT</span></div>
         <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>MORE THAN MATCH DAY</small><strong>One community.<br/>Many ways to play.</strong></span></div>
       </div>

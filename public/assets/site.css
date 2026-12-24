@@ -1205,11 +1205,21 @@ body { background: var(--ss-paper); }
   transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
 }
 .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
-.has-reveal .home-hero-editorial { animation: ss-hero-in .8s ease both; }
-@keyframes ss-hero-in { from { opacity: .25; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* Keep the hero photograph out of entrance animations so it can paint as LCP. */
+.has-reveal .home-hero-editorial { animation: none; }
+.has-reveal .home-hero-editorial .hero-copy > * {
+  animation: ss-hero-copy-in .48s cubic-bezier(.2,.72,.2,1) both;
+}
+.has-reveal .home-hero-editorial .hero-copy > :nth-child(1) { animation-delay: .04s; }
+.has-reveal .home-hero-editorial .hero-copy > :nth-child(2) { animation-delay: .09s; }
+.has-reveal .home-hero-editorial .hero-copy > :nth-child(3) { animation-delay: .14s; }
+.has-reveal .home-hero-editorial .hero-copy > :nth-child(4) { animation-delay: .19s; }
+.has-reveal .home-hero-editorial .hero-copy > :nth-child(5) { animation-delay: .24s; }
+@keyframes ss-hero-copy-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media(prefers-reduced-motion:reduce) {
   .reveal-on-scroll, .reveal-on-scroll.is-visible { opacity: 1; transform: none; transition: none; }
-  .has-reveal .home-hero-editorial { animation: none; }
+  .has-reveal .home-hero-editorial,
+  .has-reveal .home-hero-editorial .hero-copy > * { animation: none !important; }
 }
 @media(max-width:1050px) {
   .container { width: min(1240px, calc(100% - 48px)); }
