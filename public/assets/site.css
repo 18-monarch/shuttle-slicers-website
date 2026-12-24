@@ -3494,3 +3494,13 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .mobile-cta { background: #f5ee
     font-size: clamp(54px, 12.4vw, 70px) !important;
   }
 }
+
+
+/* Chapter rail was intentionally removed from the homepage.
+   Keep this hard stop for any stale cached markup or older generated route. */
+.ss-chapter-rail,
+.ss-chapter-readout {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
