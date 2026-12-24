@@ -3955,3 +3955,52 @@ body:has(.ss-cinematic-story) .mobile-menu[open] nav {
     background-color: var(--paper) !important;
   }
 }
+
+
+/* Final cascade alignment: ensure homepage-specific legacy rules use the unified palette. */
+body:has(.ss-cinematic-story) {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+body:has(.ss-cinematic-story) > .site-header {
+  background: rgba(255,254,252,.97) !important;
+  border-bottom-color: rgba(213,203,189,.72) !important;
+  box-shadow: 0 5px 22px rgba(39,34,29,.045) !important;
+}
+body:has(.ss-cinematic-story) .brand-copy strong {
+  color: var(--brand-red) !important;
+}
+body:has(.ss-cinematic-story) .brand-copy small {
+  color: var(--muted-2) !important;
+}
+body:has(.ss-cinematic-story) .nav-link {
+  color: #4c555a !important;
+}
+body:has(.ss-cinematic-story) .nav-link:hover,
+body:has(.ss-cinematic-story) .nav-link.is-active {
+  color: var(--brand-red) !important;
+}
+body:has(.ss-cinematic-story) .nav-link::after {
+  background: var(--gold) !important;
+}
+body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 {
+  color: var(--ink) !important;
+}
+body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 em {
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
+}
+.ss-cinematic-story .editorial-section-heading h2,
+.ss-cinematic-story .community-media .section-heading h2,
+.ss-cinematic-story .proof-heading h2,
+.ss-cinematic-story .player-groups-copy h2,
+.ss-cinematic-story .results-banner h2 {
+  color: var(--ink) !important;
+}
+.ss-cinematic-story .editorial-section-heading h2 em,
+.ss-cinematic-story .community-media .section-heading h2 em,
+.ss-cinematic-story .proof-heading h2 em,
+.ss-cinematic-story .player-groups-copy h2 em,
+.ss-cinematic-story .results-banner h2 em {
+  color: var(--brand-red) !important;
+}
