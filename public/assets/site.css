@@ -2600,3 +2600,20 @@ body:has(.ss-cinematic-story) .site-footer .brand-copy small { color:var(--muted
  .ss-chapter-rail a:focus-visible{outline:2px solid #e6b66f;outline-offset:3px}
 }
 
+
+
+/* Scroll-scrubbed film: the frame is controlled by document progress, not autoplay. */
+.ss-cinema-video { opacity:0; transition:opacity .38s ease; }
+.ss-cinema-video.is-ready { opacity:.94; }
+.ss-cinematic-stage.is-ready .ss-cinema-poster { opacity:.025; transition:opacity .45s ease; }
+.ss-cinema-video.is-ready { filter:saturate(.96) contrast(1.07) brightness(.9); }
+.ss-cinema-progress span { transition:none; }
+.ss-cinematic-stage { contain:paint; }
+@media(max-width:760px) {
+  .ss-cinema-video.is-ready { opacity:.92; }
+  .ss-cinema-video { object-position:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ss-cinema-video,.ss-cinema-video.is-ready { display:none!important; }
+  .ss-cinematic-stage.is-ready .ss-cinema-poster { opacity:1!important; }
+}
