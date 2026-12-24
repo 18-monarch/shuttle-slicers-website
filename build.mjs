@@ -456,6 +456,9 @@ await copyFile(path.join(ROOT, 'public/assets/shuttle-slicers-logo.webp'), path.
 await copyFile(path.join(ROOT, 'public/favicon.svg'), path.join(DIST, 'favicon.svg'));
 await copyFile(path.join(ROOT, 'public/assets/og-cover.svg'), path.join(DIST, 'assets/og-cover.svg'));
 for (const asset of ['fallback-event.svg','fallback-badminton.svg','fallback-table-tennis.svg','fallback-chess.svg','fallback-community.svg','table-tennis-5-poster-fallback.svg','scoreboard-nov-2025.svg','brand-court-lines.svg','brand-shuttle-trail.svg','cinema-poster.svg']) { await copyFile(path.join(ROOT, 'public/assets', asset), path.join(DIST, 'assets', asset)); }
+
+await mkdir(path.join(DIST, 'video'), { recursive: true });
+for (const asset of ['shuttle-story-scroll.mp4','shuttle-story-scroll-mobile.mp4','shuttle-story-poster.webp','shuttle-story-poster-mobile.webp']) { await copyFile(path.join(ROOT, 'public/video', asset), path.join(DIST, 'video', asset)); }
 await copyFile(path.join(ROOT, 'public/assets/og-cover.svg'), path.join(DIST, 'og-cover.svg'));
 
 const routes = ['/', '/tournaments/', ...events.map(eventHref), '/events/', '/results/', '/about/', '/contact/'];
