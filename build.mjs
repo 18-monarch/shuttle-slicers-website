@@ -147,7 +147,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   ${pagePath === '/' ? '<link rel="preconnect" href="https://videos.pexels.com" crossorigin />' : ''}
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
-  <link rel="stylesheet" href="/assets/site.css?v=20261224-cinematic-clarity" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261224-translucent-sections" />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
@@ -165,7 +165,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <main id="main">${body}</main>
   ${footerInvitation()}
   ${footer()}
-  <script src="/assets/site.js?v=20261224-no-chapter-controls" defer></script>
+  <script src="/assets/site.js?v=20261224-smooth-scrub" defer></script>
 </body>
 </html>`;
 }
