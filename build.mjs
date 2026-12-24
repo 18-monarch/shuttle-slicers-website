@@ -147,7 +147,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   ${pagePath === '/' ? '<link rel="preconnect" href="https://videos.pexels.com" crossorigin />' : ''}
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
-  <link rel="stylesheet" href="/assets/site.css?v=20261224-full-light-theme" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261224-no-chapter-controls" />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
@@ -241,16 +241,6 @@ const homeBody = `
     <div class="ss-cinema-topline"><span>SHUTTLE SLICERS</span><i></i><span>AHMEDABAD · INDIA</span></div>
     <div class="ss-cinema-watermark">SS<span> / SPORT IS BETTER TOGETHER</span></div>
   </div>
-  <nav class="ss-chapter-rail" aria-label="Shuttle Slicers homepage chapters">
-    <a href="#opening-chapter" class="is-active" data-chapter-link="0" aria-current="step" aria-label="Go to opening chapter"><span>01</span><b>Opening</b></a>
-    <a href="#sports-chapter" data-chapter-link="1" aria-label="Go to sports chapter"><span>02</span><b>Sports</b></a>
-    <a href="#tournament-chapter" data-chapter-link="2" aria-label="Go to tournaments chapter"><span>03</span><b>Tournaments</b></a>
-    <a href="#community-chapter" data-chapter-link="3" aria-label="Go to community chapter"><span>04</span><b>Community</b></a>
-    <a href="#moments-chapter" data-chapter-link="4" aria-label="Go to moments chapter"><span>05</span><b>Moments</b></a>
-    <a href="#organisation-record" data-chapter-link="5" aria-label="Go to records chapter"><span>06</span><b>Records</b></a>
-    <a href="#final-chapter" data-chapter-link="6" aria-label="Go to join us chapter"><span>07</span><b>Join us</b></a>
-  </nav>
-  <div class="ss-chapter-readout" aria-live="polite"><span class="ss-chapter-number">01</span><span class="ss-chapter-copy"><small>NOW PLAYING</small><strong>THE OPENING</strong></span></div>
   <div class="ss-footage-note">SCROLL TO CONTROL THE FILM · ILLUSTRATIVE FOOTAGE, NOT EVENT FILM</div>
     <div class="ss-story-content">
   <section class="home-hero home-hero-editorial container ss-chapter" id="opening-chapter" data-cinematic-chapter="0" aria-labelledby="home-title">
