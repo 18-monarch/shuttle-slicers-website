@@ -2971,3 +2971,179 @@ body { background: var(--paper); color: var(--ink); }
     display: none !important;
   }
 }
+
+
+/* Light-theme chapter rail: no dark slab, no opaque panel over the film.
+   Preserve the seven chapter links and the existing vertical navigation behaviour. */
+.ss-cinematic-story .ss-chapter-rail {
+  position: fixed !important;
+  z-index: 90 !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: clamp(10px, 2.2vw, 28px) !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  align-items: center !important;
+  justify-items: start !important;
+  gap: 8px !important;
+  width: max-content !important;
+  max-width: calc(100vw - 20px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: translateY(-50%) !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a {
+  display: grid !important;
+  grid-template-columns: 6px 26px auto !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 8px !important;
+  width: max-content !important;
+  min-width: 54px !important;
+  max-width: calc(100vw - 20px) !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 3px 9px !important;
+  border: 1px solid rgba(223, 213, 202, .88) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 253, 249, .93) !important;
+  box-shadow: 0 2px 9px rgba(46, 36, 27, .08) !important;
+  color: #39332d !important;
+  text-shadow: none !important;
+  transform: none !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  letter-spacing: .08em !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a::before {
+  content: "" !important;
+  display: block !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #b6aaa0 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a span {
+  display: grid !important;
+  place-items: center !important;
+  width: 26px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #51483f !important;
+  font-family: var(--sans) !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+  letter-spacing: .04em !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a b {
+  display: block !important;
+  margin-right: 2px !important;
+  color: #554b42 !important;
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  letter-spacing: .11em !important;
+  opacity: 0 !important;
+  transform: translateX(-3px) !important;
+  transition: opacity .18s ease, transform .18s ease !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a:hover,
+.ss-cinematic-story .ss-chapter-rail a:focus-visible,
+.ss-cinematic-story .ss-chapter-rail a.is-active {
+  border-color: rgba(168, 63, 61, .25) !important;
+  background: #fffdfa !important;
+  color: #a83f3d !important;
+  box-shadow: 0 4px 13px rgba(46, 36, 27, .11) !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a:hover b,
+.ss-cinematic-story .ss-chapter-rail a:focus-visible b,
+.ss-cinematic-story .ss-chapter-rail a.is-active b {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a.is-active::before {
+  background: #a83f3d !important;
+  box-shadow: 0 0 0 3px rgba(168, 63, 61, .12) !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a.is-active span {
+  color: #a83f3d !important;
+  background: transparent !important;
+}
+
+.ss-cinematic-story .ss-chapter-rail a:focus-visible {
+  outline: 2px solid #a83f3d !important;
+  outline-offset: 3px !important;
+}
+
+@media (max-width: 520px), (pointer: coarse) and (hover: none), (max-device-width: 820px) {
+  .ss-cinematic-story .ss-chapter-rail {
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 8px !important;
+    width: max-content !important;
+    max-width: calc(100vw - 16px) !important;
+    padding: 0 !important;
+    gap: 7px !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .ss-cinematic-story .ss-chapter-rail a {
+    display: grid !important;
+    grid-template-columns: 5px 23px auto !important;
+    gap: 6px !important;
+    min-width: 48px !important;
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 2px 7px !important;
+    background: rgba(255, 253, 249, .94) !important;
+  }
+
+  .ss-cinematic-story .ss-chapter-rail a::before {
+    width: 5px !important;
+    height: 5px !important;
+  }
+
+  .ss-cinematic-story .ss-chapter-rail a span {
+    width: 23px !important;
+    height: 24px !important;
+    font-size: 9px !important;
+  }
+
+  .ss-cinematic-story .ss-chapter-rail a b {
+    display: block !important;
+    max-width: min(92px, calc(100vw - 95px)) !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    font-size: 7px !important;
+  }
+
+  .ss-cinematic-story .ss-chapter-rail a:not(.is-active) b {
+    display: none !important;
+  }
+}
