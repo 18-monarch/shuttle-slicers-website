@@ -35,7 +35,7 @@ document.addEventListener('error', (event) => {
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) return;
   const targets = document.querySelectorAll(
-    '.hero-identity-strip, .editorial-section-heading, .sports-showcase-grid, .latest-event-layout, .notice-board, .player-groups-inner, .community-media-grid, .proof-stats, .home-archive, .about-feature, .about-proof-grid, .detail-hero, .results-intro-note, .contact-layout'
+    '.hero-identity-strip, .sports-showcase-section, .latest-event-section, .public-notice-section, .feature-event-section, .home-calendar, .player-groups-section, .community-media, .proof-of-work-section, .home-archive, .about-feature, .about-proof-grid, .detail-hero, .results-intro-note, .contact-layout'
   );
   if (!targets.length) return;
   document.documentElement.classList.add('has-reveal');

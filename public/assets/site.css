@@ -1858,7 +1858,7 @@ img { backface-visibility: hidden; }
 .ss-cinematic-story .hero-copy-footer{color:rgba(255,255,255,.55)}.ss-cinematic-story .hero-copy-footer-mark{background:var(--ss-film-gold)}
 .ss-cinematic-story .home-hero-editorial .hero-community-visual{filter:none}
 .ss-cinematic-story .hero-community-frame{border:1px solid rgba(255,255,255,.62);box-shadow:0 8px 34px rgba(0,0,0,.32)}
-.ss-cinematic-story .hero-community-photo{filter:saturate(.88) contrast(1.04)}
+.ss-cinematic-story .hero-community-photo{filter:none}
 .ss-cinematic-story .hero-photo-topline{color:white}
 .ss-cinematic-story .hero-photo-inset{border:1px solid rgba(255,255,255,.5);box-shadow:0 22px 52px rgba(0,0,0,.36)}
 .ss-cinematic-story .hero-identity-strip{position:relative;z-index:2;width:min(1200px,calc(100% - 64px));margin-top:-24px;margin-bottom:86px;padding:26px 28px;color:white;background:rgba(9,10,13,.72);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(24px) saturate(125%);box-shadow:0 22px 70px rgba(0,0,0,.2)}
