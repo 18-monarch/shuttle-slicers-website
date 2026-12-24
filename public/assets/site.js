@@ -77,45 +77,53 @@ document.addEventListener('error', (event) => {
   window.addEventListener('resize', onScroll, { passive: true });
 })();
 
-// Cinematic sports chapters — low-bandwidth, visibility-aware video delivery.
+// Scroll-scrubbed Shuttle Slicers sports film.
 (() => {
   const experience = document.querySelector('.ss-cinematic-story');
   if (!experience) return;
+
   const stage = experience.querySelector('.ss-cinema-video');
+  const stageFrame = experience.querySelector('.ss-cinematic-stage');
   const chapters = [...experience.querySelectorAll('[data-cinematic-chapter]')];
-  const links = [...document.querySelectorAll('[data-chapter-link]')];
-  const number = document.querySelector('.ss-chapter-number');
-  const title = document.querySelector('.ss-chapter-copy strong');
-  const progress = document.querySelector('.ss-cinema-progress span');
-  if (!stage || !chapters.length) return;
+  const links = [...experience.querySelectorAll('[data-chapter-link]')];
+  const number = experience.querySelector('.ss-chapter-number');
+  const title = experience.querySelector('.ss-chapter-copy strong');
+  const progress = experience.querySelector('.ss-cinema-progress span');
+  if (!stage || !stageFrame || !chapters.length) return;
 
-  // Resolution is intentionally capped: the footage is a cinematic background,
-  // not the primary evidence of Shuttle Slicers events or players.
-  const films = [
-    { label:'THE OPENING', desktop:'https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4', mobile:'https://videos.pexels.com/video-files/8053313/8053313-sd_540_960_25fps.mp4' },
-    { label:'THE SPORTS', desktop:'https://videos.pexels.com/video-files/9058477/9058477-sd_960_540_25fps.mp4', mobile:'https://videos.pexels.com/video-files/9058477/9058477-sd_640_360_25fps.mp4' },
-    { label:'THE TOURNAMENTS', desktop:'https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4' },
-    { label:'THE COMMUNITY', desktop:'https://videos.pexels.com/video-files/9058477/9058477-sd_960_540_25fps.mp4' },
-    { label:'THE MOMENTS', desktop:'https://videos.pexels.com/video-files/7187078/7187078-sd_640_360_24fps.mp4' },
-    { label:'THE RECORD', desktop:'https://videos.pexels.com/video-files/7195752/7195752-sd_960_540_25fps.mp4', mobile:'https://videos.pexels.com/video-files/7195752/7195752-sd_640_360_25fps.mp4' },
-    { label:'THE NEXT CHAPTER', desktop:'https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4' }
+  const chapterNames = [
+    'THE OPENING',
+    'THE SPORTS',
+    'THE TOURNAMENTS',
+    'THE COMMUNITY',
+    'THE MOMENTS',
+    'THE RECORD',
+    'THE NEXT CHAPTER',
   ];
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 760px)');
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const constrainedConnection = () => Boolean(connection?.saveData || ['slow-2g','2g'].includes(connection?.effectiveType));
-  let activeIndex = -1;
+  const constrainedConnection = () => Boolean(
+    connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType),
+  );
+
   let loadedSource = '';
-  let loadToken = 0;
-  let scrollQueued = false;
-  let videoStarted = false;
+  let duration = 18.625;
+  let targetTime = 0;
+  let activeChapter = -1;
+  let scrollFrame = 0;
+  let seekFrame = 0;
+  let videoRequested = false;
   let storyVisible = true;
 
-  const updateChapterUI = (index) => {
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  const setChapter = (index) => {
+    if (index < 0 || index >= chapterNames.length || index === activeChapter) return;
+    activeChapter = index;
     experience.dataset.activeChapter = String(index);
     if (number) number.textContent = String(index + 1).padStart(2, '0');
-    if (title) title.textContent = films[index].label;
+    if (title) title.textContent = chapterNames[index];
     links.forEach((link) => {
       const active = Number(link.dataset.chapterLink) === index;
       link.classList.toggle('is-active', active);
@@ -124,143 +132,160 @@ document.addEventListener('error', (event) => {
     });
   };
 
-  const playCurrent = (token) => {
-    if (token !== loadToken || !storyVisible || document.visibilityState === 'hidden' || reduceMotion.matches || constrainedConnection()) return;
-    const reveal = () => {
-      if (token !== loadToken) return;
-      stage.classList.add('is-playing');
-      stage.closest('.ss-cinematic-stage')?.classList.add('is-playing');
-      const promise = stage.play();
-      if (promise?.catch) promise.catch(() => experience.classList.add('ss-video-fallback'));
-    };
-    if (stage.readyState >= 2) reveal();
-    else stage.addEventListener('loadeddata', reveal, { once:true });
+  const getScrollProgress = () => {
+    const rect = experience.getBoundingClientRect();
+    const storyTop = window.scrollY + rect.top;
+    const storyRange = Math.max(1, experience.offsetHeight - window.innerHeight);
+    return clamp((window.scrollY - storyTop) / storyRange, 0, 1);
   };
 
-  const loadChapterVideo = (index) => {
-    if (!videoStarted || reduceMotion.matches || constrainedConnection() || document.visibilityState === 'hidden' || !storyVisible) {
-      stage.pause();
-      experience.classList.add('ss-motion-static');
+  const scheduleSeek = () => {
+    if (seekFrame || !videoRequested || !storyVisible) return;
+    seekFrame = window.requestAnimationFrame(() => {
+      seekFrame = 0;
+      if (stage.seeking || stage.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      const nextTime = clamp(targetTime, 0, Math.max(0, duration - 0.06));
+      if (Math.abs(stage.currentTime - nextTime) > 0.035) {
+        stage.pause();
+        try {
+          stage.currentTime = nextTime;
+        } catch {
+          // A later loaded/seeked event retries when the media timeline is ready.
+        }
+      }
+    });
+  };
+
+  const updateTarget = () => {
+    const progressValue = getScrollProgress();
+    targetTime = progressValue * Math.max(0, duration - 0.08);
+    if (progress) progress.style.transform = 'scaleX(' + progressValue + ')';
+    scheduleSeek();
+  };
+
+  const loadFilm = () => {
+    if (reducedMotion.matches || constrainedConnection()) return;
+    if (document.visibilityState === 'hidden') return;
+
+    const source = mobile.matches
+      ? '/video/shuttle-story-scroll-mobile.mp4'
+      : '/video/shuttle-story-scroll.mp4';
+    if (videoRequested && source === loadedSource) {
+      updateTarget();
       return;
     }
-    experience.classList.remove('ss-motion-static');
-    const source = mobile.matches && films[index].mobile ? films[index].mobile : films[index].desktop;
-    if (!source) return;
 
-    const token = ++loadToken;
-    if (source === loadedSource) {
-      experience.classList.remove('ss-video-fallback');
-      playCurrent(token);
-      return;
-    }
-
+    videoRequested = true;
     loadedSource = source;
-    stage.classList.remove('is-playing');
-    stage.closest('.ss-cinematic-stage')?.classList.remove('is-playing');
-    experience.classList.remove('ss-video-fallback');
-    stage.pause();
+    experience.classList.remove('ss-motion-static', 'ss-video-fallback');
+    stage.classList.remove('is-ready');
+    stageFrame.classList.remove('is-ready');
+    stage.preload = 'auto';
     stage.src = source;
     stage.load();
-    stage.addEventListener('error', () => {
-      if (token === loadToken) experience.classList.add('ss-video-fallback');
-    }, { once:true });
-    playCurrent(token);
+    updateTarget();
   };
 
-  const setChapter = (index) => {
-    if (index < 0 || index >= films.length) return;
-    const changed = index !== activeIndex;
-    activeIndex = index;
-    if (changed) updateChapterUI(index);
-    loadChapterVideo(index);
-  };
+  stage.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(stage.duration) && stage.duration > 0) duration = stage.duration;
+    updateTarget();
+  });
 
-  const startVideo = () => {
-    if (reduceMotion.matches || constrainedConnection() || document.visibilityState === 'hidden' || videoStarted) return;
-    videoStarted = true;
-    setChapter(activeIndex < 0 ? 0 : activeIndex);
-  };
+  stage.addEventListener('loadeddata', () => {
+    stage.pause();
+    stage.classList.add('is-ready');
+    stageFrame.classList.add('is-ready');
+    experience.classList.remove('ss-video-fallback');
+    updateTarget();
+  });
+
+  stage.addEventListener('seeked', () => {
+    if (Math.abs(stage.currentTime - targetTime) > 0.055) scheduleSeek();
+  });
+
+  stage.addEventListener('error', () => {
+    stage.classList.remove('is-ready');
+    stageFrame.classList.remove('is-ready');
+    experience.classList.add('ss-video-fallback');
+  });
 
   const chapterObserver = new IntersectionObserver((entries) => {
     const visible = entries
       .filter((entry) => entry.isIntersecting)
-      .sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (visible) setChapter(Number(visible.target.dataset.cinematicChapter));
-  }, { threshold:[0.12,0.28,0.45,0.62], rootMargin:'-12% 0px -28% 0px' });
+  }, { threshold: [0.12, 0.28, 0.45, 0.62], rootMargin: '-12% 0px -28% 0px' });
   chapters.forEach((chapter) => chapterObserver.observe(chapter));
+  setChapter(0);
 
-  const storyObserver = new IntersectionObserver((entries) => {
-    const entry = entries[0];
-    storyVisible = Boolean(entry?.isIntersecting);
-    if (!storyVisible) stage.pause();
-    else if (videoStarted && activeIndex >= 0) loadChapterVideo(activeIndex);
-  }, { threshold:0.01 });
-  storyObserver.observe(experience);
+  const scrollObserver = new IntersectionObserver((entries) => {
+    storyVisible = Boolean(entries[0]?.isIntersecting);
+    if (storyVisible) updateTarget();
+  }, { threshold: 0.01 });
+  scrollObserver.observe(experience);
 
-  const updateProgress = () => {
-    const rect = experience.getBoundingClientRect();
-    const value = Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height-window.innerHeight)));
-    if (progress) progress.style.transform = 'scaleX(' + value + ')';
-    scrollQueued = false;
+  const onScroll = () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      updateTarget();
+    });
   };
-  window.addEventListener('scroll', () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    window.requestAnimationFrame(updateProgress);
-  }, { passive:true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  mobile.addEventListener?.('change', loadFilm);
 
-  window.addEventListener('resize', () => {
-    updateProgress();
-    if (activeIndex >= 0 && videoStarted) loadChapterVideo(activeIndex);
-  }, { passive:true });
+  const onVisibilityChange = () => {
+    if (document.visibilityState === 'hidden') stage.pause();
+    else updateTarget();
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
 
-  reduceMotion.addEventListener?.('change', () => {
-    if (reduceMotion.matches) {
+  const onMotionChange = () => {
+    if (reducedMotion.matches) {
       stage.pause();
+      stage.classList.remove('is-ready');
+      stageFrame.classList.remove('is-ready');
       experience.classList.add('ss-motion-static');
-    } else if (videoStarted && activeIndex >= 0) {
-      loadChapterVideo(activeIndex);
+    } else {
+      loadFilm();
     }
-  });
+  };
+  reducedMotion.addEventListener?.('change', onMotionChange);
 
-  connection?.addEventListener?.('change', () => {
+  const onConnectionChange = () => {
     if (constrainedConnection()) {
       stage.pause();
+      stage.classList.remove('is-ready');
+      stageFrame.classList.remove('is-ready');
       experience.classList.add('ss-motion-static');
-    } else if (videoStarted && activeIndex >= 0) {
-      loadChapterVideo(activeIndex);
+    } else {
+      loadFilm();
     }
-  });
+  };
+  connection?.addEventListener?.('change', onConnectionChange);
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') stage.pause();
-    else if (videoStarted && activeIndex >= 0) loadChapterVideo(activeIndex);
-  });
-
-  // Start cinematic media only after the visitor engages; this keeps the poster
-  // as the initial LCP image and avoids spending mobile data before interaction.
-  window.addEventListener('wheel', startVideo, { once:true, passive:true });
-  window.addEventListener('touchstart', startVideo, { once:true, passive:true });
-  window.addEventListener('keydown', (event) => {
-    if (['ArrowDown','PageDown',' ','Enter'].includes(event.key)) startVideo();
-  }, { passive:true });
-  experience.addEventListener('pointerdown', startVideo, { once:true });
+  const startAfterPaint = () => {
+    if (reducedMotion.matches || constrainedConnection()) return;
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadFilm, { timeout: 1300 });
+    } else {
+      window.setTimeout(loadFilm, 700);
+    }
+  };
+  if (document.visibilityState === 'visible') startAfterPaint();
+  else document.addEventListener('visibilitychange', startAfterPaint, { once: true });
 
   links.forEach((link) => link.addEventListener('click', (event) => {
     const target = experience.querySelector(link.getAttribute('href'));
     if (!target) return;
     event.preventDefault();
-    startVideo();
-    target.scrollIntoView({ behavior:reduceMotion.matches ? 'auto' : 'smooth', block:'start' });
+    loadFilm();
+    target.scrollIntoView({
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
   }));
 
-  setChapter(0);
-  updateProgress();
-  const startAfterPaint = () => {
-    if (reduceMotion.matches || constrainedConnection()) return;
-    if ('requestIdleCallback' in window) window.requestIdleCallback(startVideo, { timeout:1100 });
-    else window.setTimeout(startVideo, 650);
-  };
-  if (document.visibilityState === 'visible') startAfterPaint();
-  else document.addEventListener('visibilitychange', startAfterPaint, { once:true });
+  updateTarget();
 })();
