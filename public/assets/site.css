@@ -2556,3 +2556,28 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .nav-link:hover,body:has(.ss-ci
   .ss-chapter-readout { display:none !important; }
 }
 
+
+
+/* Final readability balance: video remains present; chapter UI never covers content. */
+.ss-chapter-readout { display:none !important; }
+.ss-cinematic-story .sports-showcase-section { background:rgba(7,9,14,.38); }
+.ss-cinematic-story .player-groups-section {
+  background:
+    radial-gradient(ellipse at 82% 15%,rgba(168,63,61,.20),transparent 36%),
+    linear-gradient(120deg,rgba(7,9,13,.54),rgba(18,13,16,.48));
+}
+.ss-cinematic-story .community-media { background:rgba(8,10,13,.48); }
+.ss-cinematic-story .proof-of-work-section { background:rgba(18,13,16,.52); }
+.ss-cinematic-story .home-archive { background:rgba(255,253,249,.78); }
+.ss-cinematic-story .sports-showcase-section .editorial-section-heading h2,
+.ss-cinematic-story .sports-showcase-section .editorial-section-heading>p,
+.ss-cinematic-story .player-groups-section .player-groups-copy,
+.ss-cinematic-story .community-media .section-heading,
+.ss-cinematic-story .proof-of-work-section .proof-heading {
+  text-shadow:0 2px 22px rgba(0,0,0,.28);
+}
+@media(max-width:620px) {
+  .ss-cinematic-story .latest-event-section { background:rgba(248,242,233,.84); }
+  .ss-cinematic-story .home-archive { background:rgba(255,253,249,.84); }
+}
+
