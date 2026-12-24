@@ -2526,3 +2526,33 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .nav-link:hover,body:has(.ss-ci
   .ss-chapter-readout { bottom:58px; }
 }
 
+
+
+/* Hero typography follows the same confident modern display system as the rest of the experience. */
+.ss-cinematic-story .home-hero-editorial .hero-copy h1 {
+  font-family:var(--sans);
+  font-size:clamp(70px,7.8vw,112px);
+  font-weight:900;
+  line-height:.86;
+  letter-spacing:-.082em;
+}
+.ss-cinematic-story .home-hero-editorial .hero-copy h1 em {
+  font-family:var(--sans);
+  font-weight:900;
+}
+@media(max-width:1050px) {
+  .ss-cinematic-story .home-hero-editorial .hero-copy h1 { font-size:clamp(66px,8.2vw,96px); }
+}
+@media(max-width:820px) {
+  .ss-cinematic-story .home-hero-editorial .hero-copy h1 { font-size:clamp(68px,10vw,94px); }
+}
+@media(max-width:620px) {
+  .ss-cinematic-story .home-hero-editorial .hero-copy h1 {
+    font-size:clamp(56px,12.4vw,70px);
+    line-height:.91;
+    letter-spacing:-.075em;
+  }
+  /* The active dot rail is enough on small screens; keep the photo and copy unobstructed. */
+  .ss-chapter-readout { display:none !important; }
+}
+
