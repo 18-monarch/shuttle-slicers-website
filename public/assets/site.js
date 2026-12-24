@@ -119,28 +119,37 @@ document.addEventListener('error', (event) => {
     return clamp((window.scrollY - storyTop) / storyRange, 0, 1);
   };
 
+  const commitSeek = () => {
+    if (!videoRequested || !storyVisible || stage.seeking || stage.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+    const nextTime = clamp(targetTime, 0, Math.max(0, duration - 0.06));
+    if (Math.abs(stage.currentTime - nextTime) <= 0.02) return;
+    stage.pause();
+    try {
+      stage.currentTime = nextTime;
+    } catch {
+      // A later loaded/seeked event retries when the media timeline is ready.
+    }
+  };
+
   const scheduleSeek = () => {
     if (seekFrame || !videoRequested || !storyVisible) return;
     seekFrame = window.requestAnimationFrame(() => {
       seekFrame = 0;
-      if (stage.seeking || stage.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
-      const nextTime = clamp(targetTime, 0, Math.max(0, duration - 0.06));
-      if (Math.abs(stage.currentTime - nextTime) > 0.035) {
-        stage.pause();
-        try {
-          stage.currentTime = nextTime;
-        } catch {
-          // A later loaded/seeked event retries when the media timeline is ready.
-        }
-      }
+      commitSeek();
     });
   };
 
-  const updateTarget = () => {
+  const updateTarget = (inScrollFrame = false) => {
     const progressValue = getScrollProgress();
     targetTime = progressValue * Math.max(0, duration - 0.08);
     if (progress) progress.style.transform = 'scaleX(' + progressValue + ')';
-    scheduleSeek();
+    if (inScrollFrame) {
+      if (seekFrame) window.cancelAnimationFrame(seekFrame);
+      seekFrame = 0;
+      commitSeek();
+    } else {
+      scheduleSeek();
+    }
   };
 
   const loadFilm = () => {
