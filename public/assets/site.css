@@ -1956,3 +1956,31 @@ img { backface-visibility: hidden; }
   }
 }
 
+
+
+/* Performance and accessibility refinements */
+.ss-cinematic-story .ss-chapter:not(#opening-chapter) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.topline { color:#62554c; }
+.brand-copy small { color:#6f655d; }
+.ss-cinematic-story .sports-showcase-footer>span { color:rgba(255,255,255,.68); }
+.ss-cinematic-story .community-media .section-link { color:#fff; border-color:rgba(255,255,255,.42); }
+.ss-cinematic-story .proof-heading .eyebrow,
+.ss-cinematic-story .proof-heading .text-link { color:#edc17d; }
+.footer-invitation .eyebrow { color:#873432; }
+.footer-brand-block .brand-copy small,
+.footer-location { color:#665b52 !important; }
+.footer-brand-block p { color:#514a43; }
+.footer-column .footer-label { color:#6f5d4c; }
+.footer-disclaimer,
+.footer-bottom { color:#62574e; }
+.footer-bottom span { color:#62574e; }
+@media(prefers-reduced-motion:reduce) {
+  .ss-cinematic-story .ss-chapter:not(#opening-chapter) {
+    content-visibility:visible;
+    contain-intrinsic-size:auto;
+  }
+}
+

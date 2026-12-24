@@ -43,15 +43,15 @@ No competitor logos, club identities, commercial sportswear marks, copied websit
 
 ## Cinematic illustrative sports footage — Pexels
 
-The homepage uses short Pexels stock clips as **illustrative sports atmosphere only**. They are not Shuttle Slicers members, official event footage, venues, partners or endorsements. Each video is loaded only when its chapter becomes active.
+The homepage uses short, lower-resolution Pexels renditions as **illustrative sports atmosphere only**. They are not Shuttle Slicers members, official event footage, venues, partners or endorsements. Each video is loaded only when its chapter becomes active, and playback is skipped for reduced-motion and data-saver connections. The site uses 540p/640p/960p source variants rather than full-HD/4K downloads. The video element is CORS-anonymous, pauses when the page leaves the experience, waits until the browser is idle before initial playback, and reuses the same source instead of reloading it when chapters share footage.
 
 | Chapter / subject | Creator | Pexels source page | Clip / direct media |
 |---|---|---|---|
-| Badminton action | SHVETS production | https://www.pexels.com/video/badminton-player-playing-indoors-8052834/ | https://videos.pexels.com/video-files/8052834/8052834-hd_1920_1080_25fps.mp4 |
-| Table tennis | SHVETS production | https://www.pexels.com/video/people-playing-table-tennis-at-home-9058477/ | https://videos.pexels.com/video-files/9058477/9058477-hd_1920_1080_25fps.mp4 |
-| Chess | SHVETS production | https://www.pexels.com/video/people-playing-chess-7195752/ | https://videos.pexels.com/video-files/7195752/7195752-hd_1920_1080_25fps.mp4 |
-| Athletics | RDNE Stock project | https://www.pexels.com/video/a-man-running-on-the-track-field-7187078/ | https://videos.pexels.com/video-files/7187078/7187078-hd_1920_1080_24fps.mp4 |
-| Portrait badminton | SHVETS production | https://www.pexels.com/video/person-putting-shuttlecock-on-a-badminton-racket-8053313/ | https://videos.pexels.com/video-files/8053313/8053313-hd_1080_1920_25fps.mp4 |
+| Badminton action | SHVETS production | https://www.pexels.com/video/badminton-player-playing-indoors-8052834/ | https://videos.pexels.com/video-files/8052834/8052834-sd_960_540_25fps.mp4 |
+| Table tennis | SHVETS production | https://www.pexels.com/video/people-playing-table-tennis-at-home-9058477/ | https://videos.pexels.com/video-files/9058477/9058477-sd_640_360_25fps.mp4 |
+| Chess | SHVETS production | https://www.pexels.com/video/people-playing-chess-7195752/ | https://videos.pexels.com/video-files/7195752/7195752-sd_640_360_25fps.mp4 |
+| Athletics | RDNE Stock project | https://www.pexels.com/video/a-man-running-on-the-track-field-7187078/ | https://videos.pexels.com/video-files/7187078/7187078-sd_640_360_24fps.mp4 |
+| Portrait badminton | SHVETS production | https://www.pexels.com/video/person-putting-shuttlecock-on-a-badminton-racket-8053313/ | https://videos.pexels.com/video-files/8053313/8053313-sd_540_960_25fps.mp4 |
 
 The Pexels licence permits free personal and commercial website use, modification and does not require attribution. Its restrictions include not implying endorsement by depicted people or brands and not redistributing footage as stock. See https://www.pexels.com/legal-pages/license/. Photographer credits are included here as a courtesy.
 

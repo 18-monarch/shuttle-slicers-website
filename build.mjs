@@ -77,8 +77,8 @@ function header(active = '') {
     <div class="topline"><div class="container topline-inner"><span>AHMEDABAD, GUJARAT · INDIA</span><span>SPORT IS BETTER TOGETHER <i aria-hidden="true">/</i> INDEPENDENT · STUDENT-LED</span></div></div>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="Shuttle Slicers home">
-          <img src="/assets/shuttle-slicers-logo.webp" alt="Shuttle Slicers logo" width="56" height="56" />
+        <a class="brand" href="/">
+          <img src="/assets/shuttle-slicers-logo.webp" alt="" width="56" height="56" />
           <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>SPORTS &amp; COMMUNITY</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">${nav}</nav>
@@ -141,7 +141,9 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <link rel="preconnect" href="https://cdn2.stayhappening.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
   ${pagePath === '/' ? '<link rel="preconnect" href="https://videos.pexels.com" crossorigin />' : ''}
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
@@ -220,15 +222,15 @@ const latestCompleted = pastEvents[0] || null;
 // Open-licensed illustrative sports imagery. These are not Shuttle Slicers event photos.
 const SPORTS_VISUALS = {
   badminton: "https://upload.wikimedia.org/wikipedia/commons/2/25/Badminton_court_view.jpg",
-  tableTennis: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Pingpong_equip.jpg/1280px-Pingpong_equip.jpg",
-  chess: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Image_Chess.jpg/1280px-Image_Chess.jpg",
-  athletics: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg/1280px-Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg"
+  tableTennis: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Pingpong_equip.jpg/960px-Pingpong_equip.jpg",
+  chess: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Image_Chess.jpg/960px-Image_Chess.jpg",
+  athletics: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg/960px-Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg"
 };
 const homeUpcoming = upcomingEvents.slice(0, 2);
 const homeBody = `
   <div class="ss-cinematic-story" id="ss-cinematic-story">
     <div class="ss-cinematic-stage" aria-hidden="true">
-    <video class="ss-cinema-video" muted playsinline loop preload="none" poster="/assets/cinema-poster.svg" disablepictureinpicture></video>
+    <video class="ss-cinema-video" muted playsinline loop preload="none" crossorigin="anonymous" poster="/assets/cinema-poster.svg" disablepictureinpicture></video>
     <div class="ss-cinema-grade"></div><div class="ss-cinema-vignette"></div>
     <div class="ss-cinema-light ss-cinema-light-one"></div><div class="ss-cinema-light ss-cinema-light-two"></div>
     <div class="ss-cinema-grain"></div><div class="ss-cinema-frame ss-cinema-frame-top"></div><div class="ss-cinema-frame ss-cinema-frame-bottom"></div>
@@ -262,11 +264,11 @@ const homeBody = `
     </div>
     <div class="hero-visual hero-community-visual">
       <div class="hero-community-frame">
-        <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members together in their black and white community jerseys" width="900" height="900" fetchpriority="high" decoding="async" sizes="(max-width: 820px) 100vw, 52vw"/>
+        <img class="hero-community-photo" src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members together in their black and white community jerseys" width="1139" height="938" fetchpriority="high" decoding="async" sizes="(max-width: 820px) 100vw, 52vw"/>
         <div class="hero-photo-topline"><span>SHUTTLE SLICERS / SPORTS &amp; COMMUNITY</span><span>01 — THE COURT</span></div>
         <div class="hero-photo-caption"><img src="/assets/shuttle-slicers-logo.webp" alt="" width="64" height="64"/><span><small>MORE THAN MATCH DAY</small><strong>One community.<br/>Many ways to play.</strong></span></div>
       </div>
-      <div class="hero-photo-inset"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" width="480" height="360" loading="eager" decoding="async"/><span>THE GAME BRINGS US TOGETHER</span></div>
+      <div class="hero-photo-inset"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" width="1186" height="788" loading="eager" decoding="async"/><span>THE GAME BRINGS US TOGETHER</span></div>
     </div>
   </section>
 
@@ -285,19 +287,19 @@ const homeBody = `
       </div>
       <div class="sports-showcase-grid">
         <a class="sports-showcase-item sports-showcase-badminton" href="/tournaments/">
-          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.badminton)}" data-fallback="/assets/fallback-badminton.svg" alt="Illustrative CC0 badminton court photograph; not a Shuttle Slicers event venue" loading="lazy" decoding="async" width="1280" height="720" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Badminton_court_view.jpg"/>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.badminton)}" data-fallback="/assets/fallback-badminton.svg" alt="Illustrative CC0 badminton court photograph; not a Shuttle Slicers event venue" loading="lazy" decoding="async" width="966" height="720" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Badminton_court_view.jpg"/>
           <span class="sports-showcase-number">01</span><span class="sports-showcase-name"><small>ON THE COURT</small><strong>Badminton</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
         <a class="sports-showcase-item sports-showcase-tabletennis" href="/tournaments/">
-          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.tableTennis)}" data-fallback="/assets/fallback-table-tennis.svg" alt="Illustrative public-domain table-tennis equipment photograph; not a Shuttle Slicers event photograph" loading="lazy" decoding="async" width="1280" height="960" referrerpolicy="no-referrer" data-asset-license="Public Domain" data-asset-source="https://commons.wikimedia.org/wiki/File:Pingpong_equip.jpg"/>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.tableTennis)}" data-fallback="/assets/fallback-table-tennis.svg" alt="Illustrative public-domain table-tennis equipment photograph; not a Shuttle Slicers event photograph" loading="lazy" decoding="async" width="960" height="638" referrerpolicy="no-referrer" data-asset-license="Public Domain" data-asset-source="https://commons.wikimedia.org/wiki/File:Pingpong_equip.jpg"/>
           <span class="sports-showcase-number">02</span><span class="sports-showcase-name"><small>AT THE TABLE</small><strong>Table tennis</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
         <a class="sports-showcase-item sports-showcase-chess" href="/tournaments/">
-          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.chess)}" data-fallback="/assets/fallback-chess.svg" alt="Illustrative CC0 photograph of chess pieces on a board; not a Shuttle Slicers tournament photograph" loading="lazy" decoding="async" width="1280" height="856" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Image_Chess.jpg"/>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.chess)}" data-fallback="/assets/fallback-chess.svg" alt="Illustrative CC0 photograph of chess pieces on a board; not a Shuttle Slicers tournament photograph" loading="lazy" decoding="async" width="960" height="997" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Image_Chess.jpg"/>
           <span class="sports-showcase-number">03</span><span class="sports-showcase-name"><small>AT THE BOARD</small><strong>Chess</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
         <a class="sports-showcase-item sports-showcase-athletics" href="/about/">
-          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.athletics)}" data-fallback="/assets/fallback-event.svg" alt="Illustrative CC0 photograph of an athletics running track; not a Shuttle Slicers venue" loading="lazy" decoding="async" width="1280" height="720" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Parc_Martin-Luther-King,_piste_d'athlétisme.jpg"/>
+          <img class="sports-showcase-photo" src="${safeUrl(SPORTS_VISUALS.athletics)}" data-fallback="/assets/fallback-event.svg" alt="Illustrative CC0 photograph of an athletics running track; not a Shuttle Slicers venue" loading="lazy" decoding="async" width="960" height="540" referrerpolicy="no-referrer" data-asset-license="CC0-1.0" data-asset-source="https://commons.wikimedia.org/wiki/File:Parc_Martin-Luther-King,_piste_d'athlétisme.jpg"/>
           <span class="sports-showcase-number">04</span><span class="sports-showcase-name"><small>FIND YOUR PACE</small><strong>Athletics</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
       </div>
@@ -306,7 +308,7 @@ const homeBody = `
   </section>
 
   ${latestCompleted ? `<section class="latest-event-section ss-chapter" id="tournament-chapter" data-cinematic-chapter="2"><div class="container latest-event-layout">
-    <div class="latest-event-art${latestCompleted.imageFit === "contain" ? " latest-event-art-contain" : ""}"><img src="${safeUrl(latestCompleted.image)}" data-fallback="${safeUrl(latestCompleted.fallbackImage || "/assets/fallback-event.svg")}" alt="${escapeHtml(latestCompleted.imageAlt || latestCompleted.title)}" loading="lazy" decoding="async"/><span>THE LATEST FROM THE COMMUNITY</span></div>
+    <div class="latest-event-art${latestCompleted.imageFit === "contain" ? " latest-event-art-contain" : ""}"><img src="${safeUrl(latestCompleted.image)}" data-fallback="${safeUrl(latestCompleted.fallbackImage || "/assets/fallback-event.svg")}" alt="${escapeHtml(latestCompleted.imageAlt || latestCompleted.title)}" loading="lazy" decoding="async" width="1000" height="1400"/><span>THE LATEST FROM THE COMMUNITY</span></div>
     <div class="latest-event-copy"><span class="eyebrow">MOST RECENT TOURNAMENT · ${escapeHtml(latestCompleted.sport)}</span><div class="latest-event-index">EVENT / 0${events.indexOf(latestCompleted) + 1}</div><h2>${escapeHtml(latestCompleted.title)}</h2><p>${escapeHtml(latestCompleted.summary)}</p><div class="latest-event-facts"><div><small>WHEN</small><strong>${escapeHtml(dateRange(latestCompleted))}</strong></div><div><small>WHERE</small><strong>${escapeHtml(latestCompleted.venue)}</strong></div>${latestCompleted.prizePool ? `<div><small>PRIZE POOL</small><strong>${escapeHtml(latestCompleted.prizePool)}</strong></div>` : ""}</div><a class="button button-outline" href="${eventHref(latestCompleted)}">Explore the event record ${icon("arrow")}</a></div>
   </div></section>` : ""}
 
