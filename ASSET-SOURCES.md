@@ -57,3 +57,18 @@ The Pexels licence permits free personal and commercial website use, modificatio
 
 The cinematic poster at public/assets/cinema-poster.svg is an original, project-created graphic and is used as the local loading/reduced-motion fallback.
 
+## Scroll-controlled cinematic sports film (December 2026)
+
+The homepage background is a silent, edited montage assembled from the following Pexels clips. Each source is marked Free on its Pexels page. Pexels permits website use and modification under its free video license. The local derivative is not presented as Shuttle Slicers event footage, and no depicted person or creator is presented as endorsing Shuttle Slicers.
+
+| Sequence | Subject | Creator | Source |
+|---|---|---|---|
+| 1 | Badminton player on an indoor court | SHVETS production | https://www.pexels.com/video/badminton-player-playing-indoors-8052834/ |
+| 2 | People playing table tennis at home | SHVETS production | https://www.pexels.com/video/people-playing-table-tennis-at-home-9058477/ |
+| 3 | Chess pieces and play | Tima Miroshnichenko | https://www.pexels.com/video/chess-pieces-6689888/ |
+| 4 | Runner training on a track | KoolShooters | https://www.pexels.com/video/side-view-of-a-man-running-at-a-track-8533913/ |
+| 5 | Teammates playing badminton together | SHVETS production | https://www.pexels.com/video/teammates-playing-badminton-together-8053487/ |
+
+The source clips are trimmed, resized, lightly color-balanced and connected with 0.35-second dissolves. The exported 18.625-second H.264 files contain no audio and use frequent keyframes for responsive seeking. Desktop export: `public/video/shuttle-story-scroll.mp4` (1280×720). Mobile export: `public/video/shuttle-story-scroll-mobile.mp4` (540×960). First-frame posters are stored beside the video files.
+
+License references: https://www.pexels.com/license/ and https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project
