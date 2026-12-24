@@ -3642,3 +3642,316 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .mobile-cta { background: #f5ee
     background-color: #fffdfa !important;
   }
 }
+
+
+/* SHUTTLE SLICERS — refined light brand palette
+   Porcelain · graphite · deep burgundy · antique brass.
+   Colour-only layer: existing layout, type scale, spacing and interactions stay intact. */
+:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --paper-deep: #f0ebe3;
+  --surface: #fffefc;
+  --ink: #252a2e;
+  --muted: #626b70;
+  --muted-2: #879096;
+  --line: #e5e1d9;
+  --line-strong: #d5cbbd;
+  --gold: #b99056;
+  --gold-dark: #806038;
+  --gold-soft: #f3ebdd;
+  --sage: #eef1ec;
+  --sage-deep: #52675a;
+  --brand-red: #923e48;
+  --brand-coral: #c66c64;
+  --brand-gold: #bb955b;
+  --ss-paper: #f8f7f3;
+  --ss-ink: #252a2e;
+  --ss-muted: #626b70;
+  --ss-rule: #e5e1d9;
+  --ss-red: #923e48;
+  --ss-gold: #906a3d;
+  --ss-warm: #f0ebe3;
+  --ss-night: #f8f7f3;
+  --ss-film-red: #923e48;
+  --ss-film-gold: #bb955b;
+  --shadow: 0 18px 48px rgba(39, 34, 29, .075);
+}
+
+html, body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+::selection { background: #e8d7c4; color: #252a2e; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline-color: var(--brand-red) !important;
+  box-shadow: 0 0 0 4px rgba(146, 62, 72, .12);
+}
+
+/* Navigation: crisp warm-white surface, graphite links and a burgundy action. */
+.topline {
+  background: #f0ebe3 !important;
+  color: #716b63 !important;
+}
+.site-header {
+  background: rgba(255, 254, 252, .97) !important;
+  border-bottom-color: rgba(213, 203, 189, .72) !important;
+}
+.site-header.is-scrolled {
+  background: rgba(255, 254, 252, .98) !important;
+  border-bottom-color: #e1d9ce !important;
+  box-shadow: 0 8px 26px rgba(39, 34, 29, .055) !important;
+}
+.brand-copy strong, .brand-footer .brand-copy strong {
+  color: var(--brand-red) !important;
+}
+.brand-copy small, .brand-footer .brand-copy small { color: var(--muted-2) !important; }
+.nav-link { color: #4c555a !important; }
+.nav-link:hover, .nav-link.is-active { color: var(--brand-red) !important; }
+.nav-link::after { background: var(--gold) !important; }
+.header-cta, .mobile-cta {
+  background: var(--brand-red) !important;
+  color: #fff !important;
+  border-color: var(--brand-red) !important;
+}
+.header-cta:hover, .mobile-cta:hover { background: #78323b !important; }
+.mobile-menu summary {
+  background: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+}
+.mobile-menu summary span { background: var(--ink) !important; }
+.mobile-menu[open] nav {
+  background: rgba(255, 254, 252, .98) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 18px 44px rgba(39, 34, 29, .13) !important;
+}
+.mobile-menu[open] .nav-link { color: var(--ink) !important; }
+.mobile-menu[open] .nav-link:hover { color: var(--brand-red) !important; background: var(--paper-deep) !important; }
+
+/* Shared hierarchy and actions. */
+.eyebrow, .section-heading-kicker { color: var(--gold-dark) !important; }
+.eyebrow-dot { background: var(--gold) !important; box-shadow: 0 0 0 4px var(--gold-soft) !important; }
+h1 em, h2 em, h3 em,
+.page-intro h1 em, .detail-hero h1 em,
+.section-heading h2 em, .editorial-section-heading h2 em {
+  color: var(--brand-red) !important;
+}
+.button-primary, .header-cta, .mobile-cta {
+  background: var(--brand-red) !important;
+  color: #fff !important;
+}
+.button-primary:hover { background: #78323b !important; }
+.button-outline {
+  color: var(--ink) !important;
+  border-color: #c9bba9 !important;
+  background: rgba(255, 254, 252, .42);
+}
+.button-outline:hover { border-color: var(--gold) !important; background: var(--gold-soft) !important; }
+.button-light { color: var(--ink) !important; background: var(--surface) !important; }
+.button-light:hover { background: var(--gold-soft) !important; }
+.button-quiet:hover, .text-link, .back-link:hover { color: var(--gold-dark) !important; }
+.text-link:hover { color: var(--brand-red) !important; }
+.reading-progress span { background: var(--brand-red) !important; }
+
+/* Cards, event metadata, status chips and secondary surfaces. */
+.feature-event-section, .result-panel, .about-cta, .contact-aside,
+.about-principles, .proof-of-work-section {
+  background-color: var(--paper-deep);
+}
+.feature-event-card, .event-card, .sidebar-card, .results-empty,
+.about-proof-grid article, .proof-stats article {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.feature-event-image, .event-card-image, .detail-hero-image, .about-image {
+  background-color: var(--paper-deep);
+}
+.feature-image-label, .image-tag {
+  background: rgba(255,254,252,.94);
+  color: var(--gold-dark);
+}
+.event-card-content h3 a:hover, .footer-column a:hover,
+.contact-links > a:hover strong { color: var(--brand-red) !important; }
+.event-card-location, .detail-location { color: var(--muted) !important; }
+.event-card-location .icon, .detail-location .icon,
+.feature-event-facts span .icon { color: var(--gold-dark) !important; }
+.status-upcoming, .result-state {
+  background: #f3ebdd !important;
+  color: #75562e !important;
+}
+.status-past {
+  background: #edf0ed !important;
+  color: #59665e !important;
+}
+.sport-tag, .result-icon {
+  background: var(--gold-soft) !important;
+  color: var(--gold-dark) !important;
+}
+.note-card, .results-intro-note { background: var(--sage) !important; }
+.note-mark, .principle-grid article > span { color: var(--sage-deep) !important; }
+.result-podium > div { background: #f1eee7 !important; }
+.result-podium b, .proof-stats article > strong,
+.about-proof-grid article > strong { color: var(--brand-red) !important; }
+
+/* Detail, archive, About and contact pages share the same neutral balance. */
+.archive-note, .sidebar-contact, .about-principles, .about-cta,
+.contact-aside, .result-panel { background: var(--paper-deep) !important; }
+.sidebar-card, .results-empty, .about-proof-grid article { border-color: var(--line) !important; }
+.category-list li, .fee-list > div { border-color: var(--line) !important; color: var(--ink); }
+.principle-grid article { border-color: var(--line-strong) !important; }
+.sports-tags span { background: var(--surface) !important; border-color: var(--line) !important; color: #4c555a !important; }
+.contact-links, .contact-links > a, .detail-content, .detail-intro, .detail-block { border-color: var(--line-strong) !important; }
+.personal-credit-section {
+  background: #f0ebe3 !important;
+  border-color: #e0d6c9 !important;
+}
+.personal-credit-mark {
+  color: var(--brand-red) !important;
+  border-color: #d7c5aa !important;
+  box-shadow: inset 0 0 0 7px #eee4d6 !important;
+}
+.personal-credit-role { color: var(--brand-red) !important; }
+.credential-pills span {
+  background: var(--surface) !important;
+  border-color: #ded3c5 !important;
+  color: #5d5851 !important;
+}
+
+/* Footer remains light, with enough tonal separation from the page. */
+.site-footer {
+  background: #eee9e0 !important;
+  border-top: 1px solid #ddd5c9 !important;
+}
+.footer-brand-block p, .footer-column a { color: #59636a !important; }
+.footer-label, .footer-bottom { color: #7c817f !important; }
+.footer-bottom { border-color: #d9d1c5 !important; }
+.footer-bottom a { color: var(--brand-red) !important; }
+
+/* Homepage keeps its translucent white surfaces; only the palette is harmonised. */
+body:has(.ss-cinematic-story) > .site-header {
+  background: rgba(255,254,252,.97) !important;
+  border-bottom-color: rgba(213,203,189,.72) !important;
+}
+body:has(.ss-cinematic-story) .nav-link { color: #4c555a !important; }
+body:has(.ss-cinematic-story) .nav-link:hover,
+body:has(.ss-cinematic-story) .nav-link.is-active { color: var(--brand-red) !important; }
+body:has(.ss-cinematic-story) .nav-link::after { background: var(--gold) !important; }
+body:has(.ss-cinematic-story) .header-cta {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+}
+body:has(.ss-cinematic-story) .header-cta:hover { background: #78323b !important; }
+body:has(.ss-cinematic-story) .mobile-menu[open] nav {
+  background: rgba(255,254,252,.98) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .hero-kicker,
+.ss-cinematic-story .hero-copy-footer,
+.ss-cinematic-story .editorial-section-heading > p,
+.ss-cinematic-story .community-media .section-heading p,
+.ss-cinematic-story .proof-heading p { color: var(--muted) !important; }
+.ss-cinematic-story .home-hero-editorial .hero-copy h1 { color: var(--ink) !important; }
+.ss-cinematic-story .home-hero-editorial .hero-copy h1 em,
+.ss-cinematic-story .editorial-section-heading h2 em,
+.ss-cinematic-story .community-media .section-heading h2 em,
+.ss-cinematic-story .player-groups-copy h2 em,
+.ss-cinematic-story .proof-heading h2 em,
+.ss-cinematic-story .results-banner h2 em { color: var(--brand-red) !important; }
+.ss-cinematic-story .hero-identity-strip {
+  border-color: rgba(213,203,189,.88) !important;
+  background: rgba(255,254,252,.92) !important;
+}
+.ss-cinematic-story .hero-identity-intro strong,
+.ss-cinematic-story .hero-identity-item strong { color: var(--ink) !important; }
+.ss-cinematic-story .hero-identity-item small { color: var(--muted) !important; }
+.ss-cinematic-story .hero-identity-item { border-color: var(--line) !important; }
+.ss-cinematic-story .sports-showcase-section {
+  background: rgba(255,254,252,.87) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .latest-event-section { background: rgba(240,235,227,.88) !important; }
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar { background: rgba(255,254,252,.89) !important; }
+.ss-cinematic-story .player-groups-section {
+  background: rgba(240,235,227,.87) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .player-group-stats article {
+  background: rgba(255,254,252,.94) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .player-group-stats article strong { color: var(--brand-red) !important; }
+.ss-cinematic-story .player-group-stats article span,
+.ss-cinematic-story .player-groups-copy > p { color: var(--muted) !important; }
+.ss-cinematic-story .community-media {
+  background: rgba(255,254,252,.86) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .community-media-note {
+  background: rgba(240,235,227,.91) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .community-media-note h3 { color: var(--ink) !important; }
+.ss-cinematic-story .community-media-note p { color: var(--muted) !important; }
+.ss-cinematic-story .community-media-note .text-link,
+.ss-cinematic-story .sports-showcase-footer .text-link,
+.ss-cinematic-story .proof-links a { color: var(--gold-dark) !important; }
+.ss-cinematic-story .proof-of-work-section {
+  background: rgba(240,235,227,.88) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .proof-stats article {
+  background: rgba(255,254,252,.94) !important;
+  border-color: var(--line) !important;
+}
+.ss-cinematic-story .proof-heading h2,
+.ss-cinematic-story .proof-stats article > strong,
+.ss-cinematic-story .proof-footnote b { color: var(--ink) !important; }
+.ss-cinematic-story .proof-stats article > strong span { color: var(--gold-dark) !important; }
+.ss-cinematic-story .proof-stats article > small { color: var(--gold-dark) !important; }
+.ss-cinematic-story .proof-stats article > p,
+.ss-cinematic-story .proof-footnote span { color: var(--muted) !important; }
+.ss-cinematic-story .proof-footnote,
+.ss-cinematic-story .proof-stats,
+.ss-cinematic-story .proof-stats article { border-color: var(--line-strong) !important; }
+.ss-cinematic-story .home-archive { background: rgba(255,254,252,.87) !important; }
+.ss-cinematic-story .results-banner { background: rgba(240,235,227,.86) !important; }
+.ss-cinematic-story .results-banner h2,
+.ss-cinematic-story .results-banner p { color: var(--ink) !important; }
+.ss-cinematic-story .results-banner .button {
+  background: var(--brand-red) !important;
+  color: #fff !important;
+}
+.ss-cinematic-story .community-photo figcaption,
+.ss-cinematic-story .sports-showcase-item .sports-showcase-name { color: #fff !important; }
+
+@media (max-width: 620px) {
+  .ss-cinematic-story .sports-showcase-section { background: rgba(255,254,252,.92) !important; }
+  .ss-cinematic-story .latest-event-section { background: rgba(240,235,227,.93) !important; }
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar { background: rgba(255,254,252,.94) !important; }
+  .ss-cinematic-story .player-groups-section { background: rgba(240,235,227,.93) !important; }
+  .ss-cinematic-story .community-media { background: rgba(255,254,252,.92) !important; }
+  .ss-cinematic-story .proof-of-work-section { background: rgba(240,235,227,.93) !important; }
+  .ss-cinematic-story .home-archive { background: rgba(255,254,252,.93) !important; }
+  .ss-cinematic-story .results-banner { background: rgba(240,235,227,.93) !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: var(--paper) !important;
+  }
+}
