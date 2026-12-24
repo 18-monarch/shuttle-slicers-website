@@ -1,0 +1,50 @@
+name: Build scroll-controlled sports film
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-scroll-video.yml"
+      - "scripts/build-scroll-video.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shuttle-slicers-scroll-film
+  cancel-in-progress: false
+
+jobs:
+  build-film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Build the desktop and mobile scroll films
+        run: bash scripts/build-scroll-video.sh
+
+      - name: Commit the generated film assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/video/shuttle-story-scroll.mp4 \
+                  public/video/shuttle-story-scroll-mobile.mp4 \
+                  public/video/shuttle-story-poster.webp \
+                  public/video/shuttle-story-poster-mobile.webp
+          if git diff --cached --quiet; then
+            echo "Film assets are already current."
+          else
+            git commit -m "build: generate scroll-controlled sports film assets"
+            git push origin HEAD:main
+          fi
