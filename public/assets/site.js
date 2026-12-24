@@ -217,7 +217,7 @@ document.addEventListener('error', (event) => {
     if (scrollFrame) return;
     scrollFrame = window.requestAnimationFrame(() => {
       scrollFrame = 0;
-      updateTarget();
+      updateTarget(true);
     });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
