@@ -165,7 +165,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <main id="main">${body}</main>
   ${footerInvitation()}
   ${footer()}
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=20261224-no-chapter-controls" defer></script>
 </body>
 </html>`;
 }
