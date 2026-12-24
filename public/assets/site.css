@@ -3552,3 +3552,93 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .mobile-cta { background: #f5ee
       rgba(255,253,249,.02) 72%,
       rgba(255,253,249,.075) 100%) !important;
 }
+
+
+/* Translucent editorial surfaces: let the sports film breathe behind the light UI.
+   Keep card interiors, imagery, typography and layout untouched for readability. */
+.ss-cinematic-story .sports-showcase-section {
+  background: rgba(255, 253, 249, .87) !important;
+  border-color: rgba(226, 216, 204, .78) !important;
+  -webkit-backdrop-filter: blur(17px) saturate(112%);
+  backdrop-filter: blur(17px) saturate(112%);
+}
+.ss-cinematic-story .latest-event-section {
+  background: rgba(248, 242, 233, .88) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(110%);
+  backdrop-filter: blur(16px) saturate(110%);
+}
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar {
+  background: rgba(255, 253, 249, .89) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(112%);
+  backdrop-filter: blur(16px) saturate(112%);
+}
+.ss-cinematic-story .player-groups-section {
+  background: rgba(244, 237, 229, .87) !important;
+  border-color: rgba(226, 216, 204, .8) !important;
+  -webkit-backdrop-filter: blur(17px) saturate(112%);
+  backdrop-filter: blur(17px) saturate(112%);
+}
+.ss-cinematic-story .community-media {
+  background: rgba(255, 253, 250, .86) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+.ss-cinematic-story .proof-of-work-section {
+  background: rgba(247, 241, 233, .88) !important;
+  border-color: rgba(226, 216, 204, .82) !important;
+  -webkit-backdrop-filter: blur(17px) saturate(112%);
+  backdrop-filter: blur(17px) saturate(112%);
+}
+.ss-cinematic-story .home-archive {
+  background: rgba(255, 253, 249, .87) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+.ss-cinematic-story .results-banner {
+  background: rgba(241, 233, 222, .86) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+
+/* The intro remains airy and legible while revealing a hint of moving footage. */
+.ss-cinematic-story .home-hero {
+  background: transparent !important;
+}
+.ss-cinematic-story .hero-identity-strip {
+  background: rgba(255, 253, 249, .91) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+
+/* At small widths use slightly more opaque surfaces to protect text contrast. */
+@media (max-width: 620px) {
+  .ss-cinematic-story .sports-showcase-section { background: rgba(255,253,249,.91) !important; }
+  .ss-cinematic-story .latest-event-section { background: rgba(248,242,233,.92) !important; }
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar { background: rgba(255,253,249,.93) !important; }
+  .ss-cinematic-story .player-groups-section { background: rgba(244,237,229,.92) !important; }
+  .ss-cinematic-story .community-media { background: rgba(255,253,250,.91) !important; }
+  .ss-cinematic-story .proof-of-work-section { background: rgba(247,241,233,.92) !important; }
+  .ss-cinematic-story .home-archive { background: rgba(255,253,249,.92) !important; }
+  .ss-cinematic-story .results-banner { background: rgba(241,233,222,.91) !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: #fffdfa !important;
+  }
+}
