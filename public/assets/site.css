@@ -2424,3 +2424,105 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .nav-link:hover,body:has(.ss-ci
 }
 @media(prefers-reduced-motion:reduce){.ss-cinematic-video{transition:none}.ss-chapter-rail a,.ss-chapter-readout{transition:none}}
 
+
+
+/* Chapter-wide visual continuity and modern display typography */
+.ss-cinematic-story .editorial-section-heading h2,
+.ss-cinematic-story .latest-event-copy h2,
+.ss-cinematic-story .player-groups-copy h2,
+.ss-cinematic-story .community-media .section-heading h2,
+.ss-cinematic-story .proof-heading h2,
+.ss-cinematic-story .results-banner h2 {
+  font-family:var(--sans);
+  font-weight:850;
+  letter-spacing:-.067em;
+  line-height:.96;
+  text-wrap:balance;
+}
+.ss-cinematic-story .editorial-section-heading h2 em,
+.ss-cinematic-story .latest-event-copy h2 em,
+.ss-cinematic-story .player-groups-copy h2 em,
+.ss-cinematic-story .community-media .section-heading h2 em,
+.ss-cinematic-story .proof-heading h2 em,
+.ss-cinematic-story .results-banner h2 em {
+  font-style:normal;
+  color:#e6a69a;
+}
+.ss-cinematic-story .editorial-section-heading>p,
+.ss-cinematic-story .latest-event-copy>p,
+.ss-cinematic-story .player-groups-copy>p,
+.ss-cinematic-story .community-media .section-heading>p,
+.ss-cinematic-story .proof-heading p,
+.ss-cinematic-story .results-banner p {
+  max-width:56ch;
+  font-size:clamp(15px,1.1vw,17px);
+  line-height:1.82;
+}
+
+/* Reduce the opaque slabs. Let the chapter's actual film register behind content. */
+.ss-cinematic-story .sports-showcase-section { background:rgba(7,9,14,.58); }
+.ss-cinematic-story .latest-event-section { background:rgba(248,242,233,.78); }
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar { background:rgba(255,253,249,.82); }
+.ss-cinematic-story .player-groups-section {
+  background:
+    radial-gradient(ellipse at 82% 15%,rgba(168,63,61,.20),transparent 36%),
+    linear-gradient(120deg,rgba(7,9,13,.68),rgba(18,13,16,.62));
+}
+.ss-cinematic-story .community-media { background:rgba(8,10,13,.64); }
+.ss-cinematic-story .proof-of-work-section { background:rgba(18,13,16,.66); }
+.ss-cinematic-story .home-archive { background:rgba(255,253,249,.83); }
+.ss-cinematic-story .results-banner {
+  background:
+    radial-gradient(ellipse at 86% 25%,rgba(239,115,93,.23),transparent 30%),
+    linear-gradient(115deg,rgba(37,16,21,.82),rgba(9,11,16,.78) 64%,rgba(20,16,20,.82));
+}
+
+/* More layered depth in the cards instead of relying on giant solid panels. */
+.ss-cinematic-story .sports-showcase-item,
+.ss-cinematic-story .community-photo,
+.ss-cinematic-story .event-card {
+  box-shadow:0 22px 64px rgba(0,0,0,.16);
+}
+.ss-cinematic-story .sports-showcase-item { border-radius:22px; overflow:hidden; }
+.ss-cinematic-story .community-photo { border-radius:20px; overflow:hidden; }
+.ss-cinematic-story .event-card { border-radius:18px; overflow:hidden; }
+
+/* Give the chapter status its own clear safe zone at the bottom edge. */
+.ss-chapter-readout { bottom:18px; }
+.ss-footage-note { bottom:26px; }
+@media(max-width:820px) {
+  .ss-cinematic-story .editorial-section-heading h2,
+  .ss-cinematic-story .latest-event-copy h2,
+  .ss-cinematic-story .community-media .section-heading h2,
+  .ss-cinematic-story .proof-heading h2,
+  .ss-cinematic-story .results-banner h2 {
+    font-size:clamp(42px,7.2vw,60px);
+  }
+  .ss-cinematic-story .player-groups-copy h2 { font-size:clamp(50px,8vw,68px); }
+  .ss-chapter-readout { bottom:68px; }
+}
+@media(max-width:620px) {
+  .ss-cinematic-story .editorial-section-heading h2,
+  .ss-cinematic-story .latest-event-copy h2,
+  .ss-cinematic-story .community-media .section-heading h2,
+  .ss-cinematic-story .proof-heading h2,
+  .ss-cinematic-story .results-banner h2 {
+    font-size:clamp(36px,9.8vw,43px);
+    line-height:1.02;
+    letter-spacing:-.055em;
+  }
+  .ss-cinematic-story .player-groups-copy h2 { font-size:clamp(42px,10.8vw,48px); }
+  .ss-cinematic-story .editorial-section-heading>p,
+  .ss-cinematic-story .latest-event-copy>p,
+  .ss-cinematic-story .player-groups-copy>p,
+  .ss-cinematic-story .community-media .section-heading>p,
+  .ss-cinematic-story .proof-heading p,
+  .ss-cinematic-story .results-banner p {
+    font-size:14px;
+    line-height:1.78;
+  }
+  .ss-chapter-readout { bottom:58px; }
+}
+
