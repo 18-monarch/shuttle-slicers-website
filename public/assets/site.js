@@ -256,16 +256,6 @@ document.addEventListener('error', (event) => {
   if (document.visibilityState === 'visible') startAfterPaint();
   else document.addEventListener('visibilitychange', startAfterPaint, { once: true });
 
-  links.forEach((link) => link.addEventListener('click', (event) => {
-    const target = experience.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    event.preventDefault();
-    loadFilm();
-    target.scrollIntoView({
-      behavior: reducedMotion.matches ? 'auto' : 'smooth',
-      block: 'start',
-    });
-  }));
 
   updateTarget();
 })();
