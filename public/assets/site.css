@@ -3504,3 +3504,27 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .mobile-cta { background: #f5ee
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+
+/* Cinematic footage visibility pass — only the film layer changes.
+   Keep the light editorial interface, copy, spacing and page sections untouched. */
+.ss-cinematic-stage .ss-cinema-video,
+.ss-cinematic-stage .ss-cinema-video.is-ready,
+.ss-cinematic-stage .ss-cinema-video.is-playing {
+  opacity: 1 !important;
+  filter: saturate(1.08) contrast(1.07) brightness(1.02) !important;
+}
+
+.ss-cinematic-stage .ss-cinema-grade {
+  background:
+    linear-gradient(90deg,
+      rgba(255,253,249,.16) 0%,
+      rgba(255,253,249,.07) 34%,
+      rgba(255,253,249,.04) 68%,
+      rgba(255,253,249,.13) 100%),
+    linear-gradient(0deg,
+      rgba(255,253,249,.18) 0%,
+      rgba(255,253,249,.06) 28%,
+      rgba(255,253,249,.035) 72%,
+      rgba(255,253,249,.12) 100%) !important;
+}
