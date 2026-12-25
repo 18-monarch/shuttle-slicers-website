@@ -1,4 +1,5 @@
 import { readFile, rm, mkdir, copyFile, writeFile } from 'node:fs/promises';
+import { writeEditorialPages } from './editorial-pages.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +23,9 @@ const PHONE = '+919377960498';
 
 const events = JSON.parse(await readFile(path.join(ROOT, 'content/events.json'), 'utf8'));
 const publicResultSnapshots = JSON.parse(await readFile(path.join(ROOT, 'content/results.json'), 'utf8'));
+const activities = JSON.parse(await readFile(path.join(ROOT, 'content/activities.json'), 'utf8'));
+const stories = JSON.parse(await readFile(path.join(ROOT, 'content/stories.json'), 'utf8'));
+const opportunities = JSON.parse(await readFile(path.join(ROOT, 'content/opportunities.json'), 'utf8'));
 const now = new Date();
 const endDateOf = (event) => new Date(`${event.endDate}T23:59:59+05:30`);
 const isUpcoming = (event) => endDateOf(event) >= now;
@@ -73,9 +77,9 @@ function icon(name, cls = '') {
 function header(active = '') {
   const links = [
     ['Tournaments', '/tournaments/', 'tournaments'],
+    ['Community', '/community/', 'community'],
+    ['Stories', '/stories/', 'stories'],
     ['Results', '/results/', 'results'],
-    ['Archive', '/events/', 'events'],
-    ['Community', '/#player-groups', 'groups'],
     ['About', '/about/', 'about']
   ];
   const nav = links.map(([label, href, key]) => `<a class="nav-link${activeClass(active, key)}" href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
@@ -88,10 +92,10 @@ function header(active = '') {
           <span class="brand-copy"><strong>SHUTTLE SLICERS</strong><small>SPORTS &amp; COMMUNITY</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">${nav}</nav>
-        <a class="header-cta${activeClass(active, 'contact')}" href="/contact/"${active === 'contact' ? ' aria-current="page"' : ''}>Get in touch ${icon('arrow')}</a>
+        <a class="header-cta${activeClass(active, 'join')}" href="/join/"${active === 'join' ? ' aria-current="page"' : ''}>Get involved ${icon('arrow')}</a>
         <details class="mobile-menu">
           <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
-          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/contact/">Get in touch ${icon('arrow')}</a></nav>
+          <nav aria-label="Mobile navigation">${nav}<a class="mobile-cta" href="/join/">Get involved ${icon('arrow')}</a></nav>
         </details>
       </div>
     </header>`;
@@ -104,7 +108,7 @@ function footerInvitation() {
           <span class="eyebrow">THE NEXT GAME STARTS WITH A HELLO</span>
           <h2>Find your people.<br/><em>Make your move.</em></h2>
         </div>
-        <a class="footer-invitation-link" href="/tournaments/"><span>Explore Shuttle Slicers</span><b aria-hidden="true">↗</b></a>
+        <a class="footer-invitation-link" href="/community/"><span>Explore the community</span><b aria-hidden="true">↗</b></a>
       </div>
       <div class="footer-invitation-watermark" aria-hidden="true">SS</div>
     </section>`;
@@ -122,8 +126,8 @@ function footer() {
           <p>Creating more ways to play, compete and grow through sport.</p>
           <span class="footer-location">AHMEDABAD, GUJARAT, INDIA</span>
         </div>
-        <div class="footer-column"><span class="footer-label">PUBLIC INFORMATION</span><a href="/tournaments/">Tournaments</a><a href="/results/">Results &amp; standings</a><a href="/events/">Event archive</a><a href="/#player-groups">Player network</a><a href="/about/">About the initiative</a></div>
-        <div class="footer-column"><span class="footer-label">CONTACT &amp; UPDATES</span><a href="/contact/">Contact information</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="tel:${PHONE}">+91 93779 60498</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram ${icon('external')}</a><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon('external')}</a></div>
+        <div class="footer-column"><span class="footer-label">EXPLORE</span><a href="/tournaments/">Tournaments</a><a href="/events/">Event archive</a><a href="/community/">Community &amp; activities</a><a href="/stories/">Event stories</a><a href="/results/">Results &amp; standings</a><a href="/about/">About the initiative</a></div>
+        <div class="footer-column"><span class="footer-label">GET INVOLVED &amp; UPDATES</span><a href="/join/">Internships &amp; volunteering</a><a href="/contact/">Contact information</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="tel:${PHONE}">+91 93779 60498</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram ${icon('external')}</a><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon('external')}</a></div>
       </div>
       <div class="container footer-disclaimer">Shuttle Slicers is an independent, student-led sports initiative. This website is not a government portal or government department.</div>
       <div class="container footer-bottom"><span>© ${now.getFullYear()} Shuttle Slicers. All rights reserved.</span><span>Website project credit: <a href="${MOHIT_LINKEDIN}" target="_blank" rel="noopener noreferrer">Mohit Chaudhari ${icon('external')}</a></span></div>
@@ -265,7 +269,7 @@ const homeBody = `
       <p>A sports community built around the people who play. We bring players together through tournaments, regular sessions and shared experiences — on court, at the table and beyond.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="/tournaments/">Explore tournaments <span aria-hidden="true">→</span></a>
-        <a class="button button-outline" href="/about/">Discover the community <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="/community/">Discover the community <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hero-sport-tags" aria-label="Featured sports and activities"><span>BADMINTON</span><span>TABLE TENNIS</span><span>CHESS</span><span>ATHLETICS</span><span>AND MORE</span></div>
       <div class="hero-copy-footer"><span class="hero-copy-footer-mark" aria-hidden="true"></span><span>BUILT THROUGH SPORT. CONNECTED BY COMMUNITY.</span></div>
@@ -311,7 +315,7 @@ const homeBody = `
           <span class="sports-showcase-number">04</span><span class="sports-showcase-name"><small>FIND YOUR PACE</small><strong>Athletics</strong></span><span class="sports-showcase-arrow">↗</span>
         </a>
       </div>
-      <div class="sports-showcase-footer"><span>ILLUSTRATIVE SPORTS PHOTOGRAPHY · EVENT RECORDS REMAIN VERIFIED</span><a class="text-link" href="/about/">Explore all sports &amp; activities ${icon("arrow")}</a></div>
+      <div class="sports-showcase-footer"><span>ILLUSTRATIVE SPORTS PHOTOGRAPHY · EVENT RECORDS REMAIN VERIFIED</span><a class="text-link" href="/community/">Explore community activities ${icon("arrow")}</a></div>
     </div>
   </section>
 
@@ -343,6 +347,15 @@ const homeBody = `
 
   <section class="community-media ss-chapter" id="moments-chapter" data-cinematic-chapter="4"><div class="container">${sectionHeading('THE PEOPLE BEHIND THE GAME', 'More than match day.', 'A look at the players and community sessions behind Shuttle Slicers.', { href: INSTAGRAM, label: 'Photos & Reels on Instagram' })}
     <div class="community-media-grid"><figure class="community-photo community-photo-main"><img src="https://cdn2.allevents.in/thumbs/thumb692a73433d5dd.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers team members in official black and white jerseys" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>THE TEAM</span><strong>One community, many games.</strong></figcaption></figure><figure class="community-photo"><img src="https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg" data-fallback="/assets/fallback-community.svg" alt="Shuttle Slicers players gathered around a table-tennis table" loading="lazy" decoding="async" width="512" height="512"/><figcaption><span>TABLE TENNIS COMMUNITY</span><strong>Practice. Play. Improve.</strong></figcaption></figure><div class="community-media-note"><span class="eyebrow">FOLLOW THE JOURNEY</span><h3>See the moments between the matches.</h3><p>Event photographs, announcements and short-form videos are shared on the official Instagram account.</p><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Visit @shuttleslicers ${icon('external')}</a><a class="text-link" href="https://www.instagram.com/shuttleslicers/reels/" target="_blank" rel="noopener noreferrer">Watch event Reels ${icon('external')}</a></div></div>
+  </div></section>
+
+  <section class="ss-discovery-section"><div class="container">
+    <div class="section-heading"><div><span class="eyebrow">BEYOND TOURNAMENTS</span><h2>The work continues <em>between match days.</em></h2><p>Explore community sessions, the people who organise them and ways to get involved.</p></div></div>
+    <div class="ss-discovery-grid">
+      <a class="ss-discovery-card" href="/community/"><span class="ss-discovery-index">01 / COMMUNITY</span><strong>Play, train and find your people.</strong><p>Publicly documented court sessions, fitness programmes and player networks.</p><b>Explore activities ↗</b></a>
+      <a class="ss-discovery-card" href="/stories/"><span class="ss-discovery-index">02 / STORIES</span><strong>See how the events come together.</strong><p>Event case studies, volunteer perspectives and details behind match day.</p><b>Read the stories ↗</b></a>
+      <a class="ss-discovery-card" href="/join/"><span class="ss-discovery-index">03 / OPPORTUNITIES</span><strong>Be part of the next one.</strong><p>Explore advertised roles and ask about current opportunities.</p><b>Get involved ↗</b></a>
+    </div>
   </div></section>
 
   <section class="proof-of-work-section ss-chapter" id="organisation-record" data-cinematic-chapter="5"><div class="container">
@@ -450,6 +463,8 @@ const contactBody = `${pageIntro('CONTACT', 'Let’s get <em>in the game.</em>',
   <section class="container contact-layout"><div class="contact-copy"><span class="eyebrow">SAY HELLO</span><h2>We would be glad to hear from you.</h2><p>For tournament enquiries, event collaborations, volunteering and general questions, use the official contact channels below.</p><div class="contact-links"><a href="mailto:${EMAIL}"><span>${icon('mail')} EMAIL</span><strong>${EMAIL}</strong>${icon('arrow')}</a><a href="tel:${PHONE}"><span>${icon('phone')} PHONE</span><strong>+91 93779 60498</strong>${icon('arrow')}</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer"><span>INSTAGRAM</span><strong>@shuttleslicers</strong>${icon('external')}</a></div></div><div class="contact-aside"><span class="eyebrow">BASED IN</span><h3>Ahmedabad,<br/><em>Gujarat, India.</em></h3><p>Follow our social channels for tournament announcements, event updates and community highlights.</p><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">Find us on LinkedIn ${icon('external')}</a></div></section>`;
 await writePage('/contact/', layout({ title: 'Contact', description: 'Contact Shuttle Slicers in Ahmedabad for tournament enquiries, partnerships, volunteering and event information.', path: '/contact/', active: 'contact', body: contactBody }));
 
+await writeEditorialPages({ activities, stories, opportunities, pageIntro, layout, writePage, escapeHtml, safeUrl, icon, LINKEDIN, MOHIT_LINKEDIN, EMAIL });
+
 // 404
 await writePage('/404.html', layout({ title: 'Page not found', description: 'The page you are looking for could not be found.', path: '/404.html', body: `<section class="container not-found"><span class="eyebrow">404 · PAGE NOT FOUND</span><h1>Looks like this page<br/><em>missed the mark.</em></h1><p>The page may have moved, or the link may be incorrect.</p><a class="button button-primary" href="/">Back to home ${icon('arrow')}</a></section>` }));
 
@@ -466,7 +481,7 @@ await mkdir(path.join(DIST, 'video'), { recursive: true });
 for (const asset of ['shuttle-story-scroll.mp4','shuttle-story-scroll-mobile.mp4','shuttle-story-poster.webp','shuttle-story-poster-mobile.webp']) { await copyFile(path.join(ROOT, 'public/video', asset), path.join(DIST, 'video', asset)); }
 await copyFile(path.join(ROOT, 'public/assets/og-cover.svg'), path.join(DIST, 'og-cover.svg'));
 
-const routes = ['/', '/tournaments/', ...events.map(eventHref), '/events/', '/results/', '/about/', '/contact/'];
+const routes = ['/', '/tournaments/', ...events.map(eventHref), '/events/', '/results/', '/community/', '/stories/', '/join/', '/about/', '/contact/'];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((route) => `<url><loc>${SITE_URL}${route}</loc><changefreq>weekly</changefreq><priority>${route === '/' ? '1.0' : '0.7'}</priority></url>`).join('')}</urlset>`;
 await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
 await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
