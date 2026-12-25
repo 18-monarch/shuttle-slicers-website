@@ -5123,3 +5123,39 @@ body:has(.ss-cinematic-story) {
     background-color: #FFFDFA !important;
   }
 }
+
+
+/* Finish the official palette consistently in depth and interactive states. */
+:root {
+  --ss-shadow-card: 0 8px 26px rgba(38, 35, 33, .055);
+  --ss-shadow-hover: 0 15px 36px rgba(38, 35, 33, .105);
+  --shadow: 0 18px 48px rgba(38, 35, 33, .075);
+}
+.event-card,
+.feature-event-card,
+.sidebar-card,
+.results-empty,
+.about-proof-grid article,
+.proof-stats article {
+  box-shadow: 0 8px 26px rgba(38, 35, 33, .055) !important;
+}
+.event-card:hover,
+.feature-event-card:hover,
+.about-proof-grid article:hover,
+.proof-stats article:hover {
+  box-shadow: 0 15px 36px rgba(38, 35, 33, .105) !important;
+}
+.ss-cinematic-story .event-card,
+.ss-cinematic-story .feature-event-card {
+  box-shadow: 0 9px 28px rgba(38, 35, 33, .065) !important;
+}
+.ss-cinematic-story .event-card:hover,
+.ss-cinematic-story .feature-event-card:hover {
+  box-shadow: 0 15px 36px rgba(38, 35, 33, .11) !important;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline-color: var(--brand-red) !important;
+  box-shadow: 0 0 0 4px rgba(168, 63, 61, .12) !important;
+}
