@@ -1,9 +1,15 @@
 import { readFile, rm, mkdir, copyFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
+const fingerprint = async (file) => createHash('sha256').update(await readFile(path.join(ROOT, file))).digest('hex').slice(0, 12);
+const [CSS_VERSION, JS_VERSION] = await Promise.all([
+  fingerprint('public/assets/site.css'),
+  fingerprint('public/assets/site.js')
+]);
 await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
 const SITE_URL = 'https://shuttle-slicers-website.vercel.app';
@@ -147,7 +153,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   ${pagePath === '/' ? '<link rel="preconnect" href="https://videos.pexels.com" crossorigin />' : ''}
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
-  <link rel="stylesheet" href="/assets/site.css?v=20261225-cinematic-reference-theme" />
+  <link rel="stylesheet" href="/assets/site.css?v=${CSS_VERSION}" />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
@@ -165,7 +171,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   <main id="main">${body}</main>
   ${footerInvitation()}
   ${footer()}
-  <script src="/assets/site.js?v=20261225-trim-chapter-tracker" defer></script>
+  <script src="/assets/site.js?v=${JS_VERSION}" defer></script>
 </body>
 </html>`;
 }
