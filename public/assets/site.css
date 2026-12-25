@@ -7777,3 +7777,244 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
     font-size: 11px !important;
   }
 }
+
+
+/* ============================================================
+   EVENT CARD SYSTEM — consistent image frames and text insets
+   Shared by tournament listings, event archive and home cards.
+   ============================================================ */
+.event-grid {
+  align-items: stretch !important;
+  column-gap: clamp(18px, 1.7vw, 26px);
+  row-gap: clamp(24px, 2.2vw, 34px);
+}
+.event-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  height: 100%;
+  overflow: hidden !important;
+  border: 1px solid rgba(211, 198, 181, .78) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 253, 249, .94) !important;
+  box-shadow: 0 9px 26px rgba(39, 32, 26, .055) !important;
+}
+.event-card-image {
+  position: relative !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: clamp(230px, 18.5vw, 270px) !important;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  background: #ece3d7 !important;
+}
+.event-card-image > img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-position: center !important;
+}
+.event-card-image:not(.event-card-image-contain) > img {
+  object-fit: cover !important;
+}
+.event-card-image-contain {
+  display: grid !important;
+  place-items: center !important;
+  background: linear-gradient(135deg, #f4ede3, #e8ddcf) !important;
+}
+.event-card-image-contain > img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 12px !important;
+  background: transparent !important;
+}
+.event-card-image-portrait {
+  display: grid !important;
+  place-items: center !important;
+  background: linear-gradient(145deg, #eee5d9, #dfd2c1) !important;
+}
+.event-card-image-portrait > img {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: 100% !important;
+  max-width: min(100%, 224px) !important;
+  max-height: 100% !important;
+  aspect-ratio: 5 / 7;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+  filter: drop-shadow(0 5px 12px rgba(45, 35, 25, .10));
+}
+
+/* A single inset aligns every text element with the visual's overlay labels. */
+.event-card-content {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  min-width: 0 !important;
+  padding: 18px 19px 17px !important;
+  background: rgba(255, 253, 249, .98) !important;
+}
+.event-card-meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  column-gap: 10px !important;
+  row-gap: 5px !important;
+  min-width: 0 !important;
+  margin: 0 0 12px !important;
+  padding: 0 0 10px !important;
+  border-bottom: 1px solid rgba(216, 205, 190, .70);
+  color: #82786d !important;
+  font-size: 8px !important;
+  font-weight: 750 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .105em !important;
+}
+.event-card-meta > span {
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.event-card-meta > span:last-child {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+.event-card-content h3 {
+  min-width: 0 !important;
+  max-width: 100%;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  color: #262321 !important;
+  font-family: var(--serif) !important;
+  font-size: clamp(23px, 1.8vw, 29px) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.027em !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty;
+}
+.event-card-content h3 a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.event-card-content > p {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #6e675f !important;
+  font-size: 11px !important;
+  font-weight: 450 !important;
+  line-height: 1.68 !important;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.event-card-location {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  margin: 13px 0 15px !important;
+  padding: 0 !important;
+  color: #777066 !important;
+  font-size: 9px !important;
+  font-weight: 550 !important;
+  line-height: 1.55 !important;
+}
+.event-card-location > .icon {
+  flex: 0 0 14px;
+  width: 14px !important;
+  height: 14px !important;
+  margin-top: 1px;
+}
+.event-card-location > span {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.event-card .text-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px;
+  width: 100% !important;
+  min-width: 0;
+  margin: auto 0 0 !important;
+  padding: 12px 0 1px !important;
+  border-top: 1px solid rgba(216, 205, 190, .78) !important;
+  color: #94744b !important;
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase;
+}
+.event-card .event-link-arrow {
+  flex: 0 0 auto;
+  margin-left: auto;
+  transition: transform .2s ease;
+}
+.event-card-index,
+.event-card-status,
+.event-card-open,
+.event-card-image .image-tag {
+  z-index: 3 !important;
+}
+.event-card-index { left: 14px !important; top: 13px !important; }
+.event-card-status { right: 14px !important; top: 13px !important; }
+.event-card-image .image-tag { left: 14px !important; bottom: 13px !important; }
+
+/* Keep compact cards proportionate without undoing the shared type rhythm. */
+.event-card-compact .event-card-image { height: clamp(205px, 17vw, 245px) !important; }
+.event-card-compact .event-card-content { padding: 16px 17px 16px !important; }
+.event-card-compact .event-card-content h3 { font-size: clamp(22px, 1.65vw, 27px) !important; }
+
+@media (max-width: 1000px) {
+  .event-card-image { height: 248px !important; }
+  .event-card-image-portrait > img { max-width: min(100%, 210px) !important; }
+  .event-card-content { padding: 18px 18px 17px !important; }
+  .event-card-content h3 { font-size: clamp(23px, 2.6vw, 28px) !important; }
+}
+@media (max-width: 620px) {
+  .event-grid, .event-grid-three {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+  .event-card-image { height: clamp(220px, 64vw, 270px) !important; }
+  .event-card-image-portrait > img { max-width: min(100%, 205px) !important; }
+  .event-card-content { padding: 18px 17px 17px !important; }
+  .event-card-meta { font-size: 8px !important; margin-bottom: 11px !important; }
+  .event-card-content h3 { font-size: clamp(24px, 7vw, 29px) !important; line-height: 1.14 !important; }
+  .event-card-content > p { font-size: 12px !important; line-height: 1.65 !important; }
+  .event-card-location { font-size: 10px !important; margin: 12px 0 14px !important; }
+  .event-card .text-link { font-size: 8px !important; padding-top: 12px !important; }
+}
+@media (max-width: 380px) {
+  .event-card-image { height: 225px !important; }
+  .event-card-image-portrait > img { max-width: min(100%, 190px) !important; }
+  .event-card-content { padding-inline: 15px !important; }
+  .event-card-content h3 { font-size: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-card .event-link-arrow { transition: none !important; }
+}

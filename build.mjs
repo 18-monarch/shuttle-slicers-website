@@ -186,7 +186,7 @@ function eventCard(event, { compact = false } = {}) {
   const imageUrl = safeUrl(event.image);
   const imageCors = /^(https:\/\/cdn2\.allevents\.in|https:\/\/upload\.wikimedia\.org|https:\/\/thumb\.wikimedia\.org)\//.test(imageUrl) ? ' crossorigin="anonymous"' : '';
   return `<article class="event-card${compact ? ' event-card-compact' : ''}">
-    <a class="event-card-image${event.imageFit === 'contain' ? ' event-card-image-contain' : ''}" href="${eventHref(event)}" aria-label="View ${escapeHtml(event.title)} details">
+    <a class="event-card-image${event.imageFit === 'contain' ? ' event-card-image-contain' : ''}${event.imageOrientation === 'portrait' ? ' event-card-image-portrait' : ''}" href="${eventHref(event)}" aria-label="View ${escapeHtml(event.title)} details">
       <img src="${imageUrl}"${imageCors} data-fallback="${safeUrl(event.fallbackImage || '/assets/fallback-event.svg')}" alt="${escapeHtml(event.imageAlt || event.title)}" loading="lazy" decoding="async" width="720" height="480" style="object-position:${escapeHtml(event.imagePosition || 'center')}" />
       <span class="event-card-index" aria-hidden="true">SS / ${String(events.indexOf(event)+1).padStart(2,'0')}</span>
       <span class="event-card-status">${status}</span>

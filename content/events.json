@@ -52,7 +52,8 @@
     "posterUrl": "https://mybharat.gov.in/pages/health_and_fitness_detail?event_name=Table-Tennis-Tournament-5.0&key=731237757731",
     "resourceLabel": "Official MY Bharat event listing and resources",
     "fallbackImage": "/assets/table-tennis-5-poster-fallback.svg",
-    "resourceLinkLabel": "View public MY Bharat listing"
+    "resourceLinkLabel": "View public MY Bharat listing",
+    "imageOrientation": "portrait"
   },
   {
     "slug": "kuikma-badminton-cup-2026",
