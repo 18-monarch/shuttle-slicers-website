@@ -4402,3 +4402,120 @@ summary:focus-visible {
     background-color: #f6f8f3 !important;
   }
 }
+
+
+/* Extra-transparent glass pass — show substantially more court footage through the page. */
+.ss-cinematic-story .hero-identity-strip {
+  background: rgba(255, 254, 252, .62) !important;
+  border-color: rgba(197, 211, 199, .44) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(24px) saturate(120%);
+}
+.ss-cinematic-story .sports-showcase-section {
+  background: rgba(255, 254, 252, .46) !important;
+  border-color: rgba(197, 211, 199, .44) !important;
+  -webkit-backdrop-filter: blur(23px) saturate(122%);
+  backdrop-filter: blur(23px) saturate(122%);
+}
+.ss-cinematic-story .latest-event-section {
+  background: rgba(232, 240, 233, .49) !important;
+  border-color: rgba(197, 211, 199, .44) !important;
+  -webkit-backdrop-filter: blur(23px) saturate(122%);
+  backdrop-filter: blur(23px) saturate(122%);
+}
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar {
+  background: rgba(255, 254, 252, .51) !important;
+  -webkit-backdrop-filter: blur(23px) saturate(122%);
+  backdrop-filter: blur(23px) saturate(122%);
+}
+.ss-cinematic-story .player-groups-section {
+  background: rgba(232, 240, 233, .46) !important;
+  border-color: rgba(197, 211, 199, .44) !important;
+  -webkit-backdrop-filter: blur(23px) saturate(122%);
+  backdrop-filter: blur(23px) saturate(122%);
+}
+.ss-cinematic-story .community-media {
+  background: rgba(255, 254, 252, .43) !important;
+  border-color: rgba(197, 211, 199, .42) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(124%);
+  backdrop-filter: blur(25px) saturate(124%);
+}
+.ss-cinematic-story .community-media-note {
+  background: rgba(232, 240, 233, .68) !important;
+  border-color: rgba(197, 211, 199, .58) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(118%);
+  backdrop-filter: blur(20px) saturate(118%);
+}
+.ss-cinematic-story .proof-of-work-section {
+  background: rgba(232, 240, 233, .47) !important;
+  border-color: rgba(197, 211, 199, .44) !important;
+  -webkit-backdrop-filter: blur(23px) saturate(122%);
+  backdrop-filter: blur(23px) saturate(122%);
+}
+.ss-cinematic-story .home-archive {
+  background: rgba(255, 254, 252, .43) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(124%);
+  backdrop-filter: blur(25px) saturate(124%);
+}
+.ss-cinematic-story .results-banner {
+  background: rgba(232, 240, 233, .46) !important;
+  -webkit-backdrop-filter: blur(23px) saturate(122%);
+  backdrop-filter: blur(23px) saturate(122%);
+}
+
+/* Inner information cards keep a stable near-white reading surface. */
+.ss-cinematic-story .event-card,
+.ss-cinematic-story .feature-event-card,
+.ss-cinematic-story .player-group-stats article,
+.ss-cinematic-story .proof-stats article {
+  background: rgba(255, 254, 252, .97) !important;
+  border-color: rgba(197, 211, 199, .82) !important;
+}
+
+/* More transparent than before on phones, but still slightly denser for legibility. */
+@media (max-width: 620px) {
+  .ss-cinematic-story .hero-identity-strip { background: rgba(255,254,252,.72) !important; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .home-archive { background: rgba(255,254,252,.60) !important; }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .results-banner { background: rgba(232,240,233,.62) !important; }
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar { background: rgba(255,254,252,.65) !important; }
+  .ss-cinematic-story .community-media-note { background: rgba(232,240,233,.76) !important; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .results-banner {
+    -webkit-backdrop-filter: blur(18px) saturate(118%);
+    backdrop-filter: blur(18px) saturate(118%);
+  }
+}
+
+/* Honour users who explicitly request reduced transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .ss-cinematic-story .hero-identity-strip,
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .community-media-note,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: #f6f8f3 !important;
+  }
+}
