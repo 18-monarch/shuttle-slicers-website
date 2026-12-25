@@ -173,5 +173,46 @@
         "url": "https://in.linkedin.com/company/shuttle-slicers"
       }
     ]
+  },
+  {
+    "slug": "the-work-around-the-game",
+    "category": "Operations · Organisation update",
+    "title": "The work that keeps match day moving.",
+    "dateLabel": "Public organisation update · 2026",
+    "summary": "A Shuttle Slicers update describes the practical work that supports a student-led tournament, from registrations and schedules to equipment, scoring and event flow.",
+    "image": "https://cdn2.allevents.in/thumbs/thumb6925a67210efa.jpg",
+    "fallbackImage": "/assets/fallback-table-tennis.svg",
+    "imageAlt": "Shuttle Slicers players gathered around a table-tennis table",
+    "imageFit": "cover",
+    "imageLabel": "EVENT OPERATIONS",
+    "metrics": [
+      {
+        "value": "Before",
+        "label": "registrations and scheduling"
+      },
+      {
+        "value": "On site",
+        "label": "equipment and scoring setup"
+      },
+      {
+        "value": "All day",
+        "label": "logistics and event flow"
+      }
+    ],
+    "paragraphs": [
+      "In a public organisation update, Shuttle Slicers describes the work behind student-led tournament delivery. The responsibilities named include registrations, scheduling, equipment setup, scoring desks, logistics, water management and keeping the event flow on track.",
+      "Those details help show that an event is more than the matches visitors see. Planning, communication and on-site coordination all contribute to the participant experience.",
+      "The update describes the organisation’s broader approach to event work. It is not a claim that every duty was carried out by the same person or in exactly the same way at every tournament."
+    ],
+    "sourceLinks": [
+      {
+        "label": "Shuttle Slicers’ public organisation update",
+        "url": "https://in.linkedin.com/company/shuttle-slicers"
+      },
+      {
+        "label": "Explore documented tournament records",
+        "url": "https://shuttle-slicers-website.vercel.app/events/"
+      }
+    ]
   }
 ]
