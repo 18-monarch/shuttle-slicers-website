@@ -7466,3 +7466,314 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
     font-size: 7px !important;
   }
 }
+
+
+/* ============================================================
+   TYPE + STAT-CARD ALIGNMENT — final responsive correction
+   Keep metrics, labels and supporting copy inside a consistent
+   text grid. This overrides legacy first-card spacing rules.
+   ============================================================ */
+
+/* Shared content blocks must be allowed to shrink within their grid. */
+.ss-cinematic-story .proof-heading,
+.ss-cinematic-story .proof-heading > *,
+.ss-cinematic-story .proof-stats,
+.ss-cinematic-story .proof-stats > article,
+.ss-cinematic-story .player-groups-inner,
+.ss-cinematic-story .player-groups-copy,
+.ss-cinematic-story .player-group-stats,
+.ss-cinematic-story .player-group-stats > article,
+.ss-cinematic-story .latest-event-copy,
+.ss-cinematic-story .latest-event-facts,
+.ss-cinematic-story .feature-event-copy,
+.ss-cinematic-story .feature-event-facts,
+.ss-cinematic-story .event-card-content {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* The proof section uses a real card grid, not a partly bordered stat rail. */
+.ss-cinematic-story .proof-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 13px !important;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+}
+.ss-cinematic-story .proof-stats > article,
+.ss-cinematic-story .proof-stats > article:first-child,
+.ss-cinematic-story .proof-stats > article:not(:first-child) {
+  display: flex !important;
+  flex: initial !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  width: 100%;
+  min-height: 174px !important;
+  margin: 0 !important;
+  padding: 21px 20px 19px !important;
+  border: 1px solid rgba(255, 255, 255, .17) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 252, 247, .065) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+  overflow: visible;
+}
+.ss-cinematic-story .proof-stats article > strong {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  gap: .035em;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff9f1 !important;
+  font-family: var(--serif) !important;
+  font-size: clamp(46px, 5.1vw, 66px) !important;
+  font-weight: 700 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.045em !important;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+.ss-cinematic-story .proof-stats article > strong span {
+  display: inline-block;
+  color: #d8b27b !important;
+  font-size: .76em !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: -.025em !important;
+  vertical-align: baseline;
+}
+.ss-cinematic-story .proof-stats article > small {
+  display: block;
+  width: 100%;
+  max-width: 100% !important;
+  min-width: 0;
+  margin: 10px 0 0 !important;
+  padding: 0;
+  color: #d8b27b !important;
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  line-height: 1.55 !important;
+  letter-spacing: .12em !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.ss-cinematic-story .proof-stats article > p {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 8px 0 0 !important;
+  padding: 0;
+  color: rgba(248, 243, 236, .72) !important;
+  font-size: 11px !important;
+  font-weight: 450;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* The narrative details below the cards follow the same text-column rules. */
+.ss-cinematic-story .proof-footnote {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+.ss-cinematic-story .proof-footnote > div {
+  min-width: 0;
+  padding: 0;
+}
+.ss-cinematic-story .proof-footnote b,
+.ss-cinematic-story .proof-footnote span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.ss-cinematic-story .proof-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 28px;
+  row-gap: 12px;
+}
+.ss-cinematic-story .proof-heading h2 {
+  max-width: 760px;
+  font-size: clamp(38px, 4.7vw, 58px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.04em !important;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.ss-cinematic-story .proof-heading p {
+  max-width: 620px;
+  line-height: 1.75 !important;
+  text-wrap: pretty;
+}
+
+/* Other homepage stat and fact modules share consistent number baselines. */
+.ss-cinematic-story .player-group-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+}
+.ss-cinematic-story .player-group-stats > article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 17px 15px !important;
+}
+.ss-cinematic-story .player-group-stats > article strong {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(34px, 4vw, 48px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.035em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ss-cinematic-story .player-group-stats > article span {
+  display: block;
+  max-width: 100%;
+  margin-top: 6px;
+  font-size: 8px !important;
+  line-height: 1.5 !important;
+  letter-spacing: .09em;
+  overflow-wrap: anywhere;
+}
+.ss-cinematic-story .latest-event-facts,
+.ss-cinematic-story .feature-event-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 22px;
+}
+.ss-cinematic-story .latest-event-facts > div,
+.ss-cinematic-story .feature-event-facts > div {
+  min-width: 0;
+}
+.ss-cinematic-story .latest-event-facts strong,
+.ss-cinematic-story .feature-event-facts strong {
+  display: block;
+  max-width: 100%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Tablet: reduce columns before the typography becomes compressed. */
+@media (max-width: 1000px) {
+  .ss-cinematic-story .proof-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .ss-cinematic-story .proof-stats > article,
+  .ss-cinematic-story .proof-stats > article:first-child,
+  .ss-cinematic-story .proof-stats > article:not(:first-child) {
+    min-height: 158px !important;
+    padding: 19px 18px 17px !important;
+  }
+  .ss-cinematic-story .proof-stats article > strong {
+    font-size: clamp(45px, 6.6vw, 60px) !important;
+  }
+  .ss-cinematic-story .proof-heading {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .ss-cinematic-story .proof-heading > .text-link {
+    justify-self: start;
+    margin: 0 !important;
+  }
+}
+@media (max-width: 620px) {
+  .ss-cinematic-story .proof-of-work-section {
+    padding-block: 58px !important;
+  }
+  .ss-cinematic-story .proof-heading {
+    margin-bottom: 25px !important;
+  }
+  .ss-cinematic-story .proof-heading h2 {
+    font-size: clamp(34px, 8.8vw, 46px) !important;
+    line-height: 1.06 !important;
+  }
+  .ss-cinematic-story .proof-heading p {
+    font-size: 12px !important;
+    line-height: 1.75 !important;
+  }
+  .ss-cinematic-story .proof-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .ss-cinematic-story .proof-stats > article,
+  .ss-cinematic-story .proof-stats > article:first-child,
+  .ss-cinematic-story .proof-stats > article:not(:first-child) {
+    min-height: 150px !important;
+    padding: 17px 15px 16px !important;
+    border-radius: 9px !important;
+  }
+  .ss-cinematic-story .proof-stats article > strong {
+    font-size: clamp(39px, 11vw, 52px) !important;
+    line-height: 1.05 !important;
+  }
+  .ss-cinematic-story .proof-stats article > small {
+    margin-top: 8px !important;
+    font-size: 7px !important;
+    letter-spacing: .105em !important;
+    line-height: 1.5 !important;
+  }
+  .ss-cinematic-story .proof-stats article > p {
+    margin-top: 6px !important;
+    font-size: 10px !important;
+    line-height: 1.55 !important;
+  }
+  .ss-cinematic-story .proof-footnote {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ss-cinematic-story .player-group-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ss-cinematic-story .player-group-stats > article {
+    padding: 14px 9px !important;
+  }
+  .ss-cinematic-story .player-group-stats > article strong {
+    font-size: clamp(30px, 8vw, 40px) !important;
+  }
+  .ss-cinematic-story .latest-event-facts,
+  .ss-cinematic-story .feature-event-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Very narrow phones: one comfortable column, never squeeze large figures. */
+@media (max-width: 380px) {
+  .ss-cinematic-story .proof-stats {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  .ss-cinematic-story .proof-stats > article,
+  .ss-cinematic-story .proof-stats > article:first-child,
+  .ss-cinematic-story .proof-stats > article:not(:first-child) {
+    min-height: 132px !important;
+    padding: 18px 18px 16px !important;
+  }
+  .ss-cinematic-story .proof-stats article > strong {
+    font-size: 55px !important;
+  }
+  .ss-cinematic-story .proof-stats article > small {
+    font-size: 8px !important;
+    letter-spacing: .12em !important;
+  }
+  .ss-cinematic-story .proof-stats article > p {
+    font-size: 11px !important;
+  }
+}
