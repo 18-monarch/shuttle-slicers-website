@@ -6296,3 +6296,727 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
     padding: 9px 10px !important;
   }
 }
+
+
+/* =========================================================
+   MEDIA + CONTENT PLACEMENT — cohesive responsive pass
+   Photography, posters, video and captions each keep their
+   own correct sizing behaviour at every breakpoint.
+   ========================================================= */
+
+/* Cinematic film: never let an empty video element cover its poster. */
+.ss-cinematic-stage {
+  position: sticky !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+}
+.ss-cinematic-stage .ss-cinema-poster,
+.ss-cinematic-stage .ss-cinema-video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+}
+.ss-cinematic-stage .ss-cinema-poster {
+  z-index: 0 !important;
+  object-position: center 46% !important;
+  opacity: 1 !important;
+  transition: opacity .5s ease !important;
+}
+.ss-cinematic-stage .ss-cinema-video {
+  z-index: 1 !important;
+  object-position: 54% center !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: none !important;
+  transition: opacity .45s ease !important;
+}
+.ss-cinematic-stage .ss-cinema-video.is-ready {
+  opacity: .94 !important;
+  visibility: visible !important;
+}
+.ss-cinematic-stage.is-ready .ss-cinema-poster {
+  opacity: 0 !important;
+}
+.ss-cinematic-stage .ss-cinema-grade { z-index: 2 !important; }
+.ss-cinematic-stage .ss-cinema-vignette { z-index: 3 !important; }
+.ss-cinematic-stage .ss-cinema-light { z-index: 4 !important; }
+.ss-cinematic-stage .ss-cinema-grain { z-index: 5 !important; }
+.ss-cinematic-stage .ss-cinema-frame { z-index: 6 !important; }
+.ss-cinematic-stage .ss-cinema-watermark { z-index: 7 !important; }
+.ss-cinematic-stage .ss-cinema-progress { z-index: 8 !important; }
+
+/* Homepage hero: one predictable photo frame, with clear overlay safe-zones. */
+.ss-cinematic-story .home-hero.home-hero-editorial {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: center;
+  column-gap: clamp(30px, 4.2vw, 64px);
+}
+.ss-cinematic-story .home-hero-editorial .hero-copy,
+.ss-cinematic-story .home-hero-editorial .hero-community-visual,
+.ss-cinematic-story .hero-community-frame {
+  min-width: 0;
+}
+.ss-cinematic-story .home-hero-editorial .hero-community-visual {
+  width: 100% !important;
+  max-width: 660px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 1.18 / 1;
+  margin: 0 12px 12px 0 !important;
+  overflow: visible !important;
+}
+.ss-cinematic-story .hero-community-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1.18 / 1;
+  overflow: hidden;
+}
+.ss-cinematic-story .hero-community-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 46%;
+}
+.ss-cinematic-story .hero-photo-topline {
+  left: clamp(13px, 2vw, 22px);
+  right: clamp(13px, 2vw, 22px);
+  top: clamp(13px, 2vw, 21px);
+  align-items: flex-start;
+  gap: 8px 14px;
+  min-width: 0;
+}
+.ss-cinematic-story .hero-photo-topline span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ss-cinematic-story .hero-photo-caption {
+  left: clamp(12px, 2vw, 22px) !important;
+  right: auto !important;
+  bottom: clamp(12px, 2vw, 22px) !important;
+  width: min(310px, calc(100% - 24px)) !important;
+  max-width: calc(100% - 24px);
+  min-width: 0;
+  gap: 11px;
+}
+.ss-cinematic-story .hero-photo-caption > span { min-width: 0; }
+.ss-cinematic-story .hero-photo-inset {
+  top: clamp(22px, 3.6vw, 42px) !important;
+  right: -10px !important;
+  bottom: auto !important;
+  width: clamp(132px, 15vw, 184px) !important;
+  max-width: 34%;
+  padding: 6px 6px 8px;
+  overflow: hidden;
+  transform: rotate(1.5deg);
+}
+.ss-cinematic-story .hero-photo-inset img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 52%;
+}
+.ss-cinematic-story .hero-photo-inset span {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+/* Sports photography is photography — fill the tiles, not poster-style letterboxing. */
+.ss-cinematic-story .sports-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(205px, 245px));
+  gap: clamp(10px, 1.25vw, 16px);
+  align-items: stretch;
+}
+.ss-cinematic-story .sports-showcase-item {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ss-cinematic-story .sports-showcase-item > img,
+.ss-cinematic-story .sports-showcase-item > .sports-showcase-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  background: transparent !important;
+}
+.ss-cinematic-story .sports-showcase-badminton > img { object-position: 52% center !important; }
+.ss-cinematic-story .sports-showcase-tabletennis > img { object-position: center 54% !important; }
+.ss-cinematic-story .sports-showcase-chess > img { object-position: center 48% !important; }
+.ss-cinematic-story .sports-showcase-athletics > img { object-position: center 52% !important; }
+.ss-cinematic-story .sports-showcase-name {
+  right: 58px;
+  max-width: calc(100% - 88px);
+  min-width: 0;
+}
+.ss-cinematic-story .sports-showcase-name strong {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ss-cinematic-story .sports-showcase-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+/* Latest-event poster: keep the full official artwork visible beside its details. */
+.ss-cinematic-story .latest-event-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, .82fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 5.4vw, 76px);
+}
+.ss-cinematic-story .latest-event-art {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 500px;
+  aspect-ratio: .84 / 1;
+  display: grid;
+  place-items: center;
+  padding: clamp(13px, 2vw, 22px);
+  overflow: visible;
+}
+.ss-cinematic-story .latest-event-art > img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.ss-cinematic-story .latest-event-art-contain {
+  background: rgba(239, 230, 216, .9);
+}
+.ss-cinematic-story .latest-event-art-contain > img {
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 8px !important;
+  background: #fbf8f2 !important;
+}
+.ss-cinematic-story .latest-event-art::after { pointer-events: none; }
+.ss-cinematic-story .latest-event-art > span {
+  left: clamp(20px, 3vw, 30px);
+  bottom: clamp(20px, 3vw, 28px);
+  max-width: calc(100% - 40px);
+  line-height: 1.35;
+}
+.ss-cinematic-story .latest-event-copy,
+.ss-cinematic-story .latest-event-copy > * {
+  min-width: 0;
+}
+.ss-cinematic-story .latest-event-copy h2,
+.ss-cinematic-story .latest-event-copy p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ss-cinematic-story .latest-event-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+}
+.ss-cinematic-story .latest-event-facts > div { min-width: 0; }
+.ss-cinematic-story .latest-event-facts strong {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* Tournament/archive cards: align the artwork row and keep all copy inside the card. */
+.event-grid { align-items: stretch; }
+.event-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.event-card-image {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: clamp(190px, 18vw, 238px);
+  overflow: hidden;
+}
+.event-card-image > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.event-card-image-contain {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f1e9de, #e8ddcf);
+}
+.event-card-image-contain > img {
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: clamp(10px, 2vw, 18px) !important;
+  background: transparent !important;
+}
+.event-card-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.event-card-content h3,
+.event-card-content p,
+.event-card-location {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.event-card-content > p { flex: 0 0 auto; }
+.event-card .text-link { margin-top: auto; }
+.event-card-index,
+.event-card-status,
+.event-card-open,
+.event-card-image .image-tag {
+  z-index: 3;
+}
+.event-card-compact .event-card-image {
+  height: clamp(175px, 16vw, 215px);
+}
+.event-card-compact .event-card-content { min-width: 0; }
+
+/* Detail pages: keep the event summary and its poster/photo in separate columns. */
+.detail-hero {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.detail-hero-copy,
+.detail-hero-copy > * { min-width: 0; }
+.detail-hero-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 520px;
+  aspect-ratio: 1.18 / 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.detail-hero-image > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.detail-hero-image-contain {
+  padding: 0 !important;
+  background: #eee5da;
+}
+.detail-hero-image-contain > img {
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 10px !important;
+  background: #f8f3ec !important;
+}
+.detail-hero h1,
+.detail-hero-copy > p,
+.detail-location span { overflow-wrap: anywhere; }
+
+/* Community photos: the image must fit the figure's grid row, never exceed it. */
+.ss-cinematic-story .community-media-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  grid-template-rows: minmax(220px, 250px) minmax(220px, 250px);
+  gap: clamp(12px, 1.35vw, 18px) clamp(14px, 1.8vw, 22px);
+  align-items: stretch;
+}
+.ss-cinematic-story .community-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+.ss-cinematic-story .community-photo-main {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  min-height: 0 !important;
+}
+.ss-cinematic-story .community-media-grid > .community-photo:not(.community-photo-main) {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0 !important;
+}
+.ss-cinematic-story .community-photo > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  object-fit: cover;
+  object-position: center;
+}
+.ss-cinematic-story .community-photo-main > img { object-position: center 46%; }
+.ss-cinematic-story .community-photo figcaption {
+  z-index: 2;
+  min-width: 0;
+  padding: 44px 18px 17px;
+}
+.ss-cinematic-story .community-photo figcaption strong {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ss-cinematic-story .community-media-note {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+}
+.ss-cinematic-story .community-media-note h3,
+.ss-cinematic-story .community-media-note p { overflow-wrap: anywhere; }
+
+/* About imagery: consistent frame dimensions for both landscape and portrait sources. */
+.about-feature {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 5.6vw, 76px);
+}
+.about-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.16 / 1;
+  overflow: visible;
+}
+.about-image > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 48%;
+}
+.about-image-caption {
+  z-index: 2;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+/* Results artwork is a complete scoreboard, not a cropped photograph. */
+.result-snapshot-card {
+  grid-template-columns: minmax(0, 1.05fr) minmax(270px, .8fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 48px);
+}
+.result-snapshot-copy,
+.result-snapshot-copy > * { min-width: 0; }
+.result-snapshot-copy h3,
+.result-snapshot-copy p,
+.result-podium strong { overflow-wrap: anywhere; }
+.result-snapshot-image {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.32 / 1;
+  overflow: hidden;
+  padding: clamp(10px, 1.7vw, 16px);
+  background: #f4ede3;
+}
+.result-snapshot-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* Stable content widths prevent captions, facts and buttons escaping their columns. */
+.latest-event-copy,
+.event-card-content,
+.detail-main,
+.detail-sidebar,
+.about-copy,
+.result-snapshot-copy,
+.community-media-note,
+.feature-event-copy {
+  min-width: 0;
+}
+.latest-event-copy > p,
+.about-copy p,
+.result-snapshot-copy > p,
+.community-media-note p,
+.feature-event-copy > p {
+  overflow-wrap: anywhere;
+}
+.feature-event-image {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.feature-event-image > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.feature-event-image-contain > img {
+  object-fit: contain !important;
+  padding: 14px !important;
+}
+
+/* Tablet: reduce columns before any text or imagery becomes cramped. */
+@media (max-width: 900px) {
+  .ss-cinematic-story .home-hero.home-hero-editorial {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 30px;
+  }
+  .ss-cinematic-story .home-hero-editorial .hero-copy {
+    max-width: 760px;
+  }
+  .ss-cinematic-story .home-hero-editorial .hero-community-visual {
+    width: min(100%, 720px) !important;
+    max-width: 720px !important;
+    aspect-ratio: 1.3 / 1;
+    margin-inline: auto !important;
+  }
+  .ss-cinematic-story .sports-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(260px, 320px) repeat(2, minmax(190px, 230px));
+  }
+  .ss-cinematic-story .sports-showcase-badminton {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .ss-cinematic-story .sports-showcase-tabletennis {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .ss-cinematic-story .sports-showcase-chess {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .ss-cinematic-story .sports-showcase-athletics {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .ss-cinematic-story .latest-event-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .ss-cinematic-story .latest-event-art {
+    width: min(100%, 540px);
+    max-height: 440px;
+    aspect-ratio: 1.05 / 1;
+    margin-inline: auto;
+  }
+  .detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .detail-hero-image {
+    width: min(100%, 720px);
+    max-height: 440px;
+    aspect-ratio: 1.35 / 1;
+    margin-inline: auto;
+  }
+  .about-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .about-image {
+    width: min(100%, 720px);
+    aspect-ratio: 1.42 / 1;
+  }
+  .result-snapshot-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .result-snapshot-image {
+    width: min(100%, 700px);
+    aspect-ratio: 1.38 / 1;
+  }
+}
+
+/* Mobile: no overlapping photo labels, one clear content sequence, even card rhythm. */
+@media (max-width: 620px) {
+  .ss-cinematic-stage {
+    min-height: min(560px, 100svh) !important;
+  }
+  .ss-cinematic-stage .ss-cinema-video {
+    object-position: 58% center !important;
+  }
+  .ss-cinematic-story .home-hero-editorial .hero-community-visual {
+    width: calc(100% - 10px) !important;
+    aspect-ratio: 1.08 / 1;
+    margin: 0 10px 12px 0 !important;
+  }
+  .ss-cinematic-story .hero-community-frame { aspect-ratio: 1.08 / 1; }
+  .ss-cinematic-story .hero-photo-inset {
+    top: 34px !important;
+    right: -8px !important;
+    width: 126px !important;
+    max-width: 38%;
+    padding: 5px 5px 7px;
+  }
+  .ss-cinematic-story .hero-photo-inset img { aspect-ratio: 16 / 10; height: auto !important; }
+  .ss-cinematic-story .hero-photo-caption {
+    left: 10px !important;
+    bottom: 10px !important;
+    width: min(238px, calc(100% - 20px)) !important;
+    padding: 9px 10px !important;
+    gap: 8px;
+  }
+  .ss-cinematic-story .hero-photo-caption img { width: 36px; height: 36px; }
+  .ss-cinematic-story .hero-photo-caption strong { font-size: 16px; }
+  .ss-cinematic-story .hero-photo-topline {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    font-size: 6px;
+    max-width: calc(100% - 120px);
+  }
+  .ss-cinematic-story .sports-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(175px, 48vw));
+    gap: 9px;
+  }
+  .ss-cinematic-story .sports-showcase-badminton,
+  .ss-cinematic-story .sports-showcase-tabletennis,
+  .ss-cinematic-story .sports-showcase-chess,
+  .ss-cinematic-story .sports-showcase-athletics {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  .ss-cinematic-story .sports-showcase-name {
+    left: 12px;
+    right: 42px;
+    bottom: 12px;
+    max-width: calc(100% - 54px);
+  }
+  .ss-cinematic-story .sports-showcase-name small { font-size: 6px; }
+  .ss-cinematic-story .sports-showcase-name strong { font-size: clamp(18px, 5vw, 24px); }
+  .ss-cinematic-story .sports-showcase-number { top: 10px; left: 12px; }
+  .ss-cinematic-story .sports-showcase-arrow {
+    right: 10px;
+    bottom: 10px;
+    width: 27px;
+    height: 27px;
+  }
+  .ss-cinematic-story .latest-event-art {
+    width: 100%;
+    max-height: 380px;
+    aspect-ratio: .94 / 1;
+    padding: 12px;
+  }
+  .ss-cinematic-story .latest-event-art-contain > img { padding: 5px !important; }
+  .ss-cinematic-story .latest-event-copy h2 { font-size: clamp(34px, 10vw, 43px) !important; }
+  .ss-cinematic-story .latest-event-facts { grid-template-columns: minmax(0, 1fr); }
+  .event-card-image { height: 205px; }
+  .event-card-compact .event-card-image { height: 185px; }
+  .event-card-content { padding: 18px 16px 19px !important; }
+  .detail-hero { padding-top: 34px; padding-bottom: 40px; }
+  .detail-hero-image {
+    width: 100%;
+    aspect-ratio: 1.12 / 1;
+    max-height: 360px;
+  }
+  .detail-hero-image-contain > img {
+    inset: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    padding: 6px !important;
+  }
+  .community-media .community-media-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .community-media .community-photo-main,
+  .community-media .community-media-grid > .community-photo:not(.community-photo-main),
+  .community-media .community-media-note {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .community-media .community-photo-main { aspect-ratio: 1.18 / 1; }
+  .community-media .community-media-grid > .community-photo:not(.community-photo-main) {
+    aspect-ratio: 1.45 / 1;
+  }
+  .community-media .community-media-note {
+    height: auto;
+    min-height: 0;
+    padding: 22px 20px;
+  }
+  .about-image { width: 100%; aspect-ratio: 1.18 / 1; }
+  .result-snapshot-image { aspect-ratio: 1.12 / 1; }
+  .result-podium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .result-podium > div { padding: 10px 8px; }
+}
+@media (max-width: 380px) {
+  .ss-cinematic-story .hero-photo-inset { width: 112px !important; }
+  .ss-cinematic-story .hero-photo-caption { width: min(218px, calc(100% - 20px)) !important; }
+  .ss-cinematic-story .sports-showcase-grid { grid-template-rows: repeat(2, minmax(165px, 48vw)); }
+  .ss-cinematic-story .sports-showcase-name strong { font-size: 18px; }
+  .event-card-image { height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-cinematic-stage .ss-cinema-video,
+  .ss-cinematic-stage .ss-cinema-video.is-ready,
+  .ss-cinematic-story .hero-community-photo,
+  .ss-cinematic-story .sports-showcase-item img,
+  .ss-cinematic-story .community-photo img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
