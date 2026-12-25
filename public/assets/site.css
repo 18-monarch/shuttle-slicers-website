@@ -4293,3 +4293,112 @@ summary:focus-visible {
 .ss-cinematic-story .feature-event-card:hover {
   box-shadow: 0 16px 38px rgba(24, 55, 42, .13) !important;
 }
+
+
+/* Court Green theme — stronger cinematic transparency.
+   The full-width editorial panels let the sports film show through;
+   cards, text and controls remain opaque for comfortable reading. */
+.ss-cinematic-story .hero-identity-strip {
+  background: rgba(255, 254, 252, .78) !important;
+  border-color: rgba(197, 211, 199, .62) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(118%);
+  backdrop-filter: blur(22px) saturate(118%);
+}
+.ss-cinematic-story .sports-showcase-section {
+  background: rgba(255, 254, 252, .68) !important;
+  border-color: rgba(197, 211, 199, .58) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(116%);
+  backdrop-filter: blur(19px) saturate(116%);
+}
+.ss-cinematic-story .latest-event-section {
+  background: rgba(232, 240, 233, .70) !important;
+  border-color: rgba(197, 211, 199, .58) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(116%);
+  backdrop-filter: blur(19px) saturate(116%);
+}
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar {
+  background: rgba(255, 254, 252, .72) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(116%);
+  backdrop-filter: blur(19px) saturate(116%);
+}
+.ss-cinematic-story .player-groups-section {
+  background: rgba(232, 240, 233, .68) !important;
+  border-color: rgba(197, 211, 199, .58) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(116%);
+  backdrop-filter: blur(19px) saturate(116%);
+}
+.ss-cinematic-story .community-media {
+  background: rgba(255, 254, 252, .66) !important;
+  border-color: rgba(197, 211, 199, .56) !important;
+  -webkit-backdrop-filter: blur(21px) saturate(118%);
+  backdrop-filter: blur(21px) saturate(118%);
+}
+.ss-cinematic-story .community-media-note {
+  background: rgba(232, 240, 233, .80) !important;
+  border-color: rgba(197, 211, 199, .72) !important;
+  -webkit-backdrop-filter: blur(17px) saturate(114%);
+  backdrop-filter: blur(17px) saturate(114%);
+}
+.ss-cinematic-story .proof-of-work-section {
+  background: rgba(232, 240, 233, .69) !important;
+  border-color: rgba(197, 211, 199, .58) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(116%);
+  backdrop-filter: blur(19px) saturate(116%);
+}
+.ss-cinematic-story .home-archive {
+  background: rgba(255, 254, 252, .66) !important;
+  -webkit-backdrop-filter: blur(21px) saturate(118%);
+  backdrop-filter: blur(21px) saturate(118%);
+}
+.ss-cinematic-story .results-banner {
+  background: rgba(232, 240, 233, .68) !important;
+  -webkit-backdrop-filter: blur(19px) saturate(116%);
+  backdrop-filter: blur(19px) saturate(116%);
+}
+
+/* Keep inner information cards readable above the more transparent panels. */
+.ss-cinematic-story .event-card,
+.ss-cinematic-story .feature-event-card,
+.ss-cinematic-story .player-group-stats article,
+.ss-cinematic-story .proof-stats article {
+  background: rgba(255, 254, 252, .96) !important;
+  border-color: rgba(197, 211, 199, .82) !important;
+}
+
+/* Phone screens get a touch more surface opacity for small text legibility. */
+@media (max-width: 620px) {
+  .ss-cinematic-story .hero-identity-strip { background: rgba(255,254,252,.84) !important; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .home-archive { background: rgba(255,254,252,.77) !important; }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .results-banner { background: rgba(232,240,233,.79) !important; }
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar { background: rgba(255,254,252,.81) !important; }
+  .ss-cinematic-story .community-media-note { background: rgba(232,240,233,.87) !important; }
+}
+
+/* Respect reduced-transparency preferences. */
+@media (prefers-reduced-transparency: reduce) {
+  .ss-cinematic-story .hero-identity-strip,
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .community-media-note,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: #f6f8f3 !important;
+  }
+}
