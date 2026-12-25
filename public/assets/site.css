@@ -3644,77 +3644,114 @@ body:has(.ss-cinematic-story) .mobile-menu[open] .mobile-cta { background: #f5ee
 }
 
 
-/* SHUTTLE SLICERS — refined light brand palette
-   Porcelain · graphite · deep burgundy · antique brass.
-   Colour-only layer: existing layout, type scale, spacing and interactions stay intact. */
+/* SHUTTLE SLICERS — Court Green theme
+   Fresh light surfaces, confident court green and a restrained shuttle-lime accent.
+   The official logo artwork, layouts, content and video treatment remain unchanged. */
 :root {
   color-scheme: light;
-  --paper: #f8f7f3;
-  --paper-deep: #f0ebe3;
+
+  --paper: #f6f8f3;
+  --paper-deep: #e8efe8;
   --surface: #fffefc;
-  --ink: #252a2e;
-  --muted: #626b70;
-  --muted-2: #879096;
-  --line: #e5e1d9;
-  --line-strong: #d5cbbd;
-  --gold: #b99056;
-  --gold-dark: #806038;
-  --gold-soft: #f3ebdd;
-  --sage: #eef1ec;
-  --sage-deep: #52675a;
-  --brand-red: #923e48;
-  --brand-coral: #c66c64;
-  --brand-gold: #bb955b;
-  --ss-paper: #f8f7f3;
-  --ss-ink: #252a2e;
-  --ss-muted: #626b70;
-  --ss-rule: #e5e1d9;
-  --ss-red: #923e48;
-  --ss-gold: #906a3d;
-  --ss-warm: #f0ebe3;
-  --ss-night: #f8f7f3;
-  --ss-film-red: #923e48;
-  --ss-film-gold: #bb955b;
-  --shadow: 0 18px 48px rgba(39, 34, 29, .075);
+  --ink: #202b25;
+  --muted: #627168;
+  --muted-2: #849188;
+  --line: #dce5dc;
+  --line-strong: #c5d3c7;
+
+  --gold: #a6a15f;
+  --gold-dark: #687a43;
+  --gold-soft: #eff3d8;
+  --sage: #e8f0e9;
+  --sage-deep: #375c4a;
+
+  /* Legacy token names retained so existing components inherit the new theme. */
+  --brand-red: #1d5b46;
+  --brand-coral: #c8dc62;
+  --brand-gold: #a6a15f;
+  --ss-paper: #f6f8f3;
+  --ss-ink: #202b25;
+  --ss-muted: #627168;
+  --ss-rule: #dce5dc;
+  --ss-red: #1d5b46;
+  --ss-gold: #687a43;
+  --ss-warm: #e8efe8;
+  --ss-night: #f6f8f3;
+  --ss-film-red: #1d5b46;
+  --ss-film-gold: #c8dc62;
+
+  --ss-radius-card: 9px;
+  --ss-radius-photo: 11px;
+  --ss-shadow-card: 0 8px 26px rgba(24, 55, 42, .065);
+  --ss-shadow-hover: 0 15px 36px rgba(24, 55, 42, .12);
+  --shadow: 0 18px 48px rgba(24, 55, 42, .075);
 }
 
 html, body {
+  color-scheme: light;
   background: var(--paper) !important;
   color: var(--ink) !important;
 }
-::selection { background: #e8d7c4; color: #252a2e; }
-a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline-color: var(--brand-red) !important;
-  box-shadow: 0 0 0 4px rgba(146, 62, 72, .12);
+::selection { background: #dce9b0; color: #202b25; }
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--brand-red) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px rgba(29, 91, 70, .13);
+  border-radius: 3px;
 }
 
-/* Navigation: crisp warm-white surface, graphite links and a burgundy action. */
+/* Light navigation with strong court-green calls to action. */
 .topline {
-  background: #f0ebe3 !important;
-  color: #716b63 !important;
+  background: #e8efe8 !important;
+  color: #63766a !important;
 }
-.site-header {
+.topline-inner i { color: var(--gold-dark) !important; }
+.site-header,
+.site-header.is-scrolled,
+body:has(.ss-cinematic-story) > .site-header {
   background: rgba(255, 254, 252, .97) !important;
-  border-bottom-color: rgba(213, 203, 189, .72) !important;
+  border-bottom: 1px solid rgba(197, 211, 199, .78) !important;
+  box-shadow: 0 5px 22px rgba(24, 55, 42, .045) !important;
 }
-.site-header.is-scrolled {
-  background: rgba(255, 254, 252, .98) !important;
-  border-bottom-color: #e1d9ce !important;
-  box-shadow: 0 8px 26px rgba(39, 34, 29, .055) !important;
-}
-.brand-copy strong, .brand-footer .brand-copy strong {
+.brand-copy strong,
+.brand-footer .brand-copy strong,
+body:has(.ss-cinematic-story) .brand-copy strong {
   color: var(--brand-red) !important;
 }
-.brand-copy small, .brand-footer .brand-copy small { color: var(--muted-2) !important; }
-.nav-link { color: #4c555a !important; }
-.nav-link:hover, .nav-link.is-active { color: var(--brand-red) !important; }
-.nav-link::after { background: var(--gold) !important; }
-.header-cta, .mobile-cta {
-  background: var(--brand-red) !important;
-  color: #fff !important;
-  border-color: var(--brand-red) !important;
+.brand-copy small,
+.brand-footer .brand-copy small { color: var(--muted-2) !important; }
+.nav-link,
+body:has(.ss-cinematic-story) .nav-link { color: #46564d !important; }
+.nav-link:hover,
+.nav-link.is-active,
+body:has(.ss-cinematic-story) .nav-link:hover,
+body:has(.ss-cinematic-story) .nav-link.is-active {
+  color: var(--brand-red) !important;
 }
-.header-cta:hover, .mobile-cta:hover { background: #78323b !important; }
+.nav-link::after,
+body:has(.ss-cinematic-story) .nav-link::after { background: var(--brand-coral) !important; }
+
+.header-cta,
+.mobile-cta,
+.button-primary,
+body:has(.ss-cinematic-story) .header-cta,
+.ss-cinematic-story .results-banner .button {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+  color: #fff !important;
+  box-shadow: 0 5px 14px rgba(29, 91, 70, .14);
+}
+.header-cta:hover,
+.mobile-cta:hover,
+.button-primary:hover,
+body:has(.ss-cinematic-story) .header-cta:hover {
+  background: #164835 !important;
+  border-color: #164835 !important;
+  box-shadow: 0 8px 20px rgba(29, 91, 70, .2);
+}
 .mobile-menu summary {
   background: var(--surface) !important;
   border-color: var(--line-strong) !important;
@@ -3723,173 +3760,228 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .mobile-menu[open] nav {
   background: rgba(255, 254, 252, .98) !important;
   border-color: var(--line) !important;
-  box-shadow: 0 18px 44px rgba(39, 34, 29, .13) !important;
+  box-shadow: 0 18px 44px rgba(24, 55, 42, .13) !important;
 }
 .mobile-menu[open] .nav-link { color: var(--ink) !important; }
-.mobile-menu[open] .nav-link:hover { color: var(--brand-red) !important; background: var(--paper-deep) !important; }
+.mobile-menu[open] .nav-link:hover {
+  color: var(--brand-red) !important;
+  background: var(--paper-deep) !important;
+}
 
-/* Shared hierarchy and actions. */
-.eyebrow, .section-heading-kicker { color: var(--gold-dark) !important; }
-.eyebrow-dot { background: var(--gold) !important; box-shadow: 0 0 0 4px var(--gold-soft) !important; }
+/* Typography, section markers and links. */
+.eyebrow,
+.section-heading-kicker,
+.page-intro .eyebrow { color: var(--gold-dark) !important; }
+.eyebrow-dot,
+.hero-kicker-dot {
+  background: var(--brand-coral) !important;
+  box-shadow: 0 0 0 4px rgba(200, 220, 98, .22) !important;
+}
 h1 em, h2 em, h3 em,
 .page-intro h1 em, .detail-hero h1 em,
-.section-heading h2 em, .editorial-section-heading h2 em {
+.section-heading h2 em, .section-heading-kicker i,
+.editorial-section-heading h2 em,
+.footer-invitation-copy h2 em {
   color: var(--brand-red) !important;
 }
-.button-primary, .header-cta, .mobile-cta {
-  background: var(--brand-red) !important;
-  color: #fff !important;
+.home-hero-editorial .hero-copy h1 em,
+body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 em {
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
 }
-.button-primary:hover { background: #78323b !important; }
+.hero-kicker-dot,
+.hero-copy-footer-mark,
+.hero-proofline-mark { background: var(--brand-coral) !important; }
+.hero-proofline-mark { color: var(--ink) !important; }
+.text-link,
+.back-link:hover,
+.button-quiet:hover { color: var(--gold-dark) !important; }
+.text-link:hover { color: var(--brand-red) !important; }
 .button-outline {
   color: var(--ink) !important;
-  border-color: #c9bba9 !important;
-  background: rgba(255, 254, 252, .42);
+  border-color: var(--line-strong) !important;
+  background: rgba(255, 254, 252, .58) !important;
 }
-.button-outline:hover { border-color: var(--gold) !important; background: var(--gold-soft) !important; }
+.button-outline:hover {
+  color: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+  background: var(--sage) !important;
+}
 .button-light { color: var(--ink) !important; background: var(--surface) !important; }
-.button-light:hover { background: var(--gold-soft) !important; }
-.button-quiet:hover, .text-link, .back-link:hover { color: var(--gold-dark) !important; }
-.text-link:hover { color: var(--brand-red) !important; }
+.button-light:hover { background: var(--sage) !important; }
 .reading-progress span { background: var(--brand-red) !important; }
 
-/* Cards, event metadata, status chips and secondary surfaces. */
-.feature-event-section, .result-panel, .about-cta, .contact-aside,
-.about-principles, .proof-of-work-section {
-  background-color: var(--paper-deep);
+/* Editorial cards and event states use soft sage rather than red/gold blocks. */
+.feature-event-section,
+.result-panel,
+.about-cta,
+.contact-aside,
+.about-principles,
+.archive-note,
+.sidebar-contact {
+  background: var(--paper-deep) !important;
 }
-.feature-event-card, .event-card, .sidebar-card, .results-empty,
-.about-proof-grid article, .proof-stats article {
+.feature-event-card,
+.event-card,
+.sidebar-card,
+.results-empty,
+.about-proof-grid article,
+.proof-stats article {
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--line) !important;
+  box-shadow: var(--ss-shadow-card);
 }
-.feature-event-image, .event-card-image, .detail-hero-image, .about-image {
-  background-color: var(--paper-deep);
-}
-.feature-image-label, .image-tag {
-  background: rgba(255,254,252,.94);
+.feature-event-image,
+.event-card-image,
+.detail-hero-image,
+.about-image { background-color: var(--paper-deep); }
+.feature-image-label,
+.image-tag {
+  background: rgba(255, 254, 252, .95);
   color: var(--gold-dark);
 }
-.event-card-content h3 a:hover, .footer-column a:hover,
+.event-card-content h3 a:hover,
+.footer-column a:hover,
 .contact-links > a:hover strong { color: var(--brand-red) !important; }
-.event-card-location, .detail-location { color: var(--muted) !important; }
-.event-card-location .icon, .detail-location .icon,
+.event-card-location,
+.detail-location { color: var(--muted) !important; }
+.event-card-location .icon,
+.detail-location .icon,
 .feature-event-facts span .icon { color: var(--gold-dark) !important; }
-.status-upcoming, .result-state {
-  background: #f3ebdd !important;
-  color: #75562e !important;
+
+.status-upcoming,
+.result-state,
+.sport-tag,
+.result-icon {
+  background: var(--gold-soft) !important;
+  color: #506331 !important;
 }
 .status-past {
-  background: #edf0ed !important;
-  color: #59665e !important;
+  background: #edf1ed !important;
+  color: #5b6a60 !important;
 }
-.sport-tag, .result-icon {
-  background: var(--gold-soft) !important;
-  color: var(--gold-dark) !important;
-}
-.note-card, .results-intro-note { background: var(--sage) !important; }
-.note-mark, .principle-grid article > span { color: var(--sage-deep) !important; }
-.result-podium > div { background: #f1eee7 !important; }
-.result-podium b, .proof-stats article > strong,
+.note-card,
+.results-intro-note { background: var(--sage) !important; }
+.note-mark,
+.principle-grid article > span { color: var(--sage-deep) !important; }
+.result-podium > div { background: #edf1ea !important; }
+.result-podium b,
+.proof-stats article > strong,
 .about-proof-grid article > strong { color: var(--brand-red) !important; }
-
-/* Detail, archive, About and contact pages share the same neutral balance. */
-.archive-note, .sidebar-contact, .about-principles, .about-cta,
-.contact-aside, .result-panel { background: var(--paper-deep) !important; }
-.sidebar-card, .results-empty, .about-proof-grid article { border-color: var(--line) !important; }
-.category-list li, .fee-list > div { border-color: var(--line) !important; color: var(--ink); }
+.proof-stats article > strong span,
+.proof-stats article > small,
+.result-podium span { color: var(--gold-dark) !important; }
+.category-list li,
+.fee-list > div,
+.contact-links,
+.contact-links > a,
+.detail-content,
+.detail-intro,
+.detail-block,
 .principle-grid article { border-color: var(--line-strong) !important; }
-.sports-tags span { background: var(--surface) !important; border-color: var(--line) !important; color: #4c555a !important; }
-.contact-links, .contact-links > a, .detail-content, .detail-intro, .detail-block { border-color: var(--line-strong) !important; }
+.sports-tags span {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: #46564d !important;
+}
 .personal-credit-section {
-  background: #f0ebe3 !important;
-  border-color: #e0d6c9 !important;
+  background: var(--paper-deep) !important;
+  border-color: var(--line) !important;
 }
 .personal-credit-mark {
   color: var(--brand-red) !important;
-  border-color: #d7c5aa !important;
-  box-shadow: inset 0 0 0 7px #eee4d6 !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: inset 0 0 0 7px #e0e9df !important;
 }
 .personal-credit-role { color: var(--brand-red) !important; }
 .credential-pills span {
   background: var(--surface) !important;
-  border-color: #ded3c5 !important;
-  color: #5d5851 !important;
+  border-color: var(--line) !important;
+  color: #526157 !important;
 }
 
-/* Footer remains light, with enough tonal separation from the page. */
+/* Footer remains light, separated by a soft court-sage surface. */
 .site-footer {
-  background: #eee9e0 !important;
-  border-top: 1px solid #ddd5c9 !important;
+  background: #e8efe8 !important;
+  border-top: 1px solid #d5e0d6 !important;
 }
-.footer-brand-block p, .footer-column a { color: #59636a !important; }
-.footer-label, .footer-bottom { color: #7c817f !important; }
-.footer-bottom { border-color: #d9d1c5 !important; }
+.footer-brand-block p,
+.footer-column a { color: #53645a !important; }
+.footer-label,
+.footer-bottom { color: #78867d !important; }
+.footer-bottom { border-color: #d5e0d6 !important; }
 .footer-bottom a { color: var(--brand-red) !important; }
 
-/* Homepage keeps its translucent white surfaces; only the palette is harmonised. */
-body:has(.ss-cinematic-story) > .site-header {
-  background: rgba(255,254,252,.97) !important;
-  border-bottom-color: rgba(213,203,189,.72) !important;
-}
-body:has(.ss-cinematic-story) .nav-link { color: #4c555a !important; }
-body:has(.ss-cinematic-story) .nav-link:hover,
-body:has(.ss-cinematic-story) .nav-link.is-active { color: var(--brand-red) !important; }
-body:has(.ss-cinematic-story) .nav-link::after { background: var(--gold) !important; }
-body:has(.ss-cinematic-story) .header-cta {
-  background: var(--brand-red) !important;
-  border-color: var(--brand-red) !important;
-}
-body:has(.ss-cinematic-story) .header-cta:hover { background: #78323b !important; }
-body:has(.ss-cinematic-story) .mobile-menu[open] nav {
-  background: rgba(255,254,252,.98) !important;
-  border-color: var(--line) !important;
+/* Homepage: translucent white/sage panels over the sports film, never a dark UI. */
+body:has(.ss-cinematic-story) {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
 }
 .ss-cinematic-story .hero-kicker,
 .ss-cinematic-story .hero-copy-footer,
 .ss-cinematic-story .editorial-section-heading > p,
 .ss-cinematic-story .community-media .section-heading p,
-.ss-cinematic-story .proof-heading p { color: var(--muted) !important; }
-.ss-cinematic-story .home-hero-editorial .hero-copy h1 { color: var(--ink) !important; }
-.ss-cinematic-story .home-hero-editorial .hero-copy h1 em,
+.ss-cinematic-story .proof-heading p,
+.ss-cinematic-story .player-groups-copy > p {
+  color: var(--muted) !important;
+}
+.ss-cinematic-story .home-hero-editorial .hero-copy h1,
+.ss-cinematic-story .editorial-section-heading h2,
+.ss-cinematic-story .community-media .section-heading h2,
+.ss-cinematic-story .proof-heading h2,
+.ss-cinematic-story .player-groups-copy h2,
+.ss-cinematic-story .results-banner h2 {
+  color: var(--ink) !important;
+}
 .ss-cinematic-story .editorial-section-heading h2 em,
 .ss-cinematic-story .community-media .section-heading h2 em,
-.ss-cinematic-story .player-groups-copy h2 em,
 .ss-cinematic-story .proof-heading h2 em,
-.ss-cinematic-story .results-banner h2 em { color: var(--brand-red) !important; }
+.ss-cinematic-story .player-groups-copy h2 em,
+.ss-cinematic-story .results-banner h2 em,
+.ss-cinematic-story .latest-event-copy h2 em {
+  color: var(--brand-red) !important;
+}
 .ss-cinematic-story .hero-identity-strip {
-  border-color: rgba(213,203,189,.88) !important;
-  background: rgba(255,254,252,.92) !important;
+  border-color: rgba(197, 211, 199, .88) !important;
+  background: rgba(255, 254, 252, .92) !important;
 }
 .ss-cinematic-story .hero-identity-intro strong,
 .ss-cinematic-story .hero-identity-item strong { color: var(--ink) !important; }
 .ss-cinematic-story .hero-identity-item small { color: var(--muted) !important; }
 .ss-cinematic-story .hero-identity-item { border-color: var(--line) !important; }
 .ss-cinematic-story .sports-showcase-section {
-  background: rgba(255,254,252,.87) !important;
-  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  background: rgba(255, 254, 252, .87) !important;
+  border-color: rgba(197, 211, 199, .82) !important;
 }
-.ss-cinematic-story .latest-event-section { background: rgba(240,235,227,.88) !important; }
+.ss-cinematic-story .latest-event-section {
+  color: var(--ink) !important;
+  background: rgba(232, 240, 233, .89) !important;
+}
 .ss-cinematic-story .public-notice-section,
 .ss-cinematic-story .feature-event-section,
-.ss-cinematic-story .home-calendar { background: rgba(255,254,252,.89) !important; }
+.ss-cinematic-story .home-calendar {
+  color: var(--ink) !important;
+  background: rgba(255, 254, 252, .89) !important;
+}
 .ss-cinematic-story .player-groups-section {
-  background: rgba(240,235,227,.87) !important;
-  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  background: rgba(232, 240, 233, .87) !important;
+  border-color: rgba(197, 211, 199, .82) !important;
 }
 .ss-cinematic-story .player-group-stats article {
-  background: rgba(255,254,252,.94) !important;
+  background: rgba(255, 254, 252, .95) !important;
   border-color: var(--line) !important;
 }
 .ss-cinematic-story .player-group-stats article strong { color: var(--brand-red) !important; }
-.ss-cinematic-story .player-group-stats article span,
-.ss-cinematic-story .player-groups-copy > p { color: var(--muted) !important; }
+.ss-cinematic-story .player-group-stats article span { color: var(--muted) !important; }
 .ss-cinematic-story .community-media {
-  background: rgba(255,254,252,.86) !important;
-  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  background: rgba(255, 254, 252, .86) !important;
+  border-color: rgba(197, 211, 199, .8) !important;
 }
 .ss-cinematic-story .community-media-note {
-  background: rgba(240,235,227,.91) !important;
+  background: rgba(232, 240, 233, .92) !important;
   border-color: var(--line) !important;
 }
 .ss-cinematic-story .community-media-note h3 { color: var(--ink) !important; }
@@ -3898,47 +3990,50 @@ body:has(.ss-cinematic-story) .mobile-menu[open] nav {
 .ss-cinematic-story .sports-showcase-footer .text-link,
 .ss-cinematic-story .proof-links a { color: var(--gold-dark) !important; }
 .ss-cinematic-story .proof-of-work-section {
-  background: rgba(240,235,227,.88) !important;
-  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  background: rgba(232, 240, 233, .88) !important;
+  border-color: rgba(197, 211, 199, .82) !important;
 }
 .ss-cinematic-story .proof-stats article {
-  background: rgba(255,254,252,.94) !important;
+  background: rgba(255, 254, 252, .95) !important;
   border-color: var(--line) !important;
 }
 .ss-cinematic-story .proof-heading h2,
 .ss-cinematic-story .proof-stats article > strong,
 .ss-cinematic-story .proof-footnote b { color: var(--ink) !important; }
-.ss-cinematic-story .proof-stats article > strong span { color: var(--gold-dark) !important; }
+.ss-cinematic-story .proof-stats article > strong span,
 .ss-cinematic-story .proof-stats article > small { color: var(--gold-dark) !important; }
 .ss-cinematic-story .proof-stats article > p,
 .ss-cinematic-story .proof-footnote span { color: var(--muted) !important; }
 .ss-cinematic-story .proof-footnote,
 .ss-cinematic-story .proof-stats,
 .ss-cinematic-story .proof-stats article { border-color: var(--line-strong) !important; }
-.ss-cinematic-story .home-archive { background: rgba(255,254,252,.87) !important; }
-.ss-cinematic-story .results-banner { background: rgba(240,235,227,.86) !important; }
+.ss-cinematic-story .home-archive {
+  background: rgba(255, 254, 252, .87) !important;
+}
+.ss-cinematic-story .results-banner {
+  background: rgba(232, 240, 233, .87) !important;
+}
 .ss-cinematic-story .results-banner h2,
 .ss-cinematic-story .results-banner p { color: var(--ink) !important; }
-.ss-cinematic-story .results-banner .button {
-  background: var(--brand-red) !important;
-  color: #fff !important;
-}
 .ss-cinematic-story .community-photo figcaption,
 .ss-cinematic-story .sports-showcase-item .sports-showcase-name { color: #fff !important; }
 
+/* Small-screen surfaces are fractionally more opaque to protect readability. */
 @media (max-width: 620px) {
-  .ss-cinematic-story .sports-showcase-section { background: rgba(255,254,252,.92) !important; }
-  .ss-cinematic-story .latest-event-section { background: rgba(240,235,227,.93) !important; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .home-archive { background: rgba(255, 254, 252, .92) !important; }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .results-banner { background: rgba(232, 240, 233, .93) !important; }
   .ss-cinematic-story .public-notice-section,
   .ss-cinematic-story .feature-event-section,
-  .ss-cinematic-story .home-calendar { background: rgba(255,254,252,.94) !important; }
-  .ss-cinematic-story .player-groups-section { background: rgba(240,235,227,.93) !important; }
-  .ss-cinematic-story .community-media { background: rgba(255,254,252,.92) !important; }
-  .ss-cinematic-story .proof-of-work-section { background: rgba(240,235,227,.93) !important; }
-  .ss-cinematic-story .home-archive { background: rgba(255,254,252,.93) !important; }
-  .ss-cinematic-story .results-banner { background: rgba(240,235,227,.93) !important; }
+  .ss-cinematic-story .home-calendar { background: rgba(255, 254, 252, .94) !important; }
 }
 
+/* Motion and transparency preferences remain respected. */
 @media (prefers-reduced-transparency: reduce) {
   .ss-cinematic-story .sports-showcase-section,
   .ss-cinematic-story .latest-event-section,
@@ -3957,62 +4052,13 @@ body:has(.ss-cinematic-story) .mobile-menu[open] nav {
 }
 
 
-/* Final cascade alignment: ensure homepage-specific legacy rules use the unified palette. */
-body:has(.ss-cinematic-story) {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-}
-body:has(.ss-cinematic-story) > .site-header {
-  background: rgba(255,254,252,.97) !important;
-  border-bottom-color: rgba(213,203,189,.72) !important;
-  box-shadow: 0 5px 22px rgba(39,34,29,.045) !important;
-}
-body:has(.ss-cinematic-story) .brand-copy strong {
-  color: var(--brand-red) !important;
-}
-body:has(.ss-cinematic-story) .brand-copy small {
-  color: var(--muted-2) !important;
-}
-body:has(.ss-cinematic-story) .nav-link {
-  color: #4c555a !important;
-}
-body:has(.ss-cinematic-story) .nav-link:hover,
-body:has(.ss-cinematic-story) .nav-link.is-active {
-  color: var(--brand-red) !important;
-}
-body:has(.ss-cinematic-story) .nav-link::after {
-  background: var(--gold) !important;
-}
-body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 {
-  color: var(--ink) !important;
-}
-body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 em {
-  color: var(--brand-red) !important;
-  -webkit-text-fill-color: var(--brand-red) !important;
-}
-.ss-cinematic-story .editorial-section-heading h2,
-.ss-cinematic-story .community-media .section-heading h2,
-.ss-cinematic-story .proof-heading h2,
-.ss-cinematic-story .player-groups-copy h2,
-.ss-cinematic-story .results-banner h2 {
-  color: var(--ink) !important;
-}
-.ss-cinematic-story .editorial-section-heading h2 em,
-.ss-cinematic-story .community-media .section-heading h2 em,
-.ss-cinematic-story .proof-heading h2 em,
-.ss-cinematic-story .player-groups-copy h2 em,
-.ss-cinematic-story .results-banner h2 em {
-  color: var(--brand-red) !important;
-}
-
-
 /* Final experience polish — coherent surfaces, calmer depth and accessible controls.
    This layer preserves the existing light porcelain / burgundy / brass identity. */
 :root {
   --ss-radius-card: 9px;
   --ss-radius-photo: 11px;
-  --ss-shadow-card: 0 8px 26px rgba(37, 42, 46, .055);
-  --ss-shadow-hover: 0 15px 36px rgba(37, 42, 46, .105);
+  --ss-shadow-card: 0 8px 26px rgba(24, 55, 42, .065);
+  --ss-shadow-hover: 0 15px 36px rgba(24, 55, 42, .12);
 }
 
 /* Editorial cards: consistent edges and depth without a heavy dashboard look. */
@@ -4204,11 +4250,11 @@ summary:focus-visible {
 /* Final card depth calibration for the cinematic homepage. */
 .ss-cinematic-story .event-card {
   border-radius: 14px !important;
-  box-shadow: 0 10px 30px rgba(37, 42, 46, .075) !important;
-  border-color: rgba(213, 203, 189, .82) !important;
+  box-shadow: 0 10px 30px rgba(24, 55, 42, .075) !important;
+  border-color: rgba(197, 211, 199, .82) !important;
 }
 .ss-cinematic-story .event-card:hover {
-  box-shadow: 0 16px 38px rgba(37, 42, 46, .12) !important;
+  box-shadow: 0 16px 38px rgba(24, 55, 42, .13) !important;
 }
 .ss-cinematic-story .event-card-image {
   border-radius: 14px 14px 0 0;
@@ -4218,5 +4264,5 @@ summary:focus-visible {
   box-shadow: 0 10px 30px rgba(37, 42, 46, .07) !important;
 }
 .ss-cinematic-story .feature-event-card:hover {
-  box-shadow: 0 16px 38px rgba(37, 42, 46, .12) !important;
+  box-shadow: 0 16px 38px rgba(24, 55, 42, .13) !important;
 }
