@@ -4519,3 +4519,211 @@ summary:focus-visible {
     background-color: #f6f8f3 !important;
   }
 }
+
+
+/* BOLD COURT GLASS — confident typography with much more transparent light layouts. */
+:root {
+  --bold-ink: #182820;
+  --bold-green: #174f3b;
+  --bold-lime: #c8dc62;
+}
+
+/* Large white/sage section surfaces: reveal the sports film behind them. */
+.ss-cinematic-story .hero-identity-strip {
+  background: rgba(255, 254, 252, .40) !important;
+  border-color: rgba(197, 211, 199, .40) !important;
+  -webkit-backdrop-filter: blur(27px) saturate(125%);
+  backdrop-filter: blur(27px) saturate(125%);
+}
+.ss-cinematic-story .sports-showcase-section,
+.ss-cinematic-story .community-media,
+.ss-cinematic-story .home-archive {
+  background: rgba(255, 254, 252, .32) !important;
+  border-color: rgba(197, 211, 199, .38) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(126%);
+  backdrop-filter: blur(25px) saturate(126%);
+}
+.ss-cinematic-story .latest-event-section,
+.ss-cinematic-story .player-groups-section,
+.ss-cinematic-story .proof-of-work-section,
+.ss-cinematic-story .results-banner {
+  background: rgba(232, 240, 233, .34) !important;
+  border-color: rgba(197, 211, 199, .4) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(126%);
+  backdrop-filter: blur(25px) saturate(126%);
+}
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar {
+  background: rgba(255, 254, 252, .36) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(126%);
+  backdrop-filter: blur(25px) saturate(126%);
+}
+.ss-cinematic-story .community-media-note {
+  background: rgba(232, 240, 233, .54) !important;
+  border-color: rgba(197, 211, 199, .54) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(122%);
+  backdrop-filter: blur(22px) saturate(122%);
+}
+
+/* Preserve clean reading surfaces for event cards and compact information groups. */
+.ss-cinematic-story .event-card,
+.ss-cinematic-story .feature-event-card,
+.ss-cinematic-story .player-group-stats article,
+.ss-cinematic-story .proof-stats article {
+  background: rgba(255, 254, 252, .93) !important;
+  border-color: rgba(197, 211, 199, .75) !important;
+}
+.ss-cinematic-story .hero-identity-strip,
+.ss-cinematic-story .community-media-note {
+  color: var(--bold-ink) !important;
+}
+
+/* Stronger, more confident display hierarchy. */
+.page-intro h1,
+.detail-hero h1,
+.about-copy h2,
+.about-proof-heading h2,
+.about-cta h2,
+.contact-copy h2,
+.contact-aside h3,
+.section-heading h2,
+.editorial-section-heading h2,
+.listing-header h2,
+.event-card-content h3,
+.feature-event-copy h3 {
+  font-weight: 850 !important;
+  letter-spacing: -.045em !important;
+  color: var(--bold-ink) !important;
+}
+.ss-cinematic-story .home-hero-editorial .hero-copy h1 {
+  color: var(--bold-ink) !important;
+  font-weight: 950 !important;
+  letter-spacing: -.078em !important;
+}
+.ss-cinematic-story .home-hero-editorial .hero-copy h1 em,
+.page-intro h1 em,
+.detail-hero h1 em,
+.section-heading h2 em,
+.editorial-section-heading h2 em,
+.about-copy h2 em,
+.about-proof-heading h2 em,
+.about-cta h2 em {
+  color: var(--bold-green) !important;
+  -webkit-text-fill-color: var(--bold-green) !important;
+  font-weight: 850 !important;
+}
+.ss-cinematic-story .editorial-section-heading h2,
+.ss-cinematic-story .community-media .section-heading h2,
+.ss-cinematic-story .proof-heading h2,
+.ss-cinematic-story .player-groups-copy h2,
+.ss-cinematic-story .home-archive h2 {
+  color: var(--bold-ink) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.05em !important;
+}
+.ss-cinematic-story .editorial-section-heading h2 em,
+.ss-cinematic-story .community-media .section-heading h2 em,
+.ss-cinematic-story .proof-heading h2 em,
+.ss-cinematic-story .player-groups-copy h2 em,
+.ss-cinematic-story .home-archive h2 em {
+  color: var(--bold-green) !important;
+  -webkit-text-fill-color: var(--bold-green) !important;
+}
+
+/* Body copy stays clear and substantial against the translucent panels. */
+.page-intro > p,
+.section-heading > p,
+.editorial-section-heading > p,
+.about-copy p,
+.contact-copy > p,
+.event-card-content > p,
+.feature-event-copy > p,
+.ss-cinematic-story .editorial-section-heading > p,
+.ss-cinematic-story .community-media .section-heading p,
+.ss-cinematic-story .proof-heading p {
+  color: #33463b !important;
+  font-weight: 500 !important;
+}
+.eyebrow,
+.section-heading-kicker,
+.page-intro .eyebrow,
+.event-card-meta,
+.event-card-location {
+  font-weight: 800 !important;
+}
+
+/* Primary actions and small marks use the stronger court-green/lime pairing. */
+.header-cta,
+.mobile-cta,
+.button-primary,
+.ss-cinematic-story .results-banner .button {
+  background: var(--bold-green) !important;
+  border-color: var(--bold-green) !important;
+  color: #fff !important;
+  font-weight: 850 !important;
+  box-shadow: 0 7px 20px rgba(23, 79, 59, .2) !important;
+}
+.header-cta:hover,
+.mobile-cta:hover,
+.button-primary:hover {
+  background: #103e2e !important;
+  border-color: #103e2e !important;
+}
+.nav-link:hover,
+.nav-link.is-active,
+.text-link:hover {
+  color: var(--bold-green) !important;
+}
+.nav-link::after,
+.reading-progress span,
+.hero-kicker-dot,
+.hero-copy-footer-mark {
+  background: var(--bold-lime) !important;
+}
+
+/* Phone layouts stay a little denser than desktop for small-screen text comfort. */
+@media (max-width: 620px) {
+  .ss-cinematic-story .hero-identity-strip {
+    background: rgba(255, 254, 252, .58) !important;
+  }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .home-archive {
+    background: rgba(255, 254, 252, .48) !important;
+  }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .results-banner {
+    background: rgba(232, 240, 233, .50) !important;
+  }
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar {
+    background: rgba(255, 254, 252, .52) !important;
+  }
+  .ss-cinematic-story .community-media-note {
+    background: rgba(232, 240, 233, .66) !important;
+  }
+}
+
+/* Honour accessibility preferences without flattening the normal glass treatment. */
+@media (prefers-reduced-transparency: reduce) {
+  .ss-cinematic-story .hero-identity-strip,
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .community-media-note,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: #f6f8f3 !important;
+  }
+}
