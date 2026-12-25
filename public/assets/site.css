@@ -4004,3 +4004,198 @@ body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 em {
 .ss-cinematic-story .results-banner h2 em {
   color: var(--brand-red) !important;
 }
+
+
+/* Final experience polish — coherent surfaces, calmer depth and accessible controls.
+   This layer preserves the existing light porcelain / burgundy / brass identity. */
+:root {
+  --ss-radius-card: 9px;
+  --ss-radius-photo: 11px;
+  --ss-shadow-card: 0 8px 26px rgba(37, 42, 46, .055);
+  --ss-shadow-hover: 0 15px 36px rgba(37, 42, 46, .105);
+}
+
+/* Editorial cards: consistent edges and depth without a heavy dashboard look. */
+.event-card,
+.feature-event-card,
+.sidebar-card,
+.results-empty,
+.about-proof-grid article,
+.proof-stats article,
+.contact-aside,
+.result-panel,
+.community-media-note {
+  border-radius: var(--ss-radius-card);
+}
+.event-card,
+.feature-event-card,
+.about-proof-grid article,
+.proof-stats article,
+.sidebar-card,
+.results-empty {
+  border-color: var(--line) !important;
+  box-shadow: var(--ss-shadow-card);
+}
+.event-card {
+  overflow: hidden;
+  transition:
+    transform .28s cubic-bezier(.2,.72,.2,1),
+    box-shadow .28s cubic-bezier(.2,.72,.2,1),
+    border-color .2s ease;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: #d6c2ac !important;
+  box-shadow: var(--ss-shadow-hover);
+}
+.feature-event-card {
+  overflow: hidden;
+  transition: box-shadow .28s ease, border-color .2s ease;
+}
+.feature-event-card:hover {
+  border-color: #d6c2ac !important;
+  box-shadow: var(--ss-shadow-hover);
+}
+.sidebar-card,
+.results-empty,
+.about-proof-grid article,
+.proof-stats article {
+  transition: border-color .2s ease, box-shadow .25s ease, transform .25s ease;
+}
+.about-proof-grid article:hover,
+.proof-stats article:hover {
+  transform: translateY(-3px);
+  border-color: #d6c2ac !important;
+  box-shadow: var(--ss-shadow-card);
+}
+.sports-showcase-item,
+.community-photo,
+.detail-hero-image,
+.about-image,
+.hero-community-frame,
+.hero-photo-caption {
+  border-radius: var(--ss-radius-photo);
+}
+.sports-showcase-item,
+.community-photo {
+  overflow: hidden;
+}
+.event-card-image,
+.feature-event-image {
+  overflow: hidden;
+}
+.event-card-image img,
+.feature-event-image img,
+.sports-showcase-item img,
+.community-photo img {
+  backface-visibility: hidden;
+}
+.event-card:hover .event-card-image img,
+.feature-event-card:hover .feature-event-image img {
+  transform: scale(1.025);
+}
+
+/* Sharper controls and clear hover/focus feedback. */
+.button,
+.header-cta,
+.mobile-cta {
+  transition:
+    color .18s ease,
+    background-color .18s ease,
+    border-color .18s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+.button-primary,
+.header-cta,
+.mobile-cta {
+  box-shadow: 0 5px 14px rgba(146, 62, 72, .12);
+}
+.button-primary:hover,
+.header-cta:hover {
+  box-shadow: 0 8px 20px rgba(146, 62, 72, .20);
+}
+.button-outline:hover {
+  color: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+}
+.text-link {
+  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+.text-link:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--brand-red) !important;
+  outline-offset: 3px !important;
+  border-radius: 3px;
+}
+
+/* Mobile navigation has a properly sized touch target and the same warm surface. */
+.mobile-menu summary {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 5px !important;
+  background: var(--surface) !important;
+}
+.mobile-menu nav {
+  border-radius: 8px !important;
+}
+.mobile-menu nav .nav-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.mobile-menu[open] .mobile-cta {
+  min-height: 44px;
+  border-radius: 4px;
+}
+
+/* Better balance at compact laptop widths while retaining the desktop navigation. */
+@media (min-width: 821px) and (max-width: 1040px) {
+  .desktop-nav { gap: clamp(11px, 1.35vw, 15px) !important; }
+  .desktop-nav .nav-link {
+    font-size: 9px !important;
+    letter-spacing: .055em !important;
+  }
+  .header-cta {
+    min-height: 41px !important;
+    padding-inline: 12px !important;
+    font-size: 9px !important;
+  }
+  .brand { min-width: 168px !important; }
+  .brand img { width: 44px !important; height: 44px !important; }
+  .brand-copy strong { font-size: 14px !important; }
+}
+
+@media (hover: none) {
+  .event-card:hover,
+  .about-proof-grid article:hover,
+  .proof-stats article:hover {
+    transform: none;
+    box-shadow: var(--ss-shadow-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .feature-event-card,
+  .about-proof-grid article,
+  .proof-stats article,
+  .button,
+  .header-cta,
+  .mobile-cta,
+  .text-link {
+    transition: none !important;
+  }
+  .event-card:hover,
+  .about-proof-grid article:hover,
+  .proof-stats article:hover {
+    transform: none !important;
+  }
+}
