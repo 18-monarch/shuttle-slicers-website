@@ -5934,6 +5934,92 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
 }
 .footer-bottom { border-top-color: rgba(207, 192, 174, .62) !important; }
 
+/* Homepage chapter navigation and event-card alignment. */
+.ss-chapter-rail {
+  z-index: 45 !important;
+  padding: 12px 10px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(8, 10, 14, .58);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .18);
+  -webkit-backdrop-filter: blur(18px) saturate(128%);
+  backdrop-filter: blur(18px) saturate(128%);
+}
+.ss-chapter-rail a { min-height: 34px; }
+.ss-chapter-rail a:focus-visible {
+  outline: 2px solid #e1b45e;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@media (min-width: 821px) {
+  .ss-chapter-rail {
+    top: 50% !important;
+    left: auto !important;
+    right: clamp(18px, 2.4vw, 34px) !important;
+    transform: translateY(-50%) !important;
+  }
+}
+@media (max-width: 820px) {
+  .ss-chapter-rail {
+    left: 50% !important;
+    right: auto !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: min(500px, calc(100% - 24px)) !important;
+    justify-content: space-evenly !important;
+    gap: clamp(5px, 1.7vw, 12px) !important;
+    padding: 6px 9px !important;
+    transform: translateX(-50%) !important;
+  }
+  .ss-chapter-rail a {
+    min-width: 30px;
+    min-height: 44px !important;
+    justify-content: center;
+    align-items: center;
+  }
+  .ss-chapter-rail a::before { width: 7px !important; height: 7px !important; }
+  .ss-chapter-rail a.is-active::before { width: 9px !important; height: 9px !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ss-chapter-rail {
+    background: #171318 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Posters remain complete, while mixed event cards share a stable content rhythm. */
+.ss-cinematic-story .event-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ss-cinematic-story .event-card-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.ss-cinematic-story .event-card .text-link { margin-top: auto; }
+.ss-cinematic-story .event-card-image-contain {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f8f3eb, #e9dfd2) !important;
+}
+.ss-cinematic-story .event-card-image-contain img {
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 12px !important;
+  filter: drop-shadow(0 8px 16px rgba(46, 34, 24, .16));
+}
+.ss-cinematic-story .event-card:hover .event-card-image-contain img {
+  transform: none !important;
+}
+.ss-cinematic-story .feature-event-image-contain img,
+.ss-cinematic-story .detail-hero-image-contain img,
+.ss-cinematic-story .latest-event-art-contain img {
+  object-fit: contain !important;
+}
+
+
 /* Narrow layouts: a touch more surface tint, tighter rhythm, full-width reading cards. */
 @media (max-width: 820px) {
   :root {

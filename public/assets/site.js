@@ -77,6 +77,60 @@ document.addEventListener('error', (event) => {
   window.addEventListener('resize', onScroll, { passive: true });
 })();
 
+// Accessible homepage chapter navigation, synchronized with the scroll position.
+(() => {
+  const story = document.querySelector('.ss-cinematic-story');
+  const rail = story?.querySelector('.ss-chapter-rail');
+  if (!story || !rail) return;
+
+  const links = Array.from(rail.querySelectorAll('a[data-chapter-link]'));
+  const sections = Array.from(story.querySelectorAll('[data-cinematic-chapter]'));
+  if (!links.length || !sections.length) return;
+
+  const activate = (chapter) => {
+    const value = String(chapter);
+    if (!links.some((link) => link.dataset.chapterLink === value)) return;
+    links.forEach((link) => {
+      const active = link.dataset.chapterLink === value;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const syncActiveChapter = () => {
+    const marker = Math.min(window.innerHeight * 0.43, window.innerHeight - 96);
+    let nearest = sections[0];
+    let nearestDistance = Number.POSITIVE_INFINITY;
+
+    sections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      const distance = marker < rect.top
+        ? rect.top - marker
+        : marker > rect.bottom
+          ? marker - rect.bottom
+          : 0;
+      if (distance < nearestDistance) {
+        nearest = section;
+        nearestDistance = distance;
+      }
+    });
+
+    activate(nearest.dataset.cinematicChapter);
+  };
+
+  const observer = new IntersectionObserver(syncActiveChapter, {
+    rootMargin: '-35% 0px -55% 0px',
+    threshold: [0, 0.1]
+  });
+  sections.forEach((section) => observer.observe(section));
+  links.forEach((link) => {
+    link.addEventListener('click', () => activate(link.dataset.chapterLink));
+  });
+  window.addEventListener('resize', syncActiveChapter, { passive: true });
+  syncActiveChapter();
+})();
+
 // Scroll-scrubbed Shuttle Slicers sports film.
 (() => {
   const experience = document.querySelector('.ss-cinematic-story');

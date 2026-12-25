@@ -247,6 +247,16 @@ const homeBody = `
     <div class="ss-cinema-watermark">SS<span> / SPORT IS BETTER TOGETHER</span></div>
   </div>
   <div class="ss-footage-note">SCROLL TO CONTROL THE FILM · ILLUSTRATIVE FOOTAGE, NOT EVENT FILM</div>
+  <nav class="ss-chapter-rail" aria-label="Homepage sections">
+    <a href="#opening-chapter" data-chapter-link="0" aria-current="step" aria-label="Opening"><span>01</span><b>Opening</b></a>
+    <a href="#sports-chapter" data-chapter-link="1" aria-label="Sports"><span>02</span><b>Sports</b></a>
+    <a href="#tournament-chapter" data-chapter-link="2" aria-label="Tournaments"><span>03</span><b>Tournaments</b></a>
+    <a href="#community-chapter" data-chapter-link="3" aria-label="Player network"><span>04</span><b>Players</b></a>
+    <a href="#moments-chapter" data-chapter-link="4" aria-label="Community moments"><span>05</span><b>Moments</b></a>
+    <a href="#organisation-record" data-chapter-link="5" aria-label="Organisation record"><span>06</span><b>Our work</b></a>
+    <a href="#archive-chapter" data-chapter-link="6" aria-label="Event archive"><span>07</span><b>Archive</b></a>
+    <a href="#final-chapter" data-chapter-link="7" aria-label="Results"><span>08</span><b>Results</b></a>
+  </nav>
     <div class="ss-story-content">
   <section class="home-hero home-hero-editorial container ss-chapter" id="opening-chapter" data-cinematic-chapter="0" aria-labelledby="home-title">
     <div class="hero-copy">
@@ -310,8 +320,8 @@ const homeBody = `
     <div class="latest-event-copy"><span class="eyebrow">MOST RECENT TOURNAMENT · ${escapeHtml(latestCompleted.sport)}</span><div class="latest-event-index">EVENT / 0${events.indexOf(latestCompleted) + 1}</div><h2>${escapeHtml(latestCompleted.title)}</h2><p>${escapeHtml(latestCompleted.summary)}</p><div class="latest-event-facts"><div><small>WHEN</small><strong>${escapeHtml(dateRange(latestCompleted))}</strong></div><div><small>WHERE</small><strong>${escapeHtml(latestCompleted.venue)}</strong></div>${latestCompleted.prizePool ? `<div><small>PRIZE POOL</small><strong>${escapeHtml(latestCompleted.prizePool)}</strong></div>` : ""}</div><a class="button button-outline" href="${eventHref(latestCompleted)}">Explore the event record ${icon("arrow")}</a></div>
   </div></section>` : ""}
 
-  ${!featured ? `<section class="public-notice-section"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>The next tournament will appear here first.</h2><p>There are no upcoming tournaments listed at present. New dates and registration details will be added once confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
-  ${featured ? `<section class="feature-event-section"><div class="container">${sectionHeading('NEXT ON THE CALENDAR', 'Your next game starts here.', 'Upcoming events, with the details you need before you show up.', { href: '/tournaments/', label: 'All tournaments' })}
+  ${!featured ? `<section class="public-notice-section ss-chapter" data-cinematic-chapter="2"><div class="container notice-board"><div class="notice-board-copy"><span class="eyebrow">PUBLIC INFORMATION</span><h2>The next tournament will appear here first.</h2><p>There are no upcoming tournaments listed at present. New dates and registration details will be added once confirmed by the organising team.</p></div><div class="notice-board-actions"><a class="button button-primary" href="/events/">Browse the event archive ${icon('arrow')}</a><a class="text-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">Follow event announcements ${icon('external')}</a></div></div></section>` : ''}
+  ${featured ? `<section class="feature-event-section ss-chapter" data-cinematic-chapter="2"><div class="container">${sectionHeading('NEXT ON THE CALENDAR', 'Your next game starts here.', 'Upcoming events, with the details you need before you show up.', { href: '/tournaments/', label: 'All tournaments' })}
     <article class="feature-event-card">
       <div class="feature-event-image${featured.imageFit === 'contain' ? ' feature-event-image-contain' : ''}"><img src="${safeUrl(featured.image)}" data-fallback="${safeUrl(featured.fallbackImage || '/assets/fallback-event.svg')}" alt="${escapeHtml(featured.imageAlt)}" width="900" height="600" loading="lazy" decoding="async"/><span class="feature-image-label">FEATURED EVENT</span></div>
       <div class="feature-event-copy"><div class="feature-topline"><span class="status status-upcoming">UPCOMING TOURNAMENT</span><span class="feature-sport">${escapeHtml(featured.sport)}</span></div>
@@ -322,7 +332,7 @@ const homeBody = `
       <div class="feature-date"><span>${featuredDate.day}</span><strong>${featuredDate.month}</strong><small>${featuredDate.year}</small></div>
     </article></div></section>` : ''}
 
-  ${homeUpcoming.length ? `<section class="home-calendar"><div class="container">${sectionHeading('THE CALENDAR', 'Find your next competition.', 'Every event, with its date, venue, categories and registration information.')}
+  ${homeUpcoming.length ? `<section class="home-calendar ss-chapter" data-cinematic-chapter="2"><div class="container">${sectionHeading('THE CALENDAR', 'Find your next competition.', 'Every event, with its date, venue, categories and registration information.')}
     <div class="event-grid">${homeUpcoming.map((event) => eventCard(event)).join('')}</div>
   </div></section>` : ''}
 
@@ -342,11 +352,11 @@ const homeBody = `
     <div class="proof-links"><a href="https://in.linkedin.com/company/shuttle-slicers" target="_blank" rel="noopener noreferrer">Read Shuttle Slicers’ event recap ${icon('external')}</a><a href="https://cdn2.stayhappening.com/thumbs/thumb6a7c4f6201f59.jpg" target="_blank" rel="noopener noreferrer">View the Kuikma Cup poster ${icon('external')}</a><a href="https://mybharat.gov.in/pages/health_and_fitness_detail?event_name=Table-Tennis-Tournament-5.0&key=731237757731" target="_blank" rel="noopener noreferrer">View MY Bharat listing ${icon('external')}</a></div>
   </div></section>
 
-  <section class="home-archive ss-chapter" id="archive-chapter" data-cinematic-chapter="5"><div class="container">${sectionHeading('FROM THE ARCHIVE', 'The games that brought us here.', 'A look back at recent tournaments and the sporting moments around them.', { href: '/events/', label: 'Explore past events' })}
+  <section class="home-archive ss-chapter" id="archive-chapter" data-cinematic-chapter="6"><div class="container">${sectionHeading('FROM THE ARCHIVE', 'The games that brought us here.', 'A look back at recent tournaments and the sporting moments around them.', { href: '/events/', label: 'Explore past events' })}
     ${homePast.length ? `<div class="event-grid event-grid-three">${homePast.map((event) => eventCard(event, { compact: true })).join('')}</div>` : `<div class="empty-card">Past events will appear here.</div>`}
   </div></section>
 
-  <section class="results-banner ss-chapter" id="final-chapter" data-cinematic-chapter="6"><div class="container results-banner-inner"><div><span class="eyebrow">EVERY RESULT COUNTS</span><h2>Good competition deserves a <em>clear record.</em></h2><p>Find published standings, winners and official result sheets in one place.</p></div><a class="button button-light" href="/results/">Explore results ${icon('arrow')}</a></div></section>
+  <section class="results-banner ss-chapter" id="final-chapter" data-cinematic-chapter="7"><div class="container results-banner-inner"><div><span class="eyebrow">EVERY RESULT COUNTS</span><h2>Good competition deserves a <em>clear record.</em></h2><p>Find published standings, winners and official result sheets in one place.</p></div><a class="button button-light" href="/results/">Explore results ${icon('arrow')}</a></div></section>
     </div>
   </div>
 `;
