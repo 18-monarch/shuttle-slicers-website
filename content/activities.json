@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "badminton-court-sessions",
+    "category": "Community play · Badminton",
+    "title": "Badminton Court Sessions",
+    "status": "past",
+    "statusLabel": "Past public listing",
+    "dateLabel": "Multiple dates · listing marked as past",
+    "venue": "Akshar Sports Academy, Chandkheda, Ahmedabad",
+    "summary": "An open community-court format inviting players to turn up, play and meet others through badminton.",
+    "detail": "The archived public listing described a Sunday badminton session open to everyone and said the organiser would provide the equipment. The listing is now marked as past, so it is an example of previous community activity rather than a current booking.",
+    "highlights": [
+      "Open invitation for players of different experience levels.",
+      "Equipment was stated to be provided by the organiser.",
+      "Venue listed as Akshar Sports Academy in Chandkheda."
+    ],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Badminton_court_view.jpg",
+    "fallbackImage": "/assets/fallback-badminton.svg",
+    "imageAlt": "Illustrative badminton court photograph, not a Shuttle Slicers session photograph",
+    "imageNote": "Illustrative sports image",
+    "sourceLabel": "View archived AllEvents listing",
+    "sourceUrl": "https://all.events/go/80008741582789"
+  },
+  {
+    "slug": "endurance-running-sessions",
+    "category": "Community fitness · Running",
+    "title": "Endurance Running Sessions",
+    "status": "past",
+    "statusLabel": "Published programme period ended",
+    "dateLabel": "29 November 2025 – 28 November 2026",
+    "venue": "Nirma University Main Gate, Ahmedabad",
+    "summary": "A structured running programme described for beginners and people preparing for longer-distance events.",
+    "detail": "The public event listing described sessions led by Kush Acharya, identified there as a triathlete and half-marathon runner. The session description included warm-ups, technique correction, interval and endurance training, and personal guidance. It listed a fee of ₹99 per session and said the programme was open to all levels. The published programme period has ended.",
+    "highlights": [
+      "Warm-ups and running-technique guidance.",
+      "Interval work and endurance training.",
+      "₹99 per session in the archived listing."
+    ],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg/960px-Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg",
+    "fallbackImage": "/assets/fallback-event.svg",
+    "imageAlt": "Illustrative athletics track photograph, not a Shuttle Slicers training-session photograph",
+    "imageNote": "Illustrative sports image",
+    "sourceLabel": "View archived session information",
+    "sourceUrl": "https://happeningnext.com/event/endurance-running-session-eid1ar6bcuas9"
+  },
+  {
+    "slug": "running-cycling-workouts",
+    "category": "Community fitness · Athletics",
+    "title": "Running & Cycling Workouts",
+    "status": "reference",
+    "statusLabel": "Programme reference · no current timetable",
+    "dateLabel": "Mentioned in a public coordinator profile",
+    "venue": "Ahmedabad · specific venues not published in the profile",
+    "summary": "A public role description connects Shuttle Slicers athletics coordination with running and cycling workouts around Ahmedabad.",
+    "detail": "Kush Acharya’s public LinkedIn profile describes an Athletic Sports Coordinator role at Shuttle Slicers, focused on organising running and cycling workouts on a regular basis across Ahmedabad. The profile does not provide current dates, locations, fees or a booking link. This is a documented activity area, not confirmation that sessions are currently running.",
+    "highlights": [
+      "Running and cycling are both named in the public role description.",
+      "The profile refers to recurring workouts around Ahmedabad.",
+      "No current schedule or registration information was found."
+    ],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg/960px-Parc_Martin-Luther-King%2C_piste_d%27athl%C3%A9tisme.jpg",
+    "fallbackImage": "/assets/fallback-event.svg",
+    "imageAlt": "Illustrative athletics track photograph, not a Shuttle Slicers workout photograph",
+    "imageNote": "Illustrative sports image",
+    "sourceLabel": "View coordinator profile",
+    "sourceUrl": "https://in.linkedin.com/in/kush-acharya-194a072b3"
+  }
+]
