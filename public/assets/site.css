@@ -4052,6 +4052,33 @@ body:has(.ss-cinematic-story) {
 }
 
 
+
+/* Last component alignment: remove leftover warm-brown tones from homepage details. */
+.ss-cinematic-story .hero-photo-caption small {
+  color: var(--gold-dark) !important;
+}
+.ss-cinematic-story .home-archive {
+  color: var(--ink) !important;
+}
+.ss-cinematic-story .home-archive h2,
+.ss-cinematic-story .home-archive h3,
+.ss-cinematic-story .home-archive .event-card h3 a,
+.ss-cinematic-story .home-archive .event-card strong {
+  color: var(--ink) !important;
+}
+.ss-cinematic-story .home-archive .event-card p,
+.ss-cinematic-story .home-archive .event-card-location,
+.ss-cinematic-story .home-archive .event-card-meta {
+  color: var(--muted) !important;
+}
+.ss-cinematic-story .home-archive .event-card {
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+}
+.ss-cinematic-story .latest-event-section {
+  border-color: rgba(197, 211, 199, .82) !important;
+}
+
 /* Final experience polish — coherent surfaces, calmer depth and accessible controls.
    This layer preserves the existing light porcelain / burgundy / brass identity. */
 :root {
