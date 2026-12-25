@@ -5159,3 +5159,569 @@ summary:focus-visible {
   outline-color: var(--brand-red) !important;
   box-shadow: 0 0 0 4px rgba(168, 63, 61, .12) !important;
 }
+
+
+/* SHUTTLE SLICERS — cinematic editorial theme, based on the supplied reference.
+   Light masthead + cinematic dark chapters + warm editorial event/archive chapters.
+   Keep existing content, grid structure, imagery, scroll film and removed chapter UI. */
+:root {
+  color-scheme: light;
+  --paper: #F4EEE6;
+  --paper-deep: #EDE4D8;
+  --surface: #FFFCF7;
+  --ink: #211E1D;
+  --muted: #827970;
+  --muted-2: #A1978D;
+  --line: #E1D6C9;
+  --line-strong: #CFC0AE;
+  --brand-red: #A83F3D;
+  --brand-coral: #C66C64;
+  --gold: #C9A66E;
+  --gold-dark: #8F6939;
+  --gold-soft: #F1E6D5;
+  --sage: #E8E5DC;
+  --sage-deep: #696B60;
+  --ss-night: #100E11;
+  --ss-ink: #211E1D;
+  --ss-muted: #827970;
+  --ss-rule: #E1D6C9;
+  --ss-red: #A83F3D;
+  --ss-gold: #C9A66E;
+  --ss-warm: #F4EEE6;
+  --ss-film-red: #A83F3D;
+  --ss-film-gold: #D8B27B;
+  --bold-ink: #211E1D;
+  --bold-green: #A83F3D;
+  --bold-lime: #C9A66E;
+  --ss-shadow-card: 0 12px 32px rgba(33, 24, 21, .10);
+  --ss-shadow-hover: 0 18px 42px rgba(33, 24, 21, .16);
+}
+
+html, body {
+  color-scheme: light;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+::selection { background: #E9C9B5; color: #211E1D; }
+
+/* Masthead remains clean and light, just like the reference. */
+.topline {
+  background: #F4EEE6 !important;
+  color: #897D70 !important;
+  border-bottom: 1px solid rgba(207,192,174,.55) !important;
+}
+.site-header,
+.site-header.is-scrolled,
+body:has(.ss-cinematic-story) > .site-header {
+  background: rgba(255,252,247,.98) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid rgba(207,192,174,.68) !important;
+  box-shadow: 0 4px 18px rgba(30,24,21,.045) !important;
+  backdrop-filter: blur(16px) saturate(110%);
+  -webkit-backdrop-filter: blur(16px) saturate(110%);
+}
+.brand-copy strong,
+.brand-footer .brand-copy strong,
+body:has(.ss-cinematic-story) .brand-copy strong { color: var(--brand-red) !important; }
+.brand-copy small,
+.brand-footer .brand-copy small { color: #8E8174 !important; }
+.nav-link,
+body:has(.ss-cinematic-story) .nav-link { color: #514941 !important; }
+.nav-link:hover,
+.nav-link.is-active,
+body:has(.ss-cinematic-story) .nav-link:hover,
+body:has(.ss-cinematic-story) .nav-link.is-active { color: var(--brand-red) !important; }
+.nav-link::after,
+body:has(.ss-cinematic-story) .nav-link::after { background: var(--brand-red) !important; }
+.header-cta,
+body:has(.ss-cinematic-story) .header-cta {
+  background: #211E1D !important;
+  border-color: #211E1D !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.header-cta:hover,
+body:has(.ss-cinematic-story) .header-cta:hover {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+}
+.mobile-menu summary {
+  background: #FFFCF7 !important;
+  border-color: #D5C8B8 !important;
+}
+.mobile-menu summary span { background: #211E1D !important; }
+.mobile-menu[open] nav {
+  background: rgba(255,252,247,.99) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 18px 48px rgba(28,22,20,.14) !important;
+}
+.mobile-menu[open] .nav-link { color: var(--ink) !important; }
+.mobile-menu[open] .nav-link:hover { color: var(--brand-red) !important; background: var(--paper-deep) !important; }
+
+/* Shared brand details for every route. */
+.eyebrow,
+.section-heading-kicker,
+.page-intro .eyebrow { color: var(--gold-dark) !important; }
+.eyebrow-dot,
+.hero-kicker-dot,
+.hero-copy-footer-mark { background: var(--brand-red) !important; }
+h1 em, h2 em, h3 em,
+.page-intro h1 em,
+.detail-hero h1 em,
+.section-heading h2 em,
+.editorial-section-heading h2 em,
+.about-copy h2 em,
+.about-proof-heading h2 em,
+.about-cta h2 em,
+.contact-aside h3 em {
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
+}
+.button-primary,
+.mobile-cta {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(168,63,61,.16) !important;
+}
+.button-primary:hover,
+.mobile-cta:hover { background: #873330 !important; border-color: #873330 !important; }
+.button-outline {
+  border-color: #CDBDAA !important;
+  color: var(--ink) !important;
+  background: rgba(255,252,247,.28) !important;
+}
+.button-outline:hover {
+  border-color: var(--brand-red) !important;
+  color: var(--brand-red) !important;
+  background: #F8F0E7 !important;
+}
+.button-light { background: #FFFCF7 !important; color: var(--ink) !important; }
+.text-link,
+.back-link:hover,
+.button-quiet:hover { color: var(--gold-dark) !important; }
+.text-link:hover { color: var(--brand-red) !important; }
+.reading-progress span { background: var(--brand-red) !important; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--brand-red) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px rgba(168,63,61,.13) !important;
+}
+
+/* The sticky sports footage is the cinematic canvas behind the story. */
+.ss-cinematic-story {
+  --ss-night: #100E11;
+  --ss-film-red: #A83F3D;
+  --ss-film-gold: #D8B27B;
+  background: #100E11 !important;
+  color: #F8F3EC !important;
+}
+.ss-cinematic-stage {
+  background: #100E11 url("/assets/cinema-poster.svg") center/cover no-repeat !important;
+}
+.ss-cinematic-stage .ss-cinema-video,
+.ss-cinematic-stage .ss-cinema-video.is-ready,
+.ss-cinematic-stage .ss-cinema-video.is-playing {
+  opacity: 1 !important;
+  filter: saturate(1.04) contrast(1.12) brightness(.82) !important;
+}
+.ss-cinematic-stage .ss-cinema-grade {
+  background:
+    linear-gradient(90deg, rgba(7,6,9,.82) 0%, rgba(7,6,9,.55) 34%, rgba(7,6,9,.25) 68%, rgba(7,6,9,.60) 100%),
+    linear-gradient(0deg, rgba(7,6,9,.84) 0%, rgba(7,6,9,.22) 27%, rgba(7,6,9,.14) 70%, rgba(7,6,9,.54) 100%) !important;
+}
+.ss-cinematic-stage .ss-cinema-vignette { box-shadow: inset 0 0 170px rgba(0,0,0,.48) !important; }
+.ss-cinematic-stage .ss-cinema-light-one { opacity: .22 !important; mix-blend-mode: screen !important; }
+.ss-cinematic-stage .ss-cinema-light-two { opacity: .10 !important; }
+.ss-cinematic-stage .ss-cinema-grain { opacity: .055 !important; mix-blend-mode: overlay !important; }
+.ss-cinematic-stage .ss-cinema-frame {
+  background: linear-gradient(90deg, transparent, rgba(226,205,174,.22), transparent) !important;
+}
+.ss-cinematic-stage .ss-cinema-progress { background: rgba(255,255,255,.14) !important; }
+.ss-cinematic-stage .ss-cinema-progress span {
+  background: linear-gradient(90deg, var(--brand-red), var(--gold)) !important;
+  box-shadow: 0 0 18px rgba(168,63,61,.42) !important;
+}
+.ss-cinematic-stage .ss-cinema-watermark { color: rgba(255,255,255,.13) !important; }
+.ss-cinematic-stage .ss-cinema-watermark span { color: rgba(255,255,255,.48) !important; }
+
+/* HERO — cinematic, dark, oversized and editorial. */
+body:has(.ss-cinematic-story) .home-hero {
+  color: #F7F2EA !important;
+  background: transparent !important;
+}
+body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 {
+  color: #FFFCF7 !important;
+  font-family: var(--serif) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.065em !important;
+  text-shadow: 0 3px 28px rgba(0,0,0,.28);
+}
+body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 em {
+  color: transparent !important;
+  background: linear-gradient(100deg, #E5C99C 0%, #C88976 48%, #A83F3D 100%);
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  font-weight: 800 !important;
+}
+body:has(.ss-cinematic-story) .hero-kicker {
+  color: rgba(250,244,235,.76) !important;
+}
+body:has(.ss-cinematic-story) .hero-kicker-dot {
+  background: var(--brand-red) !important;
+  box-shadow: 0 0 0 4px rgba(168,63,61,.20) !important;
+}
+body:has(.ss-cinematic-story) .hero-kicker i { background: rgba(222,199,165,.52) !important; }
+body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy > p {
+  color: rgba(248,243,236,.80) !important;
+  text-shadow: 0 1px 12px rgba(0,0,0,.3);
+}
+body:has(.ss-cinematic-story) .hero-actions .button-primary {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+  color: #fff !important;
+}
+body:has(.ss-cinematic-story) .hero-actions .button-outline {
+  color: #F8F3EC !important;
+  background: rgba(14,12,14,.34) !important;
+  border-color: rgba(255,255,255,.35) !important;
+}
+body:has(.ss-cinematic-story) .hero-actions .button-outline:hover {
+  background: rgba(168,63,61,.22) !important;
+  border-color: #C66C64 !important;
+  color: #fff !important;
+}
+body:has(.ss-cinematic-story) .hero-sport-tags span {
+  background: rgba(12,10,12,.28) !important;
+  border-color: rgba(255,255,255,.24) !important;
+  color: rgba(255,250,242,.88) !important;
+}
+body:has(.ss-cinematic-story) .hero-copy-footer {
+  color: rgba(242,232,219,.60) !important;
+}
+body:has(.ss-cinematic-story) .hero-copy-footer-mark {
+  background: var(--gold) !important;
+}
+body:has(.ss-cinematic-story) .hero-community-visual::before {
+  border-color: rgba(218,184,132,.60) !important;
+}
+body:has(.ss-cinematic-story) .hero-community-visual::after {
+  background: rgba(168,63,61,.70) !important;
+}
+body:has(.ss-cinematic-story) .hero-community-frame {
+  border-color: rgba(232,215,190,.86) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.36) !important;
+}
+body:has(.ss-cinematic-story) .hero-photo-topline {
+  color: rgba(255,252,247,.92) !important;
+}
+body:has(.ss-cinematic-story) .hero-photo-caption {
+  background: rgba(255,252,247,.96) !important;
+  color: var(--ink) !important;
+  border-color: rgba(255,255,255,.84) !important;
+}
+body:has(.ss-cinematic-story) .hero-photo-caption small { color: var(--gold-dark) !important; }
+body:has(.ss-cinematic-story) .hero-photo-caption strong { color: var(--ink) !important; }
+body:has(.ss-cinematic-story) .hero-photo-inset {
+  background: #FFFCF7 !important;
+  border-color: #E2D5C5 !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.28) !important;
+}
+
+/* Identity strip belongs to the dark hero chapter. */
+body:has(.ss-cinematic-story) .hero-identity-strip {
+  color: #F8F3EC !important;
+  background: rgba(13,11,14,.58) !important;
+  border-top-color: rgba(255,255,255,.16) !important;
+  border-bottom-color: rgba(255,255,255,.16) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+  backdrop-filter: blur(18px) saturate(110%);
+}
+body:has(.ss-cinematic-story) .hero-identity-intro strong,
+body:has(.ss-cinematic-story) .hero-identity-item strong { color: #FFF9F0 !important; }
+body:has(.ss-cinematic-story) .hero-identity-item small { color: rgba(248,243,236,.64) !important; }
+body:has(.ss-cinematic-story) .hero-identity-item { border-left-color: rgba(255,255,255,.16) !important; }
+body:has(.ss-cinematic-story) .hero-identity-item > span { color: var(--gold) !important; }
+
+/* DARK CHAPTERS — sports, player groups, community and proof of work. */
+.ss-cinematic-story .sports-showcase-section,
+.ss-cinematic-story .player-groups-section,
+.ss-cinematic-story .community-media,
+.ss-cinematic-story .proof-of-work-section {
+  color: #F8F3EC !important;
+  background: rgba(12,10,13,.82) !important;
+  border-top: 1px solid rgba(255,255,255,.10) !important;
+  border-bottom: 1px solid rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+.ss-cinematic-story .editorial-section-heading h2,
+.ss-cinematic-story .player-groups-copy h2,
+.ss-cinematic-story .community-media .section-heading h2,
+.ss-cinematic-story .proof-heading h2 {
+  color: #FFF9F1 !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 20px rgba(0,0,0,.16);
+}
+.ss-cinematic-story .editorial-section-heading h2 em,
+.ss-cinematic-story .player-groups-copy h2 em,
+.ss-cinematic-story .community-media .section-heading h2 em,
+.ss-cinematic-story .proof-heading h2 em {
+  color: #C66C64 !important;
+  -webkit-text-fill-color: #C66C64 !important;
+}
+.ss-cinematic-story .sports-showcase-section .eyebrow,
+.ss-cinematic-story .player-groups-section .eyebrow,
+.ss-cinematic-story .community-media .eyebrow,
+.ss-cinematic-story .proof-of-work-section .eyebrow {
+  color: #D8B27B !important;
+}
+.ss-cinematic-story .editorial-section-heading > p,
+.ss-cinematic-story .community-media .section-heading p,
+.ss-cinematic-story .proof-heading p,
+.ss-cinematic-story .player-groups-copy > p {
+  color: rgba(248,243,236,.70) !important;
+}
+.ss-cinematic-story .sports-showcase-footer {
+  border-top-color: rgba(255,255,255,.15) !important;
+  color: rgba(248,243,236,.54) !important;
+}
+.ss-cinematic-story .sports-showcase-footer > span { color: rgba(248,243,236,.52) !important; }
+.ss-cinematic-story .sports-showcase-footer .text-link,
+.ss-cinematic-story .proof-links a,
+.ss-cinematic-story .proof-heading > a {
+  color: #D8B27B !important;
+}
+.ss-cinematic-story .sports-showcase-item {
+  border: 1px solid rgba(255,255,255,.15) !important;
+  box-shadow: 0 15px 38px rgba(0,0,0,.26) !important;
+}
+.ss-cinematic-story .sports-showcase-item::after {
+  background: linear-gradient(0deg, rgba(5,5,7,.84), transparent 65%) !important;
+}
+.ss-cinematic-story .sports-showcase-number { color: rgba(255,255,255,.92) !important; }
+.ss-cinematic-story .sports-showcase-name strong { color: #FFF9F1 !important; }
+.ss-cinematic-story .sports-showcase-name small { color: rgba(255,255,255,.70) !important; }
+.ss-cinematic-story .sports-showcase-arrow {
+  border-color: rgba(255,255,255,.42) !important;
+  color: #fff !important;
+  background: rgba(12,10,13,.30) !important;
+}
+.ss-cinematic-story .player-group-stats {
+  border-top-color: rgba(255,255,255,.18) !important;
+  border-bottom-color: rgba(255,255,255,.18) !important;
+}
+.ss-cinematic-story .player-group-stats article {
+  background: transparent !important;
+  border-right-color: rgba(255,255,255,.16) !important;
+}
+.ss-cinematic-story .player-group-stats article strong {
+  color: #FFF9F1 !important;
+  font-family: var(--serif) !important;
+}
+.ss-cinematic-story .player-group-stats article span { color: rgba(248,243,236,.55) !important; }
+.ss-cinematic-story .player-sports { border-top-color: rgba(255,255,255,.18) !important; }
+.ss-cinematic-story .player-sports span { color: #D8B27B !important; }
+.ss-cinematic-story .player-sports p { color: #F8F3EC !important; }
+.ss-cinematic-story .community-media-note {
+  background: rgba(25,20,22,.78) !important;
+  border: 1px solid rgba(218,178,123,.28) !important;
+  color: #F8F3EC !important;
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+.ss-cinematic-story .community-media-note h3 { color: #FFF9F1 !important; }
+.ss-cinematic-story .community-media-note p { color: rgba(248,243,236,.68) !important; }
+.ss-cinematic-story .community-media-note .text-link { color: #D8B27B !important; }
+.ss-cinematic-story .community-photo {
+  border: 1px solid rgba(255,255,255,.16) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,.28) !important;
+}
+.ss-cinematic-story .community-photo figcaption {
+  background: linear-gradient(0deg, rgba(8,7,9,.84), transparent) !important;
+  color: #fff !important;
+}
+.ss-cinematic-story .community-photo figcaption span { color: rgba(255,255,255,.68) !important; }
+.ss-cinematic-story .community-photo figcaption strong { color: #fff !important; }
+.ss-cinematic-story .proof-stats {
+  border-top-color: rgba(255,255,255,.17) !important;
+  border-bottom-color: rgba(255,255,255,.17) !important;
+}
+.ss-cinematic-story .proof-stats article {
+  background: transparent !important;
+  border-right-color: rgba(255,255,255,.16) !important;
+}
+.ss-cinematic-story .proof-stats article > strong {
+  color: #FFF9F1 !important;
+  font-family: var(--serif) !important;
+}
+.ss-cinematic-story .proof-stats article > strong span { color: #D8B27B !important; }
+.ss-cinematic-story .proof-stats article > small { color: #D8B27B !important; }
+.ss-cinematic-story .proof-stats article > p { color: rgba(248,243,236,.60) !important; }
+.ss-cinematic-story .proof-footnote,
+.ss-cinematic-story .proof-footnote > div { border-color: rgba(255,255,255,.15) !important; }
+.ss-cinematic-story .proof-footnote b { color: #FFF9F1 !important; }
+.ss-cinematic-story .proof-footnote span { color: rgba(248,243,236,.63) !important; }
+
+/* LIGHT EDITORIAL CHAPTERS — latest event, notices, calendar and archive. */
+.ss-cinematic-story .latest-event-section,
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar,
+.ss-cinematic-story .home-archive,
+.ss-cinematic-story .results-banner {
+  color: var(--ink) !important;
+  background: rgba(244,238,230,.96) !important;
+  border-top: 1px solid rgba(207,192,174,.58) !important;
+  border-bottom: 1px solid rgba(207,192,174,.58) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(108%);
+  backdrop-filter: blur(12px) saturate(108%);
+}
+.ss-cinematic-story .latest-event-section h2,
+.ss-cinematic-story .public-notice-section h2,
+.ss-cinematic-story .feature-event-section h2,
+.ss-cinematic-story .home-calendar h2,
+.ss-cinematic-story .home-archive h2,
+.ss-cinematic-story .results-banner h2 {
+  color: #262321 !important;
+}
+.ss-cinematic-story .latest-event-section h2 em,
+.ss-cinematic-story .public-notice-section h2 em,
+.ss-cinematic-story .feature-event-section h2 em,
+.ss-cinematic-story .home-calendar h2 em,
+.ss-cinematic-story .home-archive h2 em,
+.ss-cinematic-story .results-banner h2 em {
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
+}
+.ss-cinematic-story .latest-event-section p,
+.ss-cinematic-story .public-notice-section p,
+.ss-cinematic-story .feature-event-section p,
+.ss-cinematic-story .home-calendar p,
+.ss-cinematic-story .home-archive p,
+.ss-cinematic-story .results-banner p { color: #71685F !important; }
+.ss-cinematic-story .latest-event-section .eyebrow,
+.ss-cinematic-story .public-notice-section .eyebrow,
+.ss-cinematic-story .feature-event-section .eyebrow,
+.ss-cinematic-story .home-calendar .eyebrow,
+.ss-cinematic-story .home-archive .eyebrow,
+.ss-cinematic-story .results-banner .eyebrow { color: #916B3F !important; }
+.ss-cinematic-story .latest-event-index { color: rgba(168,63,61,.16) !important; }
+.ss-cinematic-story .latest-event-facts { border-color: #D9CBBB !important; }
+.ss-cinematic-story .latest-event-facts strong { color: #262321 !important; }
+.ss-cinematic-story .latest-event-facts small { color: #8C7D6D !important; }
+.ss-cinematic-story .latest-event-art {
+  background: #F7F1E9 !important;
+  border-color: #E1D6C9 !important;
+  box-shadow: 0 16px 42px rgba(38,35,33,.10) !important;
+}
+.ss-cinematic-story .event-card,
+.ss-cinematic-story .feature-event-card {
+  background: #FFFCF7 !important;
+  border: 1px solid #E1D6C9 !important;
+  color: #262321 !important;
+  box-shadow: 0 12px 32px rgba(38,35,33,.10) !important;
+}
+.ss-cinematic-story .event-card h3,
+.ss-cinematic-story .event-card h3 a,
+.ss-cinematic-story .feature-event-card h3 { color: #262321 !important; }
+.ss-cinematic-story .event-card p,
+.ss-cinematic-story .event-card-location,
+.ss-cinematic-story .event-card-meta,
+.ss-cinematic-story .feature-event-card p { color: #71685F !important; }
+.ss-cinematic-story .event-card .status,
+.ss-cinematic-story .feature-event-card .status {
+  background: #F3E8D9 !important;
+  color: #805A32 !important;
+}
+.ss-cinematic-story .results-banner .button {
+  background: #211E1D !important;
+  border-color: #211E1D !important;
+  color: #fff !important;
+}
+.ss-cinematic-story .results-banner .button:hover {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+}
+
+/* Non-home pages: retain the warm editorial light canvas and reference typography. */
+.page-intro,
+.page-hero,
+.detail-hero,
+.archive-page-intro,
+.results-page-intro {
+  color: var(--ink);
+}
+.page-intro h1,
+.page-hero h1,
+.detail-hero h1,
+.archive-page-intro h1,
+.results-page-intro h1 {
+  color: #211E1D !important;
+  font-weight: 800 !important;
+  letter-spacing: -.055em !important;
+}
+.page-intro h1 em,
+.page-hero h1 em,
+.detail-hero h1 em,
+.archive-page-intro h1 em,
+.results-page-intro h1 em {
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
+}
+.site-footer {
+  background: #F0E8DE !important;
+  color: #514940 !important;
+  border-top: 1px solid #DED2C4 !important;
+}
+.footer-brand-block p,
+.footer-column a { color: #625950 !important; }
+.footer-label,
+.footer-bottom { color: #897E72 !important; }
+.footer-bottom { border-color: #DDD1C4 !important; }
+.footer-bottom a { color: var(--brand-red) !important; }
+
+/* The small-screen version keeps the same dark/light rhythm with stronger text contrast. */
+@media (max-width: 820px) {
+  .ss-cinematic-stage .ss-cinema-video { object-position: 58% center !important; }
+  .ss-cinematic-stage .ss-cinema-grade {
+    background:
+      linear-gradient(0deg, rgba(7,6,9,.88) 0%, rgba(7,6,9,.42) 42%, rgba(7,6,9,.30) 100%),
+      linear-gradient(90deg, rgba(7,6,9,.68), rgba(7,6,9,.20) 100%) !important;
+  }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section {
+    background: rgba(12,10,13,.90) !important;
+  }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    background: rgba(244,238,230,.97) !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section {
+    background: #100E11 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    background: #F4EEE6 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
