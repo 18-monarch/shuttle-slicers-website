@@ -4727,3 +4727,399 @@ summary:focus-visible {
     background-color: #f6f8f3 !important;
   }
 }
+
+
+/* SHUTTLE SLICERS — official warm editorial palette
+   Source of truth: BRAND-GUIDE.md and the supplied logo artwork.
+   Warm white · charcoal · logo red · muted gold · restrained sage. */
+:root {
+  color-scheme: light;
+  --paper: #FFFDFA;
+  --paper-deep: #F7F1E9;
+  --surface: #FFFEFC;
+  --ink: #262321;
+  --muted: #625B54;
+  --muted-2: #8B8177;
+  --line: #E9E1D7;
+  --line-strong: #DCCFC0;
+
+  --gold: #E1B45E;
+  --gold-dark: #936A34;
+  --gold-soft: #F8F0E2;
+  --sage: #F0F1EB;
+  --sage-deep: #667064;
+
+  --brand-red: #A83F3D;
+  --brand-coral: #C66C64;
+  --brand-gold: #E1B45E;
+
+  /* Compatibility tokens used by the original component system. */
+  --ss-paper: #FFFDFA;
+  --ss-ink: #262321;
+  --ss-muted: #625B54;
+  --ss-rule: #E9E1D7;
+  --ss-red: #A83F3D;
+  --ss-gold: #936A34;
+  --ss-warm: #F7F1E9;
+  --ss-night: #FFFDFA;
+  --ss-film-red: #A83F3D;
+  --ss-film-gold: #E1B45E;
+
+  --bold-ink: #262321;
+  --bold-green: #A83F3D;
+  --bold-lime: #E1B45E;
+}
+
+html, body {
+  color-scheme: light;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+::selection { background: #EEDCC4; color: #262321; }
+
+/* Header and navigation — white/porcelain, charcoal links, logo-red action. */
+.topline {
+  background: #F7F1E9 !important;
+  color: #81766B !important;
+}
+.topline-inner i { color: var(--gold-dark) !important; }
+.site-header,
+.site-header.is-scrolled,
+body:has(.ss-cinematic-story) > .site-header {
+  background: rgba(255, 253, 250, .97) !important;
+  border-bottom: 1px solid rgba(220, 207, 192, .78) !important;
+  box-shadow: 0 5px 22px rgba(38, 35, 33, .045) !important;
+}
+.brand-copy strong,
+.brand-footer .brand-copy strong,
+body:has(.ss-cinematic-story) .brand-copy strong {
+  color: var(--brand-red) !important;
+}
+.brand-copy small,
+.brand-footer .brand-copy small { color: var(--muted-2) !important; }
+.nav-link,
+body:has(.ss-cinematic-story) .nav-link { color: #49433E !important; }
+.nav-link:hover,
+.nav-link.is-active,
+body:has(.ss-cinematic-story) .nav-link:hover,
+body:has(.ss-cinematic-story) .nav-link.is-active {
+  color: var(--brand-red) !important;
+}
+.nav-link::after,
+body:has(.ss-cinematic-story) .nav-link::after {
+  background: var(--gold) !important;
+}
+.header-cta,
+.mobile-cta,
+.button-primary,
+body:has(.ss-cinematic-story) .header-cta,
+.ss-cinematic-story .results-banner .button {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 17px rgba(168, 63, 61, .15) !important;
+}
+.header-cta:hover,
+.mobile-cta:hover,
+.button-primary:hover,
+body:has(.ss-cinematic-story) .header-cta:hover {
+  background: #873330 !important;
+  border-color: #873330 !important;
+}
+.mobile-menu summary {
+  background: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+}
+.mobile-menu summary span { background: var(--ink) !important; }
+.mobile-menu[open] nav {
+  background: rgba(255, 253, 250, .98) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 18px 44px rgba(38, 35, 33, .12) !important;
+}
+.mobile-menu[open] .nav-link { color: var(--ink) !important; }
+.mobile-menu[open] .nav-link:hover {
+  color: var(--brand-red) !important;
+  background: var(--paper-deep) !important;
+}
+
+/* Brand emphasis, section markers and supporting copy. */
+.eyebrow,
+.section-heading-kicker,
+.page-intro .eyebrow,
+.ss-cinematic-story .community-media .section-heading-kicker {
+  color: var(--gold-dark) !important;
+}
+.eyebrow-dot,
+.hero-kicker-dot,
+.hero-copy-footer-mark {
+  background: var(--gold) !important;
+  box-shadow: 0 0 0 4px rgba(225, 180, 94, .16) !important;
+}
+h1 em, h2 em, h3 em,
+.page-intro h1 em,
+.detail-hero h1 em,
+.section-heading h2 em,
+.editorial-section-heading h2 em,
+.about-copy h2 em,
+.about-proof-heading h2 em,
+.about-cta h2 em,
+.contact-aside h3 em,
+body:has(.ss-cinematic-story) .home-hero-editorial .hero-copy h1 em {
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
+}
+.text-link,
+.back-link:hover,
+.button-quiet:hover { color: var(--gold-dark) !important; }
+.text-link:hover { color: var(--brand-red) !important; }
+.button-outline {
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+  background: rgba(255, 253, 250, .58) !important;
+}
+.button-outline:hover {
+  color: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+  background: var(--gold-soft) !important;
+}
+.button-light { color: var(--ink) !important; background: var(--surface) !important; }
+.button-light:hover { background: var(--paper-deep) !important; }
+.reading-progress span { background: var(--brand-red) !important; }
+
+/* Consistent inner-page surfaces, event states and metadata. */
+.feature-event-section,
+.result-panel,
+.about-cta,
+.contact-aside,
+.about-principles,
+.archive-note,
+.sidebar-contact {
+  background: var(--paper-deep) !important;
+}
+.feature-event-card,
+.event-card,
+.sidebar-card,
+.results-empty,
+.about-proof-grid article,
+.proof-stats article {
+  background: var(--surface);
+  border-color: var(--line) !important;
+}
+.event-card,
+.feature-event-card,
+.sidebar-card,
+.results-empty,
+.about-proof-grid article,
+.proof-stats article {
+  color: var(--ink) !important;
+}
+.event-card-content h3,
+.event-card-content h3 a,
+.feature-event-copy h3 { color: var(--ink) !important; }
+.event-card-location,
+.detail-location,
+.event-card-meta,
+.page-intro > p,
+.about-copy p,
+.contact-copy > p { color: var(--muted) !important; }
+.event-card-location .icon,
+.detail-location .icon,
+.feature-event-facts span .icon { color: var(--gold-dark) !important; }
+.status-upcoming,
+.result-state,
+.sport-tag,
+.result-icon {
+  background: var(--gold-soft) !important;
+  color: #795A2E !important;
+}
+.status-past {
+  background: #EEF0EA !important;
+  color: #667064 !important;
+}
+.note-card,
+.results-intro-note { background: #F0F1EB !important; }
+.note-mark,
+.principle-grid article > span { color: var(--sage-deep) !important; }
+.result-podium > div { background: #F4F0E9 !important; }
+.result-podium b,
+.proof-stats article > strong,
+.about-proof-grid article > strong { color: var(--brand-red) !important; }
+.category-list li,
+.fee-list > div,
+.contact-links,
+.contact-links > a,
+.detail-content,
+.detail-intro,
+.detail-block,
+.principle-grid article { border-color: var(--line-strong) !important; }
+.sports-tags span {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: #514A44 !important;
+}
+.personal-credit-section {
+  background: var(--paper-deep) !important;
+  border-color: var(--line) !important;
+}
+.personal-credit-mark {
+  color: var(--brand-red) !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: inset 0 0 0 7px #F0E8DE !important;
+}
+.personal-credit-role { color: var(--brand-red) !important; }
+.credential-pills span {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: #5C554E !important;
+}
+
+/* Light footer; avoid the green block introduced by the temporary theme. */
+.site-footer {
+  background: #F7F1E9 !important;
+  border-top: 1px solid #E5DACE !important;
+}
+.footer-brand-block p,
+.footer-column a { color: #5D554D !important; }
+.footer-label,
+.footer-bottom { color: #887D72 !important; }
+.footer-bottom { border-color: #E2D8CC !important; }
+.footer-bottom a { color: var(--brand-red) !important; }
+
+/* Homepage keeps its translucent structure and full-width glass panels. */
+body:has(.ss-cinematic-story) {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+.ss-cinematic-story .home-hero-editorial .hero-copy h1,
+.ss-cinematic-story .editorial-section-heading h2,
+.ss-cinematic-story .community-media .section-heading h2,
+.ss-cinematic-story .proof-heading h2,
+.ss-cinematic-story .player-groups-copy h2,
+.ss-cinematic-story .home-archive h2,
+.ss-cinematic-story .results-banner h2 {
+  color: var(--ink) !important;
+}
+.ss-cinematic-story .home-hero-editorial .hero-copy h1 em,
+.ss-cinematic-story .editorial-section-heading h2 em,
+.ss-cinematic-story .community-media .section-heading h2 em,
+.ss-cinematic-story .proof-heading h2 em,
+.ss-cinematic-story .player-groups-copy h2 em,
+.ss-cinematic-story .home-archive h2 em,
+.ss-cinematic-story .results-banner h2 em,
+.ss-cinematic-story .latest-event-copy h2 em {
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
+}
+.ss-cinematic-story .hero-kicker,
+.ss-cinematic-story .hero-copy-footer,
+.ss-cinematic-story .editorial-section-heading > p,
+.ss-cinematic-story .community-media .section-heading p,
+.ss-cinematic-story .proof-heading p,
+.ss-cinematic-story .player-groups-copy > p,
+.ss-cinematic-story .community-media-note p {
+  color: var(--muted) !important;
+}
+.ss-cinematic-story .hero-identity-strip {
+  background: rgba(255, 253, 250, .40) !important;
+  border-color: rgba(220, 207, 192, .42) !important;
+  color: var(--ink) !important;
+}
+.ss-cinematic-story .hero-identity-intro strong,
+.ss-cinematic-story .hero-identity-item strong { color: var(--ink) !important; }
+.ss-cinematic-story .hero-identity-item small { color: var(--muted) !important; }
+.ss-cinematic-story .hero-identity-item { border-color: var(--line) !important; }
+
+.ss-cinematic-story .sports-showcase-section,
+.ss-cinematic-story .community-media,
+.ss-cinematic-story .home-archive {
+  background: rgba(255, 253, 250, .32) !important;
+  border-color: rgba(220, 207, 192, .38) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(118%);
+  backdrop-filter: blur(25px) saturate(118%);
+}
+.ss-cinematic-story .latest-event-section,
+.ss-cinematic-story .player-groups-section,
+.ss-cinematic-story .proof-of-work-section,
+.ss-cinematic-story .results-banner {
+  background: rgba(240, 241, 235, .34) !important;
+  border-color: rgba(220, 207, 192, .4) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(118%);
+  backdrop-filter: blur(25px) saturate(118%);
+}
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar {
+  background: rgba(255, 253, 250, .36) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(118%);
+  backdrop-filter: blur(25px) saturate(118%);
+}
+.ss-cinematic-story .community-media-note {
+  background: rgba(240, 241, 235, .54) !important;
+  border-color: rgba(220, 207, 192, .54) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(116%);
+  backdrop-filter: blur(22px) saturate(116%);
+}
+.ss-cinematic-story .event-card,
+.ss-cinematic-story .feature-event-card,
+.ss-cinematic-story .player-group-stats article,
+.ss-cinematic-story .proof-stats article {
+  background: rgba(255, 254, 252, .93) !important;
+  border-color: rgba(220, 207, 192, .75) !important;
+}
+.ss-cinematic-story .player-group-stats article strong,
+.ss-cinematic-story .proof-stats article > strong,
+.ss-cinematic-story .proof-footnote b { color: var(--brand-red) !important; }
+.ss-cinematic-story .player-group-stats article span,
+.ss-cinematic-story .proof-stats article > small,
+.ss-cinematic-story .proof-stats article > p,
+.ss-cinematic-story .proof-footnote span { color: var(--muted) !important; }
+.ss-cinematic-story .community-media-note h3,
+.ss-cinematic-story .proof-heading h2 { color: var(--ink) !important; }
+.ss-cinematic-story .community-media-note .text-link,
+.ss-cinematic-story .sports-showcase-footer .text-link,
+.ss-cinematic-story .proof-links a { color: var(--gold-dark) !important; }
+.ss-cinematic-story .results-banner h2,
+.ss-cinematic-story .results-banner p { color: var(--ink) !important; }
+.ss-cinematic-story .results-banner .button {
+  background: var(--brand-red) !important;
+  border-color: var(--brand-red) !important;
+  color: #fff !important;
+}
+.ss-cinematic-story .community-photo figcaption,
+.ss-cinematic-story .sports-showcase-item .sports-showcase-name { color: #fff !important; }
+
+/* More opaque mobile glass only where needed for reading comfort. */
+@media (max-width: 620px) {
+  .ss-cinematic-story .hero-identity-strip { background: rgba(255,253,250,.58) !important; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .home-archive { background: rgba(255,253,250,.48) !important; }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .results-banner { background: rgba(240,241,235,.50) !important; }
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar { background: rgba(255,253,250,.52) !important; }
+  .ss-cinematic-story .community-media-note { background: rgba(240,241,235,.66) !important; }
+}
+
+/* Respect reduced-transparency preference. */
+@media (prefers-reduced-transparency: reduce) {
+  .ss-cinematic-story .hero-identity-strip,
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .community-media-note,
+  .ss-cinematic-story .proof-of-work-section,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: #FFFDFA !important;
+  }
+}
