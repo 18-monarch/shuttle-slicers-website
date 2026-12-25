@@ -7197,3 +7197,74 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
 @media(max-width:700px){.ss-discovery-grid,.ss-activity-grid,.ss-principle-grid{grid-template-columns:minmax(0,1fr)}.ss-discovery-card{min-height:190px}.ss-activity-intro,.ss-stories-intro{grid-template-columns:minmax(0,1fr);gap:20px}.ss-activity-intro-mark,.ss-stories-stat{align-items:flex-start;text-align:left}.ss-story-card{grid-template-columns:minmax(0,1fr);gap:20px}.ss-story-visual{position:relative;top:auto;width:min(100%,560px);max-height:390px;aspect-ratio:1.35/1}.ss-story-card.is-poster .ss-story-visual{aspect-ratio:1.15/1}.ss-opportunity-layout{grid-template-columns:minmax(0,1fr)}.ss-opportunity-status{align-items:flex-start;flex-direction:column}.ss-opportunity-status .button{width:100%}}
 @media(max-width:480px){.ss-discovery-card{padding:20px}.ss-activity-image{height:165px}.ss-activity-copy{padding:18px 16px 19px}.ss-activity-facts{gap:10px}.ss-story-metrics{gap:7px}.ss-story-metrics>div{padding:11px}.ss-story-metrics strong{font-size:24px}.ss-opportunity-roles,.ss-opportunity-terms{grid-template-columns:minmax(0,1fr)}.ss-opportunity-caution{padding:20px 17px}.ss-opportunity-actions{flex-direction:column}.ss-opportunity-actions .button{width:100%}.ss-community-network-inner{gap:28px}.ss-network-sports{gap:0 12px}.ss-network-sports>div{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ss-discovery-card{transition:none!important}.ss-discovery-card:hover{transform:none!important}}
+
+
+/* Project credit — a concise, understated acknowledgement. */
+.personal-credit-section.personal-credit-minimal {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 22px !important;
+  margin-top: 12px !important;
+  margin-bottom: 58px !important;
+  padding: 22px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line-strong) !important;
+  border-bottom: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.personal-credit-minimal .personal-credit-copy {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  justify-content: start;
+  column-gap: 16px;
+  row-gap: 5px;
+  min-width: 0;
+}
+.personal-credit-minimal .personal-credit-copy .eyebrow {
+  grid-column: 1 / -1;
+  color: var(--muted-2) !important;
+  font-size: 8px;
+  letter-spacing: .15em;
+}
+.personal-credit-minimal .personal-credit-copy h2 {
+  margin: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 28px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.025em;
+  line-height: 1.15 !important;
+}
+.personal-credit-minimal .personal-credit-role {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  line-height: 1.5;
+}
+.personal-credit-minimal > .text-link {
+  align-self: center;
+  margin: 0 !important;
+  color: var(--gold-dark) !important;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .personal-credit-section.personal-credit-minimal {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+    margin-bottom: 42px !important;
+    padding: 19px 0 !important;
+  }
+  .personal-credit-minimal .personal-credit-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .personal-credit-minimal .personal-credit-copy .eyebrow { grid-column: auto; }
+  .personal-credit-minimal > .text-link { justify-self: start; }
+}
