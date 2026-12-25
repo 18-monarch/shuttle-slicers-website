@@ -147,7 +147,7 @@ function layout({ title, description, path: pagePath = '/', active = '', body, s
   ${pagePath === '/' ? '<link rel="preconnect" href="https://videos.pexels.com" crossorigin />' : ''}
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
-  <link rel="stylesheet" href="/assets/site.css?v=20261225-visual-polish" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261225-visual-polish-v2" />
   <title>${escapeHtml(title)} | ${SITE_NAME}</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
@@ -238,7 +238,6 @@ const homeBody = `
     <div class="ss-cinema-light ss-cinema-light-one"></div><div class="ss-cinema-light ss-cinema-light-two"></div>
     <div class="ss-cinema-grain"></div><div class="ss-cinema-frame ss-cinema-frame-top"></div><div class="ss-cinema-frame ss-cinema-frame-bottom"></div>
     <div class="ss-cinema-progress"><span></span></div>
-    <div class="ss-cinema-topline"><span>SHUTTLE SLICERS</span><i></i><span>AHMEDABAD · INDIA</span></div>
     <div class="ss-cinema-watermark">SS<span> / SPORT IS BETTER TOGETHER</span></div>
   </div>
   <div class="ss-footage-note">SCROLL TO CONTROL THE FILM · ILLUSTRATIVE FOOTAGE, NOT EVENT FILM</div>
