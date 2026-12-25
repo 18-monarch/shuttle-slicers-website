@@ -4199,3 +4199,24 @@ summary:focus-visible {
     transform: none !important;
   }
 }
+
+
+/* Final card depth calibration for the cinematic homepage. */
+.ss-cinematic-story .event-card {
+  border-radius: 14px !important;
+  box-shadow: 0 10px 30px rgba(37, 42, 46, .075) !important;
+  border-color: rgba(213, 203, 189, .82) !important;
+}
+.ss-cinematic-story .event-card:hover {
+  box-shadow: 0 16px 38px rgba(37, 42, 46, .12) !important;
+}
+.ss-cinematic-story .event-card-image {
+  border-radius: 14px 14px 0 0;
+}
+.ss-cinematic-story .feature-event-card {
+  border-radius: 14px !important;
+  box-shadow: 0 10px 30px rgba(37, 42, 46, .07) !important;
+}
+.ss-cinematic-story .feature-event-card:hover {
+  box-shadow: 0 16px 38px rgba(37, 42, 46, .12) !important;
+}
