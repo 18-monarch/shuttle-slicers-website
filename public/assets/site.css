@@ -5874,3 +5874,146 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
     backdrop-filter: none !important;
   }
 }
+
+
+/* 85% TRANSPARENT GLASS PASS — transparency applies to surfaces, never to content. */
+:root {
+  --ss-glass-clear-ivory: rgba(244, 238, 230, .15); /* 85% transparent */
+  --ss-glass-clear-porcelain: rgba(255, 252, 247, .15); /* 85% transparent */
+  --ss-glass-clear-night: rgba(16, 14, 17, .18); /* 82% transparent for white-on-dark copy */
+  --ss-glass-blur: 30px;
+}
+
+/* Header: translucent glass rather than a solid white bar. */
+.site-header,
+.site-header.is-scrolled,
+body:has(.ss-cinematic-story) > .site-header {
+  background: rgba(255, 252, 247, .18) !important;
+  border-bottom: 1px solid rgba(255, 252, 247, .38) !important;
+  box-shadow: 0 8px 30px rgba(30, 24, 21, .07) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+.mobile-menu[open] nav {
+  background: rgba(255, 252, 247, .22) !important;
+  border-color: rgba(255, 252, 247, .42) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
+}
+
+/* Large editorial chapters: 85% transparent warm-white glass. */
+.ss-cinematic-story .latest-event-section,
+.ss-cinematic-story .public-notice-section,
+.ss-cinematic-story .feature-event-section,
+.ss-cinematic-story .home-calendar,
+.ss-cinematic-story .home-archive,
+.ss-cinematic-story .results-banner {
+  background: rgba(244, 238, 230, .15) !important;
+  border-top-color: rgba(255, 252, 247, .42) !important;
+  border-bottom-color: rgba(255, 252, 247, .42) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(138%);
+  backdrop-filter: blur(30px) saturate(138%);
+}
+
+/* Dark cinematic chapters are kept slightly denser so white editorial copy stays legible. */
+body:has(.ss-cinematic-story) .hero-identity-strip {
+  background: rgba(16, 14, 17, .18) !important;
+  border-top-color: rgba(255, 255, 255, .24) !important;
+  border-bottom-color: rgba(255, 255, 255, .24) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(125%);
+  backdrop-filter: blur(30px) saturate(125%);
+}
+.ss-cinematic-story .sports-showcase-section,
+.ss-cinematic-story .player-groups-section,
+.ss-cinematic-story .community-media,
+.ss-cinematic-story .proof-of-work-section {
+  background: rgba(16, 14, 17, .18) !important;
+  border-top-color: rgba(255, 255, 255, .20) !important;
+  border-bottom-color: rgba(255, 255, 255, .20) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(125%);
+  backdrop-filter: blur(30px) saturate(125%);
+}
+
+/* Compact reading surfaces keep a stronger tint; their text is not made transparent. */
+.ss-cinematic-story .event-card,
+.ss-cinematic-story .feature-event-card,
+.ss-cinematic-story .community-media-note {
+  background: rgba(255, 252, 247, .48) !important;
+  border-color: rgba(255, 252, 247, .56) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(128%);
+  backdrop-filter: blur(24px) saturate(128%);
+}
+.ss-cinematic-story .community-media-note {
+  background: rgba(25, 20, 22, .48) !important;
+  border-color: rgba(218, 178, 123, .42) !important;
+}
+.ss-cinematic-story .event-card h3,
+.ss-cinematic-story .event-card h3 a,
+.ss-cinematic-story .feature-event-card h3,
+.ss-cinematic-story .event-card p,
+.ss-cinematic-story .event-card-location,
+.ss-cinematic-story .event-card-meta,
+.ss-cinematic-story .feature-event-card p {
+  text-shadow: 0 1px 8px rgba(255, 252, 247, .24);
+}
+
+/* Keep mobile at the same transparency target, with a little extra blur for separation. */
+@media (max-width: 820px) {
+  .site-header,
+  .site-header.is-scrolled,
+  body:has(.ss-cinematic-story) > .site-header {
+    background: rgba(255, 252, 247, .22) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(132%);
+    backdrop-filter: blur(22px) saturate(132%);
+  }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner {
+    background: rgba(244, 238, 230, .18) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(128%);
+    backdrop-filter: blur(26px) saturate(128%);
+  }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section {
+    background: rgba(16, 14, 17, .22) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(120%);
+    backdrop-filter: blur(26px) saturate(120%);
+  }
+}
+
+/* If a browser lacks backdrop-filter, use a readable fallback instead of ultra-clear flat fills. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner { background: rgba(244, 238, 230, .72) !important; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section { background: rgba(16, 14, 17, .78) !important; }
+}
+
+/* Respect reduced-transparency accessibility settings. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .site-header.is-scrolled,
+  body:has(.ss-cinematic-story) > .site-header { background: #FFFCF7 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .ss-cinematic-story .latest-event-section,
+  .ss-cinematic-story .public-notice-section,
+  .ss-cinematic-story .feature-event-section,
+  .ss-cinematic-story .home-calendar,
+  .ss-cinematic-story .home-archive,
+  .ss-cinematic-story .results-banner { background: #F4EEE6 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .ss-cinematic-story .sports-showcase-section,
+  .ss-cinematic-story .player-groups-section,
+  .ss-cinematic-story .community-media,
+  .ss-cinematic-story .proof-of-work-section,
+  body:has(.ss-cinematic-story) .hero-identity-strip { background: #100E11 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
