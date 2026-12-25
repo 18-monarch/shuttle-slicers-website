@@ -7268,3 +7268,93 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
   .personal-credit-minimal .personal-credit-copy .eyebrow { grid-column: auto; }
   .personal-credit-minimal > .text-link { justify-self: start; }
 }
+
+
+/* Final project-credit refinement: a quiet, clearly structured attribution. */
+.personal-credit-section.personal-credit-minimal {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 24px !important;
+  margin-top: 8px !important;
+  margin-bottom: 58px !important;
+  padding: 24px 28px !important;
+  border: 1px solid rgba(218, 205, 190, .78) !important;
+  border-left: 2px solid rgba(155, 65, 61, .72) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 253, 249, .82) !important;
+  box-shadow: 0 8px 24px rgba(43, 35, 28, .035) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(112%);
+  backdrop-filter: blur(14px) saturate(112%);
+}
+.personal-credit-minimal .personal-credit-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  justify-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+.personal-credit-minimal .personal-credit-copy .eyebrow {
+  grid-column: auto;
+  margin: 0 0 2px;
+  color: var(--gold-dark) !important;
+  font-size: 8px !important;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.personal-credit-minimal .personal-credit-copy h2 {
+  margin: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--serif);
+  font-size: clamp(25px, 2.5vw, 31px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.025em;
+  line-height: 1.1 !important;
+}
+.personal-credit-minimal .personal-credit-role {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.55;
+}
+.personal-credit-minimal .personal-credit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 39px;
+  padding: 0 13px;
+  border: 1px solid rgba(207, 190, 168, .78);
+  border-radius: 5px;
+  color: var(--gold-dark);
+  background: rgba(255, 255, 255, .58);
+  font-size: 9px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.personal-credit-minimal .personal-credit-link .icon {
+  width: 13px;
+  height: 13px;
+}
+.personal-credit-minimal .personal-credit-link:hover {
+  color: var(--brand-red);
+  background: #fffdfa;
+  border-color: rgba(163, 75, 73, .38);
+}
+@media (max-width: 620px) {
+  .personal-credit-section.personal-credit-minimal {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+    margin-bottom: 42px !important;
+    padding: 20px !important;
+  }
+  .personal-credit-minimal .personal-credit-copy h2 {
+    font-size: 27px !important;
+  }
+  .personal-credit-minimal .personal-credit-link {
+    justify-self: start;
+  }
+}
