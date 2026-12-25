@@ -84,9 +84,8 @@ document.addEventListener('error', (event) => {
 
   const stage = experience.querySelector('.ss-cinema-video');
   const stageFrame = experience.querySelector('.ss-cinematic-stage');
-  const chapters = [...experience.querySelectorAll('[data-cinematic-chapter]')];
   const progress = experience.querySelector('.ss-cinema-progress span');
-  if (!stage || !stageFrame || !chapters.length) return;
+  if (!stage || !stageFrame) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = window.matchMedia('(max-width: 760px)');
@@ -98,19 +97,12 @@ document.addEventListener('error', (event) => {
   let loadedSource = '';
   let duration = 18.625;
   let targetTime = 0;
-  let activeChapter = -1;
   let scrollFrame = 0;
   let seekFrame = 0;
   let videoRequested = false;
   let storyVisible = true;
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-  const setChapter = (index) => {
-    if (index < 0 || index >= chapters.length || index === activeChapter) return;
-    activeChapter = index;
-    experience.dataset.activeChapter = String(index);
-  };
 
   const getScrollProgress = () => {
     const rect = experience.getBoundingClientRect();
@@ -197,15 +189,6 @@ document.addEventListener('error', (event) => {
     stageFrame.classList.remove('is-ready');
     experience.classList.add('ss-video-fallback');
   });
-
-  const chapterObserver = new IntersectionObserver((entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (visible) setChapter(Number(visible.target.dataset.cinematicChapter));
-  }, { threshold: [0.12, 0.28, 0.45, 0.62], rootMargin: '-12% 0px -28% 0px' });
-  chapters.forEach((chapter) => chapterObserver.observe(chapter));
-  setChapter(0);
 
   const scrollObserver = new IntersectionObserver((entries) => {
     storyVisible = Boolean(entries[0]?.isIntersecting);
