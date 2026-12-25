@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fffdfa"/><stop offset="1" stop-color="#f2e4d4"/></linearGradient></defs><rect width="1000" height="1400" fill="url(#bg)"/><rect x="38" y="38" width="924" height="1324" rx="28" fill="none" stroke="#d5c3a3" stroke-width="4"/><image href="shuttle-slicers-logo.webp" x="360" y="105" width="280" height="280"/><text x="500" y="500" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="4" fill="#ad4b44">SHUTTLE SLICERS PRESENT</text><text x="500" y="645" text-anchor="middle" font-family="Arial,sans-serif" font-size="78" font-weight="900" fill="#252321">TABLE TENNIS</text><text x="500" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="900" fill="#d66f58">TOURNAMENT 5.0</text><path d="M170 810H830" stroke="#c9b18c" stroke-width="5"/><text x="500" y="900" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#252321">19–20 DECEMBER 2026</text><text x="500" y="980" text-anchor="middle" font-family="Arial,sans-serif" font-size="33" fill="#5c554c">Ahmedabad Table Tennis Academy</text><text x="500" y="1040" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#5c554c">IIM Road · Ahmedabad</text><text x="500" y="1170" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="#ad4b44">PRIZE POOL ₹15,000</text><text x="500" y="1260" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="3" fill="#73695d">U13 · U17 · U19 · OPEN · 40+</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400" role="img" aria-labelledby="title desc">
+<title id="title">Shuttle Slicers Table Tennis Tournament 5.0</title>
+<desc id="desc">Event artwork for 19 and 20 December 2026 at Ahmedabad Table Tennis Academy, IIM Road, with a prize pool of fifteen thousand rupees and U13, U17, U19, Open and 40 plus categories.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fffdf9"/>
+    <stop offset="1" stop-color="#f1e4d4"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#a74343"/>
+    <stop offset="1" stop-color="#d77860"/>
+  </linearGradient>
+</defs>
+<rect width="1000" height="1400" fill="url(#paper)"/>
+<rect x="38" y="38" width="924" height="1324" rx="28" fill="none" stroke="#d5c3a3" stroke-width="4"/>
+<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+  <rect x="410" y="108" width="180" height="128" rx="18" fill="#a74343"/>
+  <text x="500" y="199" fill="#fffdfa" font-size="76" font-weight="900" letter-spacing="-5">SS</text>
+  <text x="500" y="285" fill="#8e7964" font-size="20" font-weight="700" letter-spacing="5">SPORTS &amp; COMMUNITY</text>
+  <path d="M340 330H660" stroke="#d5c3a3" stroke-width="3"/>
+  <text x="500" y="445" fill="#ad4b44" font-size="38" font-weight="700" letter-spacing="4">SHUTTLE SLICERS PRESENT</text>
+  <text x="500" y="605" fill="#252321" font-size="78" font-weight="900">TABLE TENNIS</text>
+  <text x="500" y="702" fill="#d66f58" font-size="76" font-weight="900">TOURNAMENT 5.0</text>
+  <path d="M170 770H830" stroke="#c9b18c" stroke-width="5"/>
+  <text x="500" y="875" fill="#252321" font-size="42" font-weight="700">19–20 DECEMBER 2026</text>
+  <text x="500" y="955" fill="#5c554c" font-size="33">Ahmedabad Table Tennis Academy</text>
+  <text x="500" y="1015" fill="#5c554c" font-size="30">IIM Road · Ahmedabad</text>
+  <rect x="235" y="1080" width="530" height="3" rx="2" fill="#d5c3a3"/>
+  <text x="500" y="1170" fill="#ad4b44" font-size="40" font-weight="700">PRIZE POOL ₹15,000</text>
+  <text x="500" y="1260" fill="#73695d" font-size="24" letter-spacing="3">U13 · U17 · U19 · OPEN · 40+</text>
+</g>
+</svg>

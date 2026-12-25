@@ -7358,3 +7358,111 @@ body:has(.ss-cinematic-story) .hero-photo-inset {
     justify-self: start;
   }
 }
+
+
+/* Latest tournament artwork — explicit frame, no overlays on the poster. */
+.ss-cinematic-story .latest-event-art {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  width: min(100%, 430px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 auto !important;
+  padding: 16px !important;
+  overflow: visible !important;
+  border: 1px solid rgba(213, 195, 163, .82) !important;
+  border-radius: 3px !important;
+  background: rgba(255, 253, 249, .94) !important;
+  box-shadow: 0 14px 34px rgba(38, 35, 33, .08) !important;
+}
+.ss-cinematic-story .latest-event-art::after {
+  display: none !important;
+  content: none !important;
+}
+.ss-cinematic-story .latest-event-art > span {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  align-self: flex-start !important;
+  display: block !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 3px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #71685f !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 8px !important;
+  line-height: 1.4 !important;
+  letter-spacing: .14em !important;
+  white-space: normal !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.ss-cinematic-story .latest-event-art-media {
+  position: relative !important;
+  display: block !important;
+  flex: none !important;
+  width: 100% !important;
+  aspect-ratio: 5 / 7 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(213, 195, 163, .6) !important;
+  border-radius: 2px !important;
+  background: #fbf8f2 !important;
+  isolation: isolate !important;
+}
+.ss-cinematic-story .latest-event-art-media > img {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  clip-path: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ss-cinematic-story .latest-event-art:not(.latest-event-art-contain) .latest-event-art-media {
+  aspect-ratio: 1.18 / 1 !important;
+}
+.ss-cinematic-story .latest-event-art:not(.latest-event-art-contain) .latest-event-art-media > img {
+  object-fit: cover !important;
+}
+@media (max-width: 900px) {
+  .ss-cinematic-story .latest-event-art {
+    width: min(100%, 410px) !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+}
+@media (max-width: 620px) {
+  .ss-cinematic-story .latest-event-art {
+    width: min(100%, 360px) !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    padding: 13px !important;
+  }
+  .ss-cinematic-story .latest-event-art-media {
+    aspect-ratio: 5 / 7 !important;
+  }
+  .ss-cinematic-story .latest-event-art > span {
+    font-size: 7px !important;
+  }
+}
